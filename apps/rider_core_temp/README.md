@@ -15,7 +15,7 @@ apps/rider_core_temp/
   include/                           产品类型、配置和 GATT 句柄
   modules/bt/                        BLE 生命周期、GATT profile 和温度字节编码
   modules/diag/                      AC632N 板载 LED/按键诊断
-  modules/power/                     PB3 电源按键、PB5 电源灯状态机
+  modules/power/                     电源键与指示灯状态机
   modules/main/                      温度采样调度与应用编排
   modules/system/                    产品身份和用户配置钩子
   modules/temp/                      PB7/M601 1-Wire 驱动、滤波与快照转换
@@ -25,6 +25,16 @@ apps/rider_core_temp/
   docs/BOARD_PINOUT.md               新旧板脚位对照与验证
 ```
 
+## 穿戴板打样
+
+硬件 v0.0.2 配备一个电源键、板载陶瓷天线和贴肤式 M601 探头。贴片前请核对 D4 的双向低电容 TVS 选型。[硬件与装配说明](hardware/README.md)
+
+| 用途 | 文件 |
+|---|---|
+| PCB 打板与贴片 | [嘉立创 EDA 工程](hardware/eda/Rider%20CoreTemp.eprj3) · [Gerber](hardware/Rider-Gerber.zip) · [BOM](hardware/Rider-BOM.xlsx) · [贴片坐标](hardware/Rider-CPL.csv) |
+| 外壳打样 | [3D 打印清单](hardware/Rider-JLC3DP-list.csv) · [STL 文件包](hardware/Rider-JLC3DP-STL.zip) |
+| 装配核对 | [实装 PCB STEP](hardware/mechanical/Populated-PCBA.step) · [整机 STEP](hardware/mechanical/Rider-populated-STEP.zip) · [装配视频](hardware/render/Rider-assembly.mp4) |
+
 ## 新板脚位（产品已定）
 
 完整新旧对照、冲突处理与烧录验证见 [`docs/BOARD_PINOUT.md`](docs/BOARD_PINOUT.md)。摘要：
@@ -32,11 +42,10 @@ apps/rider_core_temp/
 | 功能 | 新板脚位 | 说明 |
 |---|---|---|
 | 温感 M601/GTM601 | **PB7** | 与旧板相同，1-Wire 独占 |
-| KEY1（电源键业务） | **PA1** | 承接旧 PB3；`wk_param.port[1]` 同步 |
-| KEY2 | **PA2** | 仅输入初始化，本轮无业务回调、不上报 BLE |
+| SW1 / KEY1（唯一电源键） | **PA1** | 承接旧 PB3；`wk_param.port[1]` 同步 |
 | 红灯 / 电源指示 | **PA7** | 诊断红灯与电源灯同脚，继续电源仲裁 |
 | 蓝灯 | **PA8** | 传感器/温度诊断（无独立绿灯） |
-| PA0 | **悬空** | 禁止占用；`TCFG_UART0_TX` 已迁到 `PB5`（新板未引出） |
+| 调试 UART0 TX | **PA0** | 芯片夹调试输出，115200 8N1 |
 | USB DP/DN | 不改 | 保持关闭配置下的原有处理 |
 
 旧 DevKit J12 跳线说明见下文「AC632N 开发板初步诊断」，仅作历史参考；量产以本表与 `board_ac632n_rider_cfg.h` 为准。
@@ -60,7 +69,6 @@ KEY1=PA1（低电平有效，内部上拉；旧板为 PB3）
   -> board_ac632n_rider.c: GPIO 电平、wk_param.port[1] 唤醒结果
   -> rider_power_key.c: 开机确认、运行按键、软关机前置清理
   -> PA7 红灯（高电平点亮）: 电源提示/按键反馈，结束后交还 BLE/诊断
-KEY2=PA2：仅输入初始化，本轮无业务回调
 ```
 
 应用启动后先清空传感器/估算器状态，再初始化 BLE common 和静态 GATT profile，避免重启时用上一会话快照构造广播；随后维持温度调度。M601 每个采样周期先发 `0xCC 0x44`，等待 15 ms，再发 `0xCC 0xBE` 读取 9 字节 scratchpad。一次转换或读取失败只发布无效快照，不阻塞 BLE 任务。
@@ -175,7 +183,7 @@ profile 使用 `include/core_temp_profile.h` 中的静态 ATT 数据，所有多
 
 当前板级 `board_ac632n_rider_global_build_cfg.h` 将 `CONFIG_APP_OTA_ENABLE` 设为 `1`，双备份仍为 `0`。因此 Rider profile 会编译 RCSP `AE00/AE01/AE02` 服务，并通过 `RCSP_BTMATE_EN`、`RCSP_UPDATE_EN` 打开 BLE OTA 命令路径；单备份模式的 `EXIF` 区域由后处理配置生成。升级前仍需使用兼容的 RCSP OTA 客户端，并在硬件上验证认证、文件信息、分块 ACK、校验和重启流程。Flutter 配套 App 当前不做 RCSP OTA；AE00 通道探测与 E1-E7 传输状态机尚未认证，不会发送固件。
 
-本轮固件的 Firmware Revision 为 `0.1.8`，Core 模型版本为 `1`。产品固件版本的唯一真相源是 `include/rider_core_temp.h` 中的 `RIDER_CORE_TEMP_FIRMWARE_VERSION`。`app_main()` 初始化应用状态、J12 板级诊断并启动 BLE；当前 `RIDER_POWER_KEY_ENABLE=1`，PB3 电源键会执行两秒开机确认、运行态扫描和长按软关机。串口调试使用 PB5 / 115200（新板 PA0 悬空），启动日志直接引用同一版本宏。每次人体/骑行实验都应把设备地址、固件版本、模型版本和标定 header 的来源与码表导出文件一起登记；仅凭温度列无法判断数据使用了哪套门控和系数。
+本轮固件的 Firmware Revision 为 `0.1.15`，Core 模型版本为 `1`。产品固件版本的唯一真相源是 `include/rider_core_temp.h` 中的 `RIDER_CORE_TEMP_FIRMWARE_VERSION`。`app_main()` 初始化应用状态、J12 板级诊断并启动 BLE；当前 `RIDER_POWER_KEY_ENABLE=1`，SW1（PA1）电源键会执行两秒开机确认、运行态扫描和长按软关机。串口调试使用 PA0 / 115200，启动日志直接引用同一版本宏。每次人体/骑行实验都应把设备地址、固件版本、模型版本和标定 header 的来源与码表导出文件一起登记；仅凭温度列无法判断数据使用了哪套门控和系数。
 
 CORE 温度通知的 Core 和 Skin 都是有符号百分之一摄氏度。当前实现把三个阶段分开：原始 Sensor 样本先通过 CRC、物理范围和 `30~45°C` 佩戴保护窗；5 点中值和 EWMA 形成接触温度；连续约 30 秒有效接触后，才把该固定胸带位置的滤波值标记为 Trusted Skin。`32~40°C` 是典型贴肤证据和重新佩戴辅助条件，不是可信皮温捷径，也不是人体核心温度范围。可信皮温建立后，若滤波值持续低于 `31.50°C` 约 60 秒，则锁存为脱落并清空 Skin/Core 资格，防止离体后稳定在 `30.3°C` 一类环境温度时继续上报旧值；重新回到典型贴肤温度后仍须重新完成预热。可信皮温建立后，自定义 CORE 约 1 Hz 附带 Skin，Core 在模型预热阶段明确为 `0x7FFF`。
 
@@ -191,7 +199,7 @@ Battery Level 始终返回协议规定的 `0-100`。当前板级没有独立 fue
 
 PB7 (`IO_PORTB_07`) 由 M601 1-Wire 总线独占：
 
-- 传感器 DQ 必须连接 PB7，并按 M601 电气要求提供外部上拉；内部上拉只作为默认释放状态，不能替代硬件验证。
+- 传感器 DQ 接 PB7。引脚释放时切为输入并关闭内部上下拉，由外部电阻拉至 VDDIO。穿戴板实装 R3（4.7 kΩ），接线见[硬件装配说明](hardware/README.md)。
 - 总线采用开漏式时序，低电平由芯片驱动，释放阶段切换为输入。
 - 板级配置已关闭 ADKEY、IOKEY、触摸键、握手、充电和其他可能占用 PB7 的功能。
 - 禁止在新模块、板级回调或调试代码中再次把 PB7 配置为触摸、握手、按键、LED 或普通输出。

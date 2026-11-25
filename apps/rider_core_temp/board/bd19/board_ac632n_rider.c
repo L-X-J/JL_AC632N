@@ -63,18 +63,6 @@ static void rider_power_key_gpio_init(void)
     gpio_set_direction(RIDER_BOARD_POWER_KEY_PORT, 1);
 }
 
-/** 将 KEY2(PA2) 配置为输入；本轮无业务回调，仅初始化脚位。 */
-static void rider_key2_gpio_init(void)
-{
-    if (RIDER_BOARD_DIAG_IOKEY2_PORT == NO_CONFIG_PORT) {
-        return;
-    }
-    gpio_set_die(RIDER_BOARD_DIAG_IOKEY2_PORT, 1);
-    gpio_set_pull_down(RIDER_BOARD_DIAG_IOKEY2_PORT, 0);
-    gpio_set_pull_up(RIDER_BOARD_DIAG_IOKEY2_PORT, 1);
-    gpio_set_direction(RIDER_BOARD_DIAG_IOKEY2_PORT, 1);
-}
-
 /** 通过板级适配边界返回 KEY1 当前物理电平是否按下。 */
 uint8_t rider_board_power_key_pressed(void)
 {
@@ -118,7 +106,6 @@ static void rider_close_gpio(void)
     rider_protect_port(groups, RIDER_BOARD_DIAG_LED2_PORT);
     rider_protect_port(groups, RIDER_BOARD_DIAG_LED3_PORT);
     rider_protect_port(groups, RIDER_BOARD_DIAG_IOKEY1_PORT);
-    rider_protect_port(groups, RIDER_BOARD_DIAG_IOKEY2_PORT);
 #endif
 #if TCFG_UART0_ENABLE
     rider_protect_port(groups, TCFG_UART0_TX_PORT);
@@ -200,7 +187,6 @@ void board_power_init(void)
 {
     power_init(&power_param);
     rider_power_key_gpio_init();
-    rider_key2_gpio_init();
     gpio_longpress_pin0_reset_config(IO_PORTA_09, 0, 0);
     gpio_shortpress_reset_config(0);
     power_set_callback(TCFG_LOWPOWER_LOWPOWER_SEL,

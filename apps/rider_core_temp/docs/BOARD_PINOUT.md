@@ -9,8 +9,8 @@ BLE 协议帧布局见 [BLE_PROTOCOL.md](./BLE_PROTOCOL.md)；**本轮脚位适�
 | 功能 | 旧板（DevKit / 代码原值） | 新板（产品已定） | 板级宏 |
 |---|---|---|---|
 | 温感 DQ（M601 / GTM601 1-Wire） | PB7 `IO_PORTB_07` | **PB7**（保持） | `m601_1wire.c` 内 `RIDER_M601_DQ_PORT` |
-| KEY1 / 电源键业务 | PB3 `IO_PORTB_03` | **PA1** | `RIDER_BOARD_POWER_KEY_PORT` + `wk_param.port[1]` |
-| KEY2 | 旧诊断 IOKey2=PB1；产品 KEY2 原无独立定义 | **PA2**（仅输入初始化，无业务回调） | `RIDER_BOARD_DIAG_IOKEY2_PORT` |
+| SW1 / KEY1 电源键 | PB3 `IO_PORTB_03` | **PA1** | `RIDER_BOARD_POWER_KEY_PORT` + `wk_param.port[1]` |
+| KEY2 | 旧诊断 IOKey2=PB1；产品 KEY2 原无独立定义 | **禁用**（v0.0.2 的 PA2 未连接） | `RIDER_BOARD_DIAG_IOKEY2_PORT` |
 | 红灯 RED | 诊断 LED1=PB6；电源灯=PB5 | **PA7**（红灯兼电源指示） | `RIDER_BOARD_DIAG_LED1_PORT` / `RIDER_BOARD_POWER_LED_PORT` |
 | 蓝灯 BLUE | 诊断 LED3=PB4 | **PA8**（传感器诊断） | `RIDER_BOARD_DIAG_LED3_PORT` |
 | 独立绿灯 | 诊断 LED2=PB5（与电源灯同脚） | **无**（`NO_CONFIG_PORT`，温度状态挂蓝灯） | `RIDER_BOARD_DIAG_LED2_PORT` |
@@ -22,7 +22,7 @@ BLE 协议帧布局见 [BLE_PROTOCOL.md](./BLE_PROTOCOL.md)；**本轮脚位适�
 
 | 冲突项 | 旧配置 | 处理 |
 |---|---|---|
-| `UART_DB_TX/RX` | PA1 / PA2 | 已改为 `NO_CONFIG_PORT`，避免占 KEY1/KEY2 |
+| `UART_DB_TX/RX` | PA1 / PA2 | 已改为 `NO_CONFIG_PORT`，保留 PA1 电源键，PA2 空置 |
 | `TCFG_UART0_TX` | PB5（过渡） | **排障改回 PA0**（芯片夹）；量产再定是否悬空 |
 | 硬件 I2C 组 `'C'` | PA7 / PA8 | 保持 `'B'`（PA9/PA10）；**禁止**改 `'C'` 抢灯脚 |
 | FLASH SPI CS | PB6 | 新板未用 PB6，可保留 |
@@ -31,7 +31,6 @@ BLE 协议帧布局见 [BLE_PROTOCOL.md](./BLE_PROTOCOL.md)；**本轮脚位适�
 ## 行为摘要（新板）
 
 - **KEY1=PA1**：承接旧 PB3 电源键路径（2 s 开机确认、运行态短按反馈、长按软关机）；唤醒源仍为 `wk_param.port[1]`。
-- **KEY2=PA2**：板级与诊断仅做输入上拉初始化；本轮无打印、无闪灯、不上报 BLE。
 - **RED=PA7**：BLE 状态（广播慢闪 / 连接常亮）与电源键仲裁共用；电源键占用期间诊断不改写该脚。
 - **BLUE=PA8**：传感器/温度状态（无独立绿灯时挂此灯）；CRC/超范围故障优先。
 - **TEMP=PB7**：1-Wire 独占，与旧板一致。
@@ -43,6 +42,5 @@ BLE 协议帧布局见 [BLE_PROTOCOL.md](./BLE_PROTOCOL.md)；**本轮脚位适�
 2. **KEY1**：关机态按住 ≥2 s 应开机，红灯开机提示；运行态长按 ≥2 s 红灯快闪后软关机。
 3. **红/蓝灯**：广播时红灯慢闪；连上常亮；贴肤预热/就绪时观察蓝灯节奏；无传感器时蓝灯快闪。
 4. **温感**：PB7 接 M601/GTM601，确认采样序号递增、CRC 正常。
-5. **KEY2**：确认仅为输入，按下不改变 BLE/灯语/日志业务。
-6. **串口 / USB**：USB-TTL RX 接 **PA0**（115200）；USB DP/DN 保持关闭配置下的高阻清理。
-7. **BLE**：用 Central 核对 UUID/帧长度/字段与改前一致；按键不上报。
+5. **串口 / USB**：USB-TTL RX 接 **PA0**（115200）；USB DP/DN 保持关闭配置下的高阻清理。
+6. **BLE**：用 Central 核对 UUID/帧长度/字段与改前一致；按键不上报。

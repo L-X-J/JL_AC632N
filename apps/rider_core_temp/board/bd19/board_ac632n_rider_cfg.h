@@ -32,7 +32,7 @@
 //*********************************************************************************//
 /*
  * 新板脚位（产品已定）：
- *   KEY1=PA1（承接旧电源键业务）、KEY2=PA2（仅输入）、RED=PA7、BLUE=PA8、
+ *   KEY1=PA1（承接旧电源键业务）、RED=PA7、BLUE=PA8、
  *   温感=PB7（M601/GTM601 1-Wire）、调试串口=PA0（排障）、USB DP/DN 不改。
  * 旧开发板 J12 跳线映射见 docs/BOARD_PINOUT.md；量产改脚只动本文件宏。
  */
@@ -47,7 +47,7 @@
 #define RIDER_BOARD_DIAG_LED2_PORT          NO_CONFIG_PORT // 新板无独立绿灯；温度状态改挂蓝灯
 #define RIDER_BOARD_DIAG_LED3_PORT          IO_PORTA_08   // 蓝灯（传感器诊断，旧板 PB4）
 #define RIDER_BOARD_DIAG_IOKEY1_PORT        NO_CONFIG_PORT // KEY1 由电源状态机独占，诊断不再扫描
-#define RIDER_BOARD_DIAG_IOKEY2_PORT        IO_PORTA_02   // KEY2，仅输入初始化，本轮无业务回调
+#define RIDER_BOARD_DIAG_IOKEY2_PORT        NO_CONFIG_PORT  // 单键板，PA2 未连接
 #define RIDER_BOARD_DIAG_LED_ACTIVE_LEVEL   1
 #define RIDER_BOARD_DIAG_KEY_ACTIVE_LEVEL   0
 
@@ -63,7 +63,7 @@
 #define RIDER_CORE_TEMP_PUBLISH_MODE         RIDER_CORE_TEMP_PUBLISH_EXPERIMENTAL
 #endif
 
-/* AT_CHART 调试口：勿占用 KEY1(PA1)/KEY2(PA2)；本产品未使用，全部置空 */
+/* AT_CHART 调试口：勿占用 电源键 SW1(PA1)；本产品未使用，全部置空 */
 #define UART_DB_TX_PIN                      NO_CONFIG_PORT
 #define UART_DB_RX_PIN                      NO_CONFIG_PORT
 #define UART_DB_RTS_PIN                     NO_CONFIG_PORT

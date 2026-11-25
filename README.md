@@ -47,7 +47,9 @@ AC63 系列通用蓝牙SDK 固件程序
 
 * 蓝牙应用 : [Rider CoreTemp](./apps/rider_core_temp)，AC632N 单 BLE 外设，用于 PB7 上的 M601 温度采集和 CORE 兼容协议广播；boot/OTA 与应用 UART0 调试输出统一为 `PA0 / 115200 8N1`，接线和 ASCII 日志约束见 [Rider CoreTemp 调试说明](./apps/rider_core_temp/DEBUG.md)。
 
-  Rider 板级电源接口固定为 `PB3` 低电平有效按键和 `PB5` 高电平点亮指示灯；PB5 的电源反馈优先于温度诊断显示，反馈结束后恢复诊断状态。`PB7` 继续独占 M601 1-Wire，`PA0` 继续作为 UART0 TX，J12 的 PB6/PB4 与 PB0/PB1 映射不变。
+  v0.0.2 穿戴板使用 PA1 电源键、PA7 红灯、PA8 蓝灯，PB7 接 M601。PCB 为 27 × 18.5 mm 四层板，采用板载陶瓷天线。打样前请核对装配说明中的 D4 天线保护管选型。
+
+  [PCB、BOM 与装配说明](apps/rider_core_temp/hardware/README.md) · [3D 打印清单](apps/rider_core_temp/hardware/Rider-JLC3DP-list.csv) · [整机装配视频](apps/rider_core_temp/hardware/render/Rider-assembly.mp4)
 
 * 微信小程序调试台 : [Rider CoreTemp Debug](./wechat_miniprogram/rider_core_temp_debug)，连接 Rider 固件的 `0x2110/0x2111` 调试服务，按 200 ms 接收最新温度快照并导出 CSV。
 
@@ -117,7 +119,7 @@ AGENT.md            架构约束真相源
 
 ### Rider CoreTemp 固件
 
-Rider 的电源手势由 `PB3` 按键和 `PB5` 指示灯状态机负责：关机唤醒后须持续按住 2 秒，运行中长按 2 秒后执行 3 次“灭 100 ms、亮 100 ms”再软关机；PB5 反馈期间暂时覆盖温度诊断，结束后恢复。该行为及时序参考附加 AB202X 文档，但本项目不采用其硬件映射，也不修改现有 BLE 调试帧。
+Rider 的电源手势由 `PA1` 按键和 `PA7` 红灯状态机负责：关机唤醒后须持续按住 2 秒，运行中长按 2 秒后执行 3 次“灭 100 ms、亮 100 ms”再软关机；电源反馈期间优先使用 PA7 红灯，结束后交还 BLE 状态显示。该行为及时序参考附加 AB202X 文档，但本项目不采用其硬件映射，也不修改现有 BLE 调试帧。
 
 进入 `apps/rider_core_temp` 后，可使用 `make ac632n_rider_core_temp` 构建独立固件。应用只启用 BLE 外设角色，设备名固定为 `ICXL-RTemp`；PB7 由 `modules/temp/m601_1wire.c` 独占，`modules/temp/rider_temp_filter.c` 负责滤波和佩戴状态，`modules/bt/core_temp_gatt.c` 编排 GATT、`modules/bt/rider_temp_codec.c` 负责可测试的温度字节编码，J12 LED/按键诊断由 `modules/diag/rider_board_diag.c` 提供。温度链路明确保留 Sensor、Trusted Skin、Experimental Core 三条时间线：`30~45°C` 是宽泛佩戴保护窗，5 个样本只填满中值窗口，连续约 30 秒有效接触后才建立可信皮温；`32~40°C` 仅作为典型胸部贴肤和脱落恢复证据，不能提前跳过 30 秒门控。可信后，自定义 CORE 约 1 Hz 稳定上报 Skin，核心字段先保持 `0x7FFF`；Core V1 再积累约 5 分钟可信皮温历史，随后约 1 Hz 更新实验性核心候选，HTS 约每 10 秒上报一次 Core。可信皮温建立后若滤波值持续低于 `31.50°C` 约 60 秒，也会判为离体并清空当前 episode；重新贴肤须回到脱落前峰值附近并重新完成可信与模型预热。通用头文件默认使用 `SHADOW`；当前 AC632N 板级显式使用 `EXPERIMENTAL`，用于把可追溯但尚未验证的核心候选送到码表导出，不能宣称为医疗或已验证核心体温。完成完整骑行 Session 留出标定后才可切换 `STRICT`。平均温度仍由码表对有效样本统计。开发板 J12 的脚位和日志格式见 [Rider CoreTemp 模块说明](./apps/rider_core_temp/README.md)，公式、参数和验证记录见 [单 M601 温度算法研究与验证](./doc/ICXL-CoreTemp-Ride/单M601温度算法研究与验证.md)，协议字段见 [CORE2 BLE 协议说明](./doc/ICXL-CoreTemp-Ride/CORE2_BLE_协议说明.md)。
 

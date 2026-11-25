@@ -342,7 +342,7 @@ static void rider_diag_dump_state(void)
              (unsigned)snapshot.heart_rate_used);
 }
 
-/** 诊断按键回调：KEY1 已移交电源状态机；KEY2 本轮仅输入、无业务。 */
+/** 电源键由电源状态机处理，单键板禁用诊断按键。 */
 static void rider_diag_button_pressed(enum rider_diag_key_index index)
 {
     if (index == RIDER_DIAG_KEY_1) {
@@ -350,7 +350,6 @@ static void rider_diag_button_pressed(enum rider_diag_key_index index)
         log_info("button: KEY1 由电源状态机处理，诊断忽略\n");
         return;
     }
-    /* KEY2：只初始化为输入，本轮不上报 BLE、不打印、不闪灯 */
     (void)index;
 }
 
