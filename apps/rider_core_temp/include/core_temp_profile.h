@@ -121,8 +121,7 @@ static const uint8_t rider_core_temp_profile_data[] = {
     0x0a, 0x00, 0x0a, 0x01, 0x27, 0x00, 0x02, 0x29, 0x00, 0x00,
 
 #if RCSP_BTMATE_EN
-    /* Optional Jieli RCSP OTA service.  It is absent from the default Rider
-     * image so a collector cannot mistake a debug-only build for an updater. */
+    /* Board builds with RCSP OTA retain the existing update service. */
     /* 0x0028 PRIMARY_SERVICE ae00 */
     0x0a, 0x00, 0x02, 0x00, 0x28, 0x00, 0x00, 0x28, 0x00, 0xae,
     /* 0x0029 CHARACTERISTIC ae01 WRITE_WITHOUT_RESPONSE | DYNAMIC */

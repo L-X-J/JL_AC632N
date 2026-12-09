@@ -4,6 +4,28 @@
 
 #include "rider_temp_codec.h"
 
+/* The wire fixture supplies the three M601 diagnostics of debug frame v2. */
+void rider_temp_copy_m601_diag(rider_m601_diag_t *diag)
+{
+    *diag = (rider_m601_diag_t){.bus_flags = 2, .fail_phase = 3, .fail_streak = 4};
+}
+
+static void test_control_point_vectors(void)
+{
+    const uint8_t update[] = {0x13, 0xa8}, zero[] = {0x13, 0};
+    const uint8_t extra[] = {0x13, 80, 0}, unsupported[] = {0x0d, 0xff};
+    uint8_t bpm = 77;
+    uint8_t response[3];
+
+    uint8_t result = rider_decode_core_control_point(update, 2, &bpm);
+    rider_encode_core_control_response(response, update[0], result);
+    assert(bpm == 168 && response[0] == 0x80 && response[1] == 0x13 && response[2] == 1);
+    assert(rider_decode_core_control_point(zero, 2, &bpm) == 3 && bpm == 168);
+    assert(rider_decode_core_control_point(extra, 3, &bpm) == 3 && bpm == 168);
+    assert(rider_decode_core_control_point(unsupported, 2, &bpm) == 2 && bpm == 168);
+    assert(rider_decode_core_control_point(update, 1, &bpm) == 1 && bpm == 0);
+}
+
 /** Verify that custom CORE fields preserve hundredths of a degree. */
 static void test_core_frame_keeps_centi_degree_precision(void)
 {
@@ -36,7 +58,7 @@ static void test_core_frame_reports_received_heart_rate(void)
     snapshot.quality = RIDER_TEMP_QUALITY_GOOD;
     snapshot.heart_rate = 160;
     snapshot.heart_rate_valid = 1;
-    snapshot.heart_rate_used = 1;
+    snapshot.heart_rate_used = 0;
     length = rider_encode_core_temperature_frame(frame, sizeof(frame),
                                                   3750, &snapshot);
 
@@ -44,6 +66,13 @@ static void test_core_frame_reports_received_heart_rate(void)
     assert(frame[0] == 0x15); /* Skin, Quality & State, and HR are present. */
     assert(frame[5] == 0x23); /* Good + receiving HR signal. */
     assert(frame[6] == 160);
+    assert(rider_core_data_quality_for_recording(&snapshot) == 3);
+    snapshot.heart_rate_used = 1;
+    assert(rider_core_data_quality_for_recording(&snapshot) == 19);
+    snapshot.heart_rate_constant = 1;
+    assert(rider_core_data_quality_for_recording(&snapshot) == 18);
+    assert(rider_encode_core_temperature_frame(frame, sizeof(frame), 3750, &snapshot) == 7);
+    assert(frame[5] == 0x22);
 }
 
 /** Trusted skin remains exportable while Core is explicitly unavailable. */
@@ -125,7 +154,8 @@ static void test_debug_frame_has_stable_offsets(void)
     assert(frame[10] == 0xc5 && frame[11] == 0x0d); /* Skin 35.25 C. */
     assert(frame[12] == 0x5b && frame[13] == 0x0e); /* Core 36.75 C. */
     assert(frame[14] == 0x4c && frame[15] == 0x0e); /* Published 36.60 C. */
-    assert(frame[31] == 144 && frame[37] == 88 && frame[40] == 1);
+    assert(frame[31] == 144 && frame[36] == 2 && frame[37] == 3 &&
+           frame[38] == 4 && frame[40] == 1);
 }
 
 /** Invalid fields must remain explicit and must not become a zero reading. */
@@ -149,6 +179,7 @@ static void test_debug_frame_uses_unavailable_sentinel(void)
 /** Run the protocol codec contract checks. */
 int main(void)
 {
+    test_control_point_vectors();
     test_core_frame_keeps_centi_degree_precision();
     test_core_frame_reports_received_heart_rate();
     test_core_frame_keeps_skin_during_core_warmup();

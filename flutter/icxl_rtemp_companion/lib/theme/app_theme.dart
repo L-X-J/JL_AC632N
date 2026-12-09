@@ -1,177 +1,101 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-/// Apple-HIG-inspired visual tokens for ICXL-RTemp companion.
 abstract final class AppTokens {
-  // Light
-  static const Color lightScaffold = Color(0xFFF2F2F7); // secondarySystemBackground
-  static const Color lightCard = Color(0xFFFFFFFF); // systemBackground
-  static const Color lightSeparator = Color(0xFFC6C6C8);
-
-  // Dark — never pure black fills
-  static const Color darkScaffold = Color(0xFF1C1C1E);
-  static const Color darkCard = Color(0xFF2C2C2E);
-  static const Color darkSeparator = Color(0xFF38383A);
-
-  // Accent + soft semantics
-  static const Color systemBlue = Color(0xFF007AFF);
-  static const Color semanticGreen = Color(0xFF34C759);
-  static const Color semanticAmber = Color(0xFFFF9500);
-  static const Color semanticRed = Color(0xFFFF3B30);
-  static const Color secondaryLabelLight = Color(0xFF8E8E93);
-  static const Color secondaryLabelDark = Color(0xFF8E8E93);
-
-  static const double largeTitleSize = 34;
-  static const double cardTitleSize = 17;
-  static const double bodySize = 17;
-  static const double secondarySize = 15;
-  static const double footnoteSize = 13;
-
-  static const double cardRadius = 12;
-  static const double pageHorizontal = 16;
-  static const double betweenCards = 16;
-  static const double cardPadding = 12;
-  static const double minTouch = 44;
+  static const ink = Color(0xFF103D36);
+  static const mint = Color(0xFFA9EBC9);
+  static const coral = Color(0xFFFF865D);
+  static const cardRadius = 20.0;
+  static const footnoteSize = 12.0;
+  static const numbers = [FontFeature.tabularFigures()];
 }
 
 ThemeData buildAppTheme(Brightness brightness) {
-  final isDark = brightness == Brightness.dark;
-  final seed = AppTokens.systemBlue;
-  final scheme = ColorScheme.fromSeed(
-    seedColor: seed,
-    brightness: brightness,
-    primary: AppTokens.systemBlue,
-    surface: isDark ? AppTokens.darkCard : AppTokens.lightCard,
-  ).copyWith(
-    surfaceContainerLowest: isDark ? AppTokens.darkScaffold : AppTokens.lightScaffold,
-    error: AppTokens.semanticRed,
+  final dark = brightness == Brightness.dark;
+  final scheme =
+      ColorScheme.fromSeed(
+        seedColor: AppTokens.ink,
+        brightness: brightness,
+      ).copyWith(
+        primary: dark ? AppTokens.mint : const Color(0xFF146450),
+        onPrimary: dark ? AppTokens.ink : Colors.white,
+        primaryContainer: dark
+            ? const Color(0xFF214A3D)
+            : const Color(0xFFDBF4E4),
+        onPrimaryContainer: dark ? AppTokens.mint : const Color(0xFF154C3B),
+        tertiary: dark ? AppTokens.coral : const Color(0xFFAD4320),
+        surface: dark ? const Color(0xFF182721) : Colors.white,
+        onSurface: dark ? const Color(0xFFF0F5EF) : const Color(0xFF182B24),
+        onSurfaceVariant: dark
+            ? const Color(0xFFA9BCB0)
+            : const Color(0xFF53665A),
+        outlineVariant: dark
+            ? const Color(0xFF34483B)
+            : const Color(0xFFDBE4D9),
+      );
+  final background = dark ? const Color(0xFF101A16) : const Color(0xFFF3F6F0);
+  final base = ThemeData(useMaterial3: true, colorScheme: scheme);
+  final text = base.textTheme.apply(
+    bodyColor: scheme.onSurface,
+    displayColor: scheme.onSurface,
   );
-
-  final scaffold = isDark ? AppTokens.darkScaffold : AppTokens.lightScaffold;
-  final card = isDark ? AppTokens.darkCard : AppTokens.lightCard;
-  final secondary =
-      isDark ? AppTokens.secondaryLabelDark : AppTokens.secondaryLabelLight;
-
-  final textTheme = TextTheme(
-    displayLarge: TextStyle(
-      fontSize: AppTokens.largeTitleSize,
-      fontWeight: FontWeight.bold,
-      letterSpacing: 0.37,
-      height: 1.2,
-      color: scheme.onSurface,
+  final body = text.copyWith(
+    headlineLarge: text.headlineLarge?.copyWith(
+      fontWeight: FontWeight.w800,
+      letterSpacing: -1.2,
     ),
-    titleMedium: TextStyle(
-      fontSize: AppTokens.cardTitleSize,
-      fontWeight: FontWeight.w600,
-      color: scheme.onSurface,
+    titleLarge: text.titleLarge?.copyWith(
+      fontWeight: FontWeight.w700,
+      letterSpacing: -.5,
     ),
-    bodyLarge: TextStyle(
-      fontSize: AppTokens.bodySize,
-      fontWeight: FontWeight.w400,
-      color: scheme.onSurface,
-    ),
-    bodyMedium: TextStyle(
-      fontSize: AppTokens.secondarySize,
-      fontWeight: FontWeight.w400,
-      color: secondary,
-    ),
-    bodySmall: TextStyle(
-      fontSize: AppTokens.footnoteSize,
-      fontWeight: FontWeight.w400,
-      color: secondary,
+    titleMedium: text.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+    bodySmall: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+    labelSmall: text.labelSmall?.copyWith(
+      fontWeight: FontWeight.w700,
+      letterSpacing: 1.5,
     ),
   );
-
-  return ThemeData(
-    useMaterial3: true,
-    brightness: brightness,
-    colorScheme: scheme,
-    scaffoldBackgroundColor: scaffold,
-    canvasColor: scaffold,
-    cardColor: card,
-    dividerColor: isDark ? AppTokens.darkSeparator : AppTokens.lightSeparator,
-    textTheme: textTheme,
-    primaryTextTheme: textTheme,
-    appBarTheme: AppBarTheme(
-      backgroundColor: scaffold,
-      foregroundColor: scheme.onSurface,
+  final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(14));
+  return base.copyWith(
+    scaffoldBackgroundColor: background,
+    textTheme: body,
+    dividerColor: scheme.outlineVariant,
+    appBarTheme: AppBarThemeData(
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: false,
-      titleTextStyle: textTheme.titleMedium,
+      backgroundColor: background,
+      foregroundColor: scheme.onSurface,
     ),
     cardTheme: CardThemeData(
-      color: card,
+      color: scheme.surface,
       elevation: 0,
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppTokens.cardRadius),
+        side: BorderSide(color: scheme.outlineVariant),
       ),
-    ),
-    listTileTheme: ListTileThemeData(
-      minVerticalPadding: 12,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-      iconColor: AppTokens.systemBlue,
-      textColor: scheme.onSurface,
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        backgroundColor: AppTokens.systemBlue,
-        foregroundColor: Colors.white,
-        minimumSize: const Size(64, AppTokens.minTouch),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
-        textStyle: const TextStyle(
-          fontSize: AppTokens.bodySize,
-          fontWeight: FontWeight.w600,
-        ),
+        minimumSize: const Size(48, 48),
+        shape: shape,
+        textStyle: body.titleSmall,
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        foregroundColor: AppTokens.systemBlue,
-        minimumSize: const Size(64, AppTokens.minTouch),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
-      ),
-    ),
-    textButtonTheme: TextButtonThemeData(
-      style: TextButton.styleFrom(
-        foregroundColor: AppTokens.systemBlue,
-        minimumSize: const Size(44, AppTokens.minTouch),
+        minimumSize: const Size(48, 48),
+        shape: shape,
+        textStyle: body.titleSmall,
+        side: BorderSide(color: scheme.outlineVariant),
       ),
     ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-    ),
-    cupertinoOverrideTheme: CupertinoThemeData(
-      brightness: brightness,
-      primaryColor: AppTokens.systemBlue,
-      scaffoldBackgroundColor: scaffold,
-      barBackgroundColor: scaffold,
+      shape: shape,
     ),
   );
 }
 
-Color cardBackground(BuildContext context) {
-  final brightness = Theme.of(context).brightness;
-  return brightness == Brightness.dark
-      ? AppTokens.darkCard
-      : AppTokens.lightCard;
-}
-
-Color scaffoldBackground(BuildContext context) {
-  final brightness = Theme.of(context).brightness;
-  return brightness == Brightness.dark
-      ? AppTokens.darkScaffold
-      : AppTokens.lightScaffold;
-}
-
-Color secondaryLabel(BuildContext context) {
-  return Theme.of(context).brightness == Brightness.dark
-      ? AppTokens.secondaryLabelDark
-      : AppTokens.secondaryLabelLight;
-}
+Color secondaryLabel(BuildContext context) =>
+    Theme.of(context).colorScheme.onSurfaceVariant;

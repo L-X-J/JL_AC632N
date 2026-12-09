@@ -24,7 +24,7 @@ Rider 的 boot/OTA 调试和应用日志统一复用 `PA0 / 115200`（排障配�
 
 ### 烧录版本确认
 
-当前固件版本为 `0.1.8`，唯一真相源是 `include/rider_core_temp.h` 中的 `RIDER_CORE_TEMP_FIRMWARE_VERSION`。`app_main()` 会初始化 J12 板级诊断并启动 BLE；当前 `RIDER_POWER_KEY_ENABLE=1`，PB3 电源键执行两秒开机确认、运行态扫描和长按软关机。启动日志中的 Firmware Revision 直接引用该版本宏，BLE Device Information `0x2A26` 也应返回同一版本。
+当前固件版本为 `0.3.0`，唯一真相源是 `include/rider_core_temp.h` 中的 `RIDER_CORE_TEMP_FIRMWARE_VERSION`。`app_main()` 会初始化 J12 板级诊断并启动 BLE；当前 `RIDER_POWER_KEY_ENABLE=1`，穿戴板的 PA1 电源键执行两秒开机确认、运行态扫描和长按软关机。启动日志中的 Firmware Revision 直接引用该版本宏，BLE Device Information `0x2A26` 也应返回同一版本。
 
 ### 接线
 
@@ -103,29 +103,20 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tools/test_rider_core_temp_serial.
 - `sensor_seq`、`skin_seq`、`core_seq`：分别对应三条数据时间线的来源序号。
 - `32767`：对应温度当前无有效值。
 - `contact_samples`：可信皮温门控样本数，达到约 30 后才允许可信皮温。
-- `typical`：连续 `32~40°C` 的典型贴肤证据计数，不会提前解锁可信皮温。
-- `history_s`：Core V1 历史预热秒数，达到约 300 后才进入 `READY`。
-- `hr_used=1`：本次 Core 候选实际使用了心率，不仅表示收到过心率。
+- `typical`：连续 `33.5~41°C` 的典型贴肤证据计数，不会提前解锁可信皮温。
+- 冷启动时观察分钟心率历史。V2 需要 10 个完整有效分钟，单次心率写入不能使 Core 就绪。
+- 用调试帧 `@40` 核对已发布估算是否采用心率。`hr_valid` 只表示当前收到有效 BPM。
 
-皮温状态 `0/1/2/3/4/5` 分别为 `NO_DEVICE/NOT_WORN/CONTACT_SETTLING/SKIN_TRUSTED/DETACH_SUSPECTED/STALE`；Core 状态 `0/1/2/3/4` 分别为 `EMPTY/WARMUP/READY/HOLD/INVALID`。`model=v1/0` 是 Skin-only，`model=v1/1` 是 Skin+HR；无效温度不会伪装成 `0°C`。
+调试帧 `@39` 应为模型版本 2。皮温仍有 NO_DEVICE、NOT_WORN、CONTACT_SETTLING、SKIN_TRUSTED、DETACH_SUSPECTED、STALE 状态；观察 CORE 的 `READY`、有效位和数值，缺失时应读到 `0x7FFF`。
 
 若持续出现 `status=2`，应优先核对 M601 CRC 多项式和 PB7 上拉/时序；若持续出现 `status=1`，应核对 PB7 连线、外部上拉和传感器供电；若持续出现 `status=4`，应确认传感器贴合位置并按实际佩戴曲线校准区间。
 
-### 标定和模型日志
+### 骑行估算排障
 
-单 M601 核心估算的离线拟合、连续留出时段验证和 `<=0.5°C` 误差门槛见 [`单M601温度算法研究与验证.md`](../../doc/ICXL-CoreTemp-Ride/单M601温度算法研究与验证.md)。当前板级使用 `EXPERIMENTAL` 是为了采集真实场景数据，不代表模型已经通过验证；完成标定和门槛审查后再切换 `STRICT`，不要把实验候选误称为医疗核心体温。
-
-标定 CSV 至少提供 `timestamp`、可信皮温、参考核心温度和可信状态；可选提供 `heart_rate`、`heart_rate_valid`、参考皮温与 `session_id`。如果包含多次实验，应按完整时段留出，例如：
-
-```sh
-python3 tools/rider_core_temp_calibrate.py samples.csv --holdout-session exercise
-```
-
-这样可以避免同一运动时段同时出现在拟合集和验证集。滤波状态机、标定工具和串口契约的主机回归统一运行：
-
-```sh
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools -p 'test_*.py'
-```
+1. 红灯广播时慢闪；从零连接进入已连接时快闪三下后熄灭。先核对 DURA 的 `0x13` 和 `dura_forwarded`，仅有 BLE 连接不会开始骑行估算。
+2. 检查 `skin_valid`。固定胸带位置的皮温可信且心率持续新鲜时，V2 才积累分钟平均心率。冷启动需 10 个有效分钟。等待、预热期间温度灯可慢闪，CRC 错误也显示同样的慢闪，可凭 `sensor_status` 区分。
+3. 检查 `2101` 的 Core 字段和 `2111` 的有效位。就绪时温度灯三闪后熄灭。关闭心率输入、其所属连接断开或超过 10 秒未更新后，Core 应不可用，Skin 应继续采集。已收到有效值的 HTS 订阅方应收到一次 NaN。
+4. 已就绪模型短暂断流后，若佩戴一直可信、缺口不超过 60 秒，恢复后至少要再取得完整一分钟心率才能发布；中断更久则重新预热。记录骑行会话、两端固件与参考核心温度后才可评估误差，V1 的离线系数与标定结果不适用于 V2。
 
 典型输出仍是可复制的 ASCII 文本，例如：
 
@@ -154,6 +145,8 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools -p 'test_*.py'
 
 这是 `put_buf()` 的预期结果，不是串口编码错误。它用于显示原始 scratchpad、BLE 帧和广播字节；每个字节都会被转换为 ASCII 十六进制字符。
 
+DURA 联调时，保存 `0x2102` 的写请求、结果指示、连接句柄和单调时钟，与手表、码表显示的心率对齐。双连接顺序、超时和恢复的通过条件见[DURA 心率接入、协议映射与真机验收](docs/BLE_PROTOCOL.md#dura-心率接入)。
+
 ## 5. 构建与硬件验证
 
 在仓库根目录执行：
@@ -162,4 +155,4 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools -p 'test_*.py'
 make ac632n_rider_core_temp
 ```
 
-烧录后按本说明连接串口，确认出现 Firmware Revision `0.1.8`、M601 初始化和 BLE 生命周期日志，并扫描到 `ICXL-RTemp`。测试 PB3 时，按住至少 2 秒完成开机确认；运行中持续按住约 2 秒应进入关机快闪，随后执行软关机。
+烧录后按本说明连接串口，确认出现 Firmware Revision `0.3.0`、M601 初始化和 BLE 生命周期日志，并扫描到 `ICXL-RTemp`。连接调试 App 后至少连续观察 60 个 `M601 read` 序号：正常接线和稳定贴肤时 `status=0`、`crc=计算值/接收值` 应持续一致，不应再按固定周期出现 `status=2`；若仍有 CRC，记录对应 9 字节 `put_buf`、`bus_flags` 和供电波形后再判断外部上拉或硬件干扰。测试穿戴板电源键 PA1 时，按住至少 2 秒完成开机确认；运行中持续按住约 2 秒应进入关机快闪，随后执行软关机。

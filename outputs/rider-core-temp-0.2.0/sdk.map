@@ -1,0 +1,2298 @@
+Archive member included to satisfy reference by file (symbol)
+
+../../../../cpu/bd19/liba/cpu.a(crc16.c.o)
+                              objs/cpu/bd19/setup.c.o (symbol from plugin) (__crc16_mutex_init)
+../../../../cpu/bd19/liba/cpu.a(uart.c.o)
+                              objs/cpu/bd19/adc_api.c.o (symbol from plugin) (delay)
+../../../../cpu/bd19/liba/cpu.a(clock.c.o)
+                              objs/cpu/bd19/setup.c.o (symbol from plugin) (clock_dump)
+../../../../cpu/bd19/liba/cpu.a(gpio.c.o)
+                              objs/apps/rider_core_temp/board/bd19/board_ac632n_rider.c.o (symbol from plugin) (usb1_iomode)
+../../../../cpu/bd19/liba/cpu.a(wdt.c.o)
+                              objs/apps/common/update/update.c.o (symbol from plugin) (wdt_clear)
+../../../../cpu/bd19/liba/cpu.a(efuse.c.o)
+                              objs/cpu/bd19/charge.c.o (symbol from plugin) (get_vbat_trim)
+../../../../cpu/bd19/liba/cpu.a(debug.c.o)
+                              objs/apps/common/update/testbox_update.c.o (symbol from plugin) (ram_protect_close)
+../../../../cpu/bd19/liba/cpu.a(vm.c.o)
+                              objs/apps/common/third_party_profile/common/custom_cfg.c.o (symbol from plugin) (sfc_read)
+../../../../cpu/bd19/liba/cpu.a(p33.c.o)
+                              objs/cpu/bd19/adc_api.c.o (symbol from plugin) (adc_pmu_ch_select)
+../../../../cpu/bd19/liba/cpu.a(power_hw.c.o)
+                              clock.c.o (symbol from plugin) (delay_p11_tmr1_lrc)
+../../../../cpu/bd19/liba/cpu.a(power_wakeup.c.o)
+                              power_hw.c.o (symbol from plugin) (p33_wakeup_irq_handler)
+../../../../cpu/bd19/liba/cpu.a(rtc.c.o)
+                              power_hw.c.o (symbol from plugin) (rtc_wakup_source)
+../../../../cpu/bd19/liba/cpu.a(pmu_calibrate.c.o)
+                              objs/cpu/bd19/adc_api.c.o (symbol from plugin) (get_wvdd_trim_level)
+../../../../cpu/bd19/liba/cpu.a(cap_rch.c.o)
+                              power_hw.c.o (symbol from plugin) (get_rch_hz)
+../../../../cpu/bd19/liba/cpu.a(startup.S.o)
+                              (_start)
+../../../../cpu/bd19/liba/cpu.a(timer.c.o)
+                              power_hw.c.o (symbol from plugin) (timer1_sleep_init)
+../../../../cpu/bd19/liba/cpu.a(encryption.c.o)
+                              vm.c.o (symbol from plugin) (doe)
+../../../../cpu/bd19/liba/cpu.a(lp_timer_hw.c.o)
+                              power_hw.c.o (symbol from plugin) (__lp_timer_dump)
+../../../../cpu/bd19/liba/cpu.a(lrc_hw.c.o)
+                              power_hw.c.o (symbol from plugin) (__get_lrc_hz)
+../../../../cpu/bd19/liba/system.a(app_core.c.o)
+                              objs/apps/rider_core_temp/app_main.c.o (symbol from plugin) (start_app)
+../../../../cpu/bd19/liba/system.a(syscfg_api.c.o)
+                              objs/apps/rider_core_temp/modules/system/rider_user_cfg.c.o (symbol from plugin) (syscfg_read)
+../../../../cpu/bd19/liba/system.a(cfg_bin.c.o)
+                              syscfg_api.c.o (symbol from plugin) (syscfg_bin_enable)
+../../../../cpu/bd19/liba/system.a(cfg_btif.c.o)
+                              syscfg_api.c.o (symbol from plugin) (syscfg_btif_enable)
+../../../../cpu/bd19/liba/system.a(memory.c.o)
+                              objs/apps/common/third_party_profile/common/custom_cfg.c.o (symbol from plugin) (malloc)
+../../../../cpu/bd19/liba/system.a(port_overwrite.c.o)
+                              ../../../../cpu/bd19/liba/cpu.a(startup.S.o) (maskrom_init)
+../../../../cpu/bd19/liba/system.a(heap_mmu.c.o)
+                              memory.c.o (symbol from plugin) (pvPortMalloc)
+../../../../cpu/bd19/liba/system.a(port_asm_mmu.S.o)
+                              port_overwrite.c.o (symbol from plugin) (__tick_irq_handler)
+../../../../cpu/bd19/liba/system.a(hwi.c.o)
+                              objs/cpu/bd19/adc_api.c.o (symbol from plugin) (request_irq)
+../../../../cpu/bd19/liba/system.a(sbrk.c.o)
+                              objs/cpu/bd19/setup.c.o (symbol from plugin) (memory_init)
+../../../../cpu/bd19/liba/system.a(device_api.c.o)
+                              objs/apps/rider_core_temp/board/bd19/board_ac632n_rider.c.o (symbol from plugin) (devices_init)
+../../../../cpu/bd19/liba/system.a(event.c.o)
+                              objs/apps/common/third_party_profile/jieli/gatt_common/le_gatt_common.c.o (symbol from plugin) (sys_event_notify)
+../../../../cpu/bd19/liba/system.a(sdfile_new.c.o)
+                              objs/apps/common/third_party_profile/common/custom_cfg.c.o (symbol from plugin) (sdfile_cpu_addr2flash_addr)
+../../../../cpu/bd19/liba/system.a(vfs.c.o)
+                              sdfile_new.c.o (symbol from plugin) (mount)
+../../../../cpu/bd19/liba/system.a(init.c.o)
+                              ../../../../cpu/bd19/liba/cpu.a(startup.S.o) (boot_info_init)
+../../../../cpu/bd19/liba/system.a(puthex.c.o)
+                              clock.c.o (symbol from plugin) (putchar)
+../../../../cpu/bd19/liba/system.a(log.c.o)
+                              objs/cpu/bd19/setup.c.o (symbol from plugin) (log_flush)
+../../../../cpu/bd19/liba/system.a(printf-stdarg.c.o)
+                              log.c.o (symbol from plugin) (print)
+../../../../cpu/bd19/liba/system.a(task.c.o)
+                              app_core.c.o (symbol from plugin) (os_current_task)
+../../../../cpu/bd19/liba/system.a(timer.c.o)
+                              objs/apps/rider_core_temp/modules/bt/core_temp_gatt.c.o (symbol from plugin) (sys_timer_add)
+../../../../cpu/bd19/liba/system.a(ASCII_lib.c.o)
+                              device_api.c.o (symbol from plugin) (ASCII_StrCmp)
+../../../../cpu/bd19/liba/system.a(circular_buf.c.o)
+                              event.c.o (symbol from plugin) (cbuf_read)
+../../../../cpu/bd19/liba/system.a(common.c.o)
+                              timer.c.o (symbol from plugin) (jiffies_half_msec)
+../../../../cpu/bd19/liba/system.a(lbuf.c.o)
+                              log.c.o (symbol from plugin) (lbuf_init)
+../../../../cpu/bd19/liba/btstack.a(btstack_task.c.o)
+                              objs/apps/rider_core_temp/app_main.c.o (symbol from plugin) (btstack_init)
+../../../../cpu/bd19/liba/btstack.a(hci_vendor.c.o)
+                              objs/apps/common/third_party_profile/common/custom_cfg.c.o (symbol from plugin) (get_last_device_connect_linkkey)
+../../../../cpu/bd19/liba/btstack.a(btstack_memory.c.o)
+                              hci_vendor.c.o (symbol from plugin) (btstack_memory_le_hci_connection_get)
+../../../../cpu/bd19/liba/btstack.a(btstack_linked_list.c.o)
+                              hci_vendor.c.o (symbol from plugin) (btstack_linked_list_empty)
+../../../../cpu/bd19/liba/btstack.a(utils.c.o)
+                              objs/apps/common/third_party_profile/jieli/gatt_common/le_gatt_common.c.o (symbol from plugin) (little_endian_read_16)
+../../../../cpu/bd19/liba/btstack.a(run_loop.c.o)
+                              btstack_task.c.o (symbol from plugin) (bt_profile_loop)
+../../../../cpu/bd19/liba/btstack.a(l2cap.c.o)
+                              objs/apps/common/third_party_profile/jieli/gatt_common/le_gatt_common.c.o (symbol from plugin) (le_l2cap_register_packet_handler)
+../../../../cpu/bd19/liba/btstack.a(user_interface.c.o)
+                              hci_vendor.c.o (symbol from plugin) (bt_event_update_to_user)
+../../../../cpu/bd19/liba/btstack.a(le_device_db_memory.c.o)
+                              objs/apps/common/third_party_profile/jieli/gatt_common/le_gatt_common.c.o (symbol from plugin) (le_device_db_init)
+../../../../cpu/bd19/liba/btstack.a(l2cap_signaling.c.o)
+                              l2cap.c.o (symbol from plugin) (l2cap_outgoing_acl_len)
+../../../../cpu/bd19/liba/btstack.a(map.c.o)
+                              l2cap.c.o (symbol from plugin) (PSM_L2CAP_OBEX)
+../../../../cpu/bd19/liba/btstack.a(vCard.c.o)
+                              map.c.o (symbol from plugin) (vcard_get_time)
+../../../../cpu/bd19/liba/btstack.a(gatt_client.c.o)
+                              objs/apps/common/third_party_profile/jieli/gatt_common/le_gatt_common.c.o (symbol from plugin) (gatt_client_register_packet_handler)
+../../../../cpu/bd19/liba/btstack.a(ancs_client.c.o)
+                              gatt_client.c.o (symbol from plugin) (ancs_handle_schedule)
+../../../../cpu/bd19/liba/btstack.a(ams_client.c.o)
+                              gatt_client.c.o (symbol from plugin) (ams_client_exit)
+../../../../cpu/bd19/liba/btstack.a(rfcomm.c.o)
+                              map.c.o (symbol from plugin) (rfcomm_send_internal)
+../../../../cpu/bd19/liba/btstack.a(sdp_util.c.o)
+                              gatt_client.c.o (symbol from plugin) (sdp_normalize_uuid)
+../../../../cpu/bd19/liba/btstack.a(avctp_user.c.o)
+                              objs/apps/common/update/update.c.o (symbol from plugin) (user_send_cmd_prepare)
+../../../../cpu/bd19/liba/btstack.a(remote_device_db.c.o)
+                              hci_vendor.c.o (symbol from plugin) (get_support_profile)
+../../../../cpu/bd19/liba/btstack.a(bt_configs.c.o)
+                              avctp_user.c.o (symbol from plugin) (__bt_profile_enable)
+../../../../cpu/bd19/liba/btstack.a(att_send.c.o)
+                              objs/apps/common/third_party_profile/jieli/gatt_common/le_gatt_common.c.o (symbol from plugin) (multi_att_ccc_config_init)
+../../../../cpu/bd19/liba/btstack.a(client_user.c.o)
+                              att_send.c.o (symbol from plugin) (user_client_gatt_event)
+../../../../cpu/bd19/liba/btstack.a(btstack_main.c.o)
+                              objs/apps/rider_core_temp/config/lib_profile_config.c.o (symbol from plugin) (get_le_pool_len)
+../../../../cpu/bd19/liba/btstack.a(att_dispatch.c.o)
+                              btstack_main.c.o (symbol from plugin) (att_global_info_init)
+../../../../cpu/bd19/liba/btstack.a(att_server.c.o)
+                              objs/apps/common/third_party_profile/jieli/gatt_common/le_gatt_server.c.o (symbol from plugin) (att_server_init)
+../../../../cpu/bd19/liba/btstack.a(sm.c.o)
+                              objs/apps/common/third_party_profile/jieli/gatt_common/le_gatt_common.c.o (symbol from plugin) (sm_event_callback_set)
+../../../../cpu/bd19/liba/btstack.a(btstack_sys_timer.c.o)
+                              gatt_client.c.o (symbol from plugin) (btstack_set_timer)
+../../../../cpu/bd19/liba/btstack.a(bt_audio.c.o)
+                              btstack_main.c.o (symbol from plugin) (aec_sco_connection_start)
+../../../../cpu/bd19/liba/btstack.a(a2dp.c.o)
+                              bt_audio.c.o (symbol from plugin) (__close_all_a2dp_media_coder)
+../../../../cpu/bd19/liba/btstack.a(a2dp_sink.c.o)
+                              a2dp.c.o (symbol from plugin) (__sink_media_close)
+../../../../cpu/bd19/liba/btstack.a(a2dp_source.c.o)
+                              a2dp.c.o (symbol from plugin) (a2dp_media_packet_info)
+../../../../cpu/bd19/liba/btstack.a(avdtp.c.o)
+                              a2dp.c.o (symbol from plugin) (avdtp_retry_send)
+../../../../cpu/bd19/liba/btstack.a(avctp.c.o)
+                              avctp_user.c.o (symbol from plugin) (get_music_volume)
+../../../../cpu/bd19/liba/btstack.a(avrcp.c.o)
+                              avctp.c.o (symbol from plugin) (avrcp_player_event)
+../../../../cpu/bd19/liba/btstack.a(hfp_profile.c.o)
+                              rfcomm.c.o (symbol from plugin) (hfp_check_conn_for_rfcomm_id)
+../../../../cpu/bd19/liba/btstack.a(hfp_ag_profile.c.o)
+                              avctp_user.c.o (symbol from plugin) (setup_hfp_ag_esco_link)
+../../../../cpu/bd19/liba/btstack.a(hid.c.o)
+                              btstack_main.c.o (symbol from plugin) (hid_init)
+../../../../cpu/bd19/liba/btstack.a(spp_profile.c.o)
+                              sm.c.o (symbol from plugin) (spp_set_miss_connect_en)
+../../../../cpu/bd19/liba/btstack.a(opp.c.o)
+                              vCard.c.o (symbol from plugin) (check_cur_number_type)
+../../../../cpu/bd19/liba/btstack.a(obex.c.o)
+                              opp.c.o (symbol from plugin) (obex_connection_req)
+../../../../cpu/bd19/liba/btstack.a(iap_profile.c.o)
+                              btstack_main.c.o (symbol from plugin) (iap_handl_init)
+../../../../cpu/bd19/liba/btstack.a(hcrp.c.o)
+                              btstack_main.c.o (symbol from plugin) (sdp_create_hcrp_service)
+../../../../cpu/bd19/liba/btstack.a(sdp.c.o)
+                              btstack_main.c.o (symbol from plugin) (sdp_init)
+../../../../cpu/bd19/liba/btstack.a(sdp_master.c.o)
+                              btstack_main.c.o (symbol from plugin) (sdp_master_init)
+../../../../cpu/bd19/liba/btstack.a(remote_device_list.c.o)
+                              sm.c.o (symbol from plugin) (ble_list_get_conn_addr_item)
+../../../../cpu/bd19/liba/btstack.a(database_file.c.o)
+                              btstack_main.c.o (symbol from plugin) (set_bt_vm_interface)
+../../../../cpu/bd19/liba/btstack.a(att_db.c.o)
+                              att_server.c.o (symbol from plugin) (att_set_cur_con_handle)
+../../../../cpu/bd19/liba/btctrler.a(analog.c.o)
+                              objs/apps/common/temp_trim/dtemp_pll_trim.c.o (symbol from plugin) (get_bta_pll_midbank_temp)
+../../../../cpu/bd19/liba/btctrler.a(btagc.c.o)
+                              analog.c.o (symbol from plugin) (btagc_init)
+../../../../cpu/bd19/liba/btctrler.a(RF.c.o)
+                              objs/apps/rider_core_temp/modules/system/rider_user_cfg.c.o (symbol from plugin) (bt_max_pwr_set)
+../../../../cpu/bd19/liba/btctrler.a(tws_le_acc.c.o)
+                              hci_vendor.c.o (symbol from plugin) (tws_le_acc_generation)
+../../../../cpu/bd19/liba/btctrler.a(lmp.c.o)
+                              avdtp.c.o (symbol from plugin) (lmp_get_esco_conn_statu)
+../../../../cpu/bd19/liba/btctrler.a(lmp_hci.c.o)
+                              hci_vendor.c.o (symbol from plugin) (get_tws_internal_addr)
+../../../../cpu/bd19/liba/btctrler.a(authentication.c.o)
+                              lmp.c.o (symbol from plugin) (uECC_secp192r1)
+../../../../cpu/bd19/liba/btctrler.a(lmp_rxtx.c.o)
+                              lmp.c.o (symbol from plugin) (lmp_response)
+../../../../cpu/bd19/liba/btctrler.a(bredr_frame.c.o)
+                              lmp.c.o (symbol from plugin) (READ_SLOT_CLK)
+../../../../cpu/bd19/liba/btctrler.a(bredr_link.c.o)
+                              hci_vendor.c.o (symbol from plugin) (get_bredr_link_state)
+../../../../cpu/bd19/liba/btctrler.a(bredr_slot_timer.c.o)
+                              bredr_frame.c.o (symbol from plugin) (slot_timer_init)
+../../../../cpu/bd19/liba/btctrler.a(bredr_low_power.c.o)
+                              bredr_frame.c.o (symbol from plugin) (bredr_power_get)
+../../../../cpu/bd19/liba/btctrler.a(bredr_dut.c.o)
+                              bredr_link.c.o (symbol from plugin) (dut_clear_tx_buf)
+../../../../cpu/bd19/liba/btctrler.a(tws_pair.c.o)
+                              bredr_frame.c.o (symbol from plugin) (tws_host_channel_match)
+../../../../cpu/bd19/liba/btctrler.a(tws_media_sync.c.o)
+                              lmp.c.o (symbol from plugin) (sbc_sync_packet_len)
+../../../../cpu/bd19/liba/btctrler.a(tws_task.c.o)
+                              btstack_main.c.o (symbol from plugin) (tws_api_detach)
+../../../../cpu/bd19/liba/btctrler.a(tws_power_balance.c.o)
+                              tws_task.c.o (symbol from plugin) (tws_power_banance_init)
+../../../../cpu/bd19/liba/btctrler.a(tws_sync_call.c.o)
+                              avctp.c.o (symbol from plugin) (tws_api_sync_call_by_link)
+../../../../cpu/bd19/liba/btctrler.a(tws_lmp_sync.c.o)
+                              tws_pair.c.o (symbol from plugin) (tws_lmp_sync_timer_disable)
+../../../../cpu/bd19/liba/btctrler.a(tws_sniff.c.o)
+                              tws_pair.c.o (symbol from plugin) (tws_rx_sniff_info)
+../../../../cpu/bd19/liba/btctrler.a(tws_data_forwarding.c.o)
+                              tws_task.c.o (symbol from plugin) (tws_data_sync_init)
+../../../../cpu/bd19/liba/btctrler.a(tws_pair.c.o)
+                              tws_task.c.o (symbol from plugin) (tws_pair_wait_connection)
+../../../../cpu/bd19/liba/btctrler.a(tws_link.c.o)
+                              tws_pair.c.o (symbol from plugin) (tws_link_read_slot_clk)
+../../../../cpu/bd19/liba/btctrler.a(tws_esco.c.o)
+                              bredr_link.c.o (symbol from plugin) (tws_esco_acl_communication)
+../../../../cpu/bd19/liba/btctrler.a(tws_schedule.c.o)
+                              tws_link.c.o (symbol from plugin) (tws_sch_tlink_connection)
+../../../../cpu/bd19/liba/btctrler.a(btctrler_task.c.o)
+                              objs/apps/common/update/testbox_update.c.o (symbol from plugin) (btctrler_testbox_update_msg_handle_register)
+../../../../cpu/bd19/liba/btctrler.a(btencry_task.c.o)
+                              lmp.c.o (symbol from plugin) (function_E1_api)
+../../../../cpu/bd19/liba/btctrler.a(h4_controller_interface.c.o)
+                              btstack_task.c.o (symbol from plugin) (hci_transport_h4_controller_instance)
+../../../../cpu/bd19/liba/btctrler.a(h4_uart_interface_loop.c.o)
+                              objs/apps/common/bt_common/bt_test_api.c.o (symbol from plugin) (hci_transport_uart_instance)
+../../../../cpu/bd19/liba/btctrler.a(hci_device_manager.c.o)
+                              hci_vendor.c.o (symbol from plugin) (dev_hci_set_event_mask)
+../../../../cpu/bd19/liba/btctrler.a(hci_controller.c.o)
+                              hci_vendor.c.o (symbol from plugin) (le_hci_send_acl_packet)
+../../../../cpu/bd19/liba/btctrler.a(device_manager.c.o)
+                              hci_controller.c.o (symbol from plugin) (set_bt_afh_classs_enc)
+../../../../cpu/bd19/liba/btctrler.a(link_task.c.o)
+                              lmp.c.o (symbol from plugin) (link_task_close_all)
+../../../../cpu/bd19/liba/btctrler.a(vendor_manager.c.o)
+                              hci_controller.c.o (symbol from plugin) (hci_vendor_cmd_handler)
+../../../../cpu/bd19/liba/btctrler.a(ll_resolve_list.c.o)
+                              remote_device_list.c.o (symbol from plugin) (irk_enc)
+../../../../cpu/bd19/liba/btctrler.a(ll_extended_advertising.c.o)
+                              hci_controller.c.o (symbol from plugin) (ll_ext_destroy)
+../../../../cpu/bd19/liba/btctrler.a(link_layer.c.o)
+                              hci_controller.c.o (symbol from plugin) (ll_link_for_handle)
+../../../../cpu/bd19/liba/btctrler.a(ll_vendor.c.o)
+                              objs/apps/common/third_party_profile/jieli/gatt_common/le_gatt_server.c.o (symbol from plugin) (ble_vendor_get_peer_rssi)
+../../../../cpu/bd19/liba/btctrler.a(hci_ll_5_cmds.c.o)
+                              ll_extended_advertising.c.o (symbol from plugin) (ext_le_param)
+../../../../cpu/bd19/liba/btctrler.a(ll_data_extension.c.o)
+                              link_layer.c.o (symbol from plugin) (__set_ll_effective_data_args)
+../../../../cpu/bd19/liba/btctrler.a(ll_afh.c.o)
+                              link_layer.c.o (symbol from plugin) (ll_update_ch_done_afh_callback)
+../../../../cpu/bd19/liba/btctrler.a(ll_multiple_phys.c.o)
+                              link_layer.c.o (symbol from plugin) (__master_ll_phy_update_done)
+../../../../cpu/bd19/liba/btctrler.a(ll_events.c.o)
+                              link_layer.c.o (symbol from plugin) (le_connection_update_complete_event)
+../../../../cpu/bd19/liba/btctrler.a(ll_white_list.c.o)
+                              link_layer.c.o (symbol from plugin) (ll_white_list_init)
+../../../../cpu/bd19/liba/btctrler.a(ll_wifi_detect.c.o)
+                              link_layer.c.o (symbol from plugin) (ll_update_ch_done_wfdet_callback)
+../../../../cpu/bd19/liba/btctrler.a(ll_scan.c.o)
+                              ll_events.c.o (symbol from plugin) (le_scan_filter_duplicates)
+../../../../cpu/bd19/liba/btctrler.a(ll_common_iso.c.o)
+                              hci_controller.c.o (symbol from plugin) (hci_push_iso_sdu)
+../../../../cpu/bd19/liba/btctrler.a(ll_slave.c.o)
+                              link_layer.c.o (symbol from plugin) (ll_get_update_handle)
+../../../../cpu/bd19/liba/btctrler.a(ll_adv.c.o)
+                              link_layer.c.o (symbol from plugin) (adv_rx_post_handler)
+../../../../cpu/bd19/liba/btctrler.a(ll_bis.c.o)
+                              ll_common_iso.c.o (symbol from plugin) (ll_bis_by_handle)
+../../../../cpu/bd19/liba/btctrler.a(hci_ll.c.o)
+                              objs/apps/common/bt_common/bt_test_api.c.o (symbol from plugin) (ll_hci_destory)
+../../../../cpu/bd19/liba/btctrler.a(hci_ll_cmds.c.o)
+                              hci_controller.c.o (symbol from plugin) (ll_push_acl_data)
+../../../../cpu/bd19/liba/btctrler.a(ll_ext_scan.c.o)
+                              hci_ll_5_cmds.c.o (symbol from plugin) (ll_ext_scan_close)
+../../../../cpu/bd19/liba/btctrler.a(ll_periodic_advertising.c.o)
+                              ll_ext_scan.c.o (symbol from plugin) (le_periodic_sync_timeout_close)
+../../../../cpu/bd19/liba/btctrler.a(ll_ext_init.c.o)
+                              ll_extended_advertising.c.o (symbol from plugin) (destroy_le_ext_init)
+../../../../cpu/bd19/liba/btctrler.a(ll_ext_adv.c.o)
+                              ll_slave.c.o (symbol from plugin) (ll_exit_ext_legacy_adv_status)
+../../../../cpu/bd19/liba/btctrler.a(RF_ble5.c.o)
+                              ll_extended_advertising.c.o (symbol from plugin) (__ble5_ops)
+../../../../cpu/bd19/liba/btctrler.a(RF_ble.c.o)
+                              RF_ble5.c.o (symbol from plugin) (PHY_TO_BLE)
+../../../../cpu/bd19/liba/btctrler.a(analog_ble.c.o)
+                              RF_ble.c.o (symbol from plugin) (ble_agc_normal_set)
+../../../../cpu/bd19/liba/btctrler.a(le_low_power.c.o)
+                              RF_ble.c.o (symbol from plugin) (__get_clkn)
+../../../../cpu/bd19/liba/btctrler.a(direct_test_dut.c.o)
+                              device_manager.c.o (symbol from plugin) (le_dut_hci_reset_handle)
+../../../../cpu/bd19/liba/btctrler.a(multilink_schedule.c.o)
+                              RF_ble.c.o (symbol from plugin) (master_setup_connection_updatea_first_data_location)
+../../../../cpu/bd19/liba/btctrler.a(version.z.o)
+                              ../../../../cpu/bd19/liba/cpu.a(startup.S.o) (lib_btctler_version)
+../../../../cpu/bd19/liba/btctrler.a(misc_hw.c.o)
+                              ll_scan.c.o (symbol from plugin) (crc_get_16bit)
+../../../../cpu/bd19/liba/btctrler.a(aes_hw.c.o)
+                              RF_ble.c.o (symbol from plugin) (ccm_memory_v2)
+../../../../cpu/bd19/liba/btctrler.a(h4_uart_hw.c.o)
+                              h4_uart_interface_loop.c.o (symbol from plugin) (__uart_tx)
+../../../../cpu/bd19/liba/btctrler.a(btcontroller_heap.c.o)
+                              hci_controller.c.o (symbol from plugin) (btctler_nv_memory_apply)
+../../../../cpu/bd19/liba/btctrler.a(btcontroller_util.c.o)
+                              lmp.c.o (symbol from plugin) (btctler_little_endian_read_16)
+../../../../cpu/bd19/liba/btctrler.a(hw_dma.c.o)
+                              RF_ble.c.o (symbol from plugin) (hw_dma_init)
+../../../../cpu/bd19/liba/btctrler.a(aes128.c.o)
+                              ll_resolve_list.c.o (symbol from plugin) (aes128_start)
+../../../../cpu/bd19/liba/btctrler.a(audio_codec.c.o)
+                              ll_common_iso.c.o (symbol from plugin) (PalCodecDataStartStream)
+../../../../cpu/bd19/liba/btctrler.a(thread.c.o)
+                              hci_controller.c.o (symbol from plugin) (thread_owner_init)
+../../../../cpu/bd19/liba/btctrler.a(sys_timer.c.o)
+                              link_layer.c.o (symbol from plugin) (sys_timer_register)
+../../../../cpu/bd19/liba/btctrler.a(vsprintf.c.o)
+                              link_layer.c.o (symbol from plugin) (__vsprintf_len)
+../../../../cpu/bd19/liba/btctrler.a(lbuf.c.o)
+                              hci_controller.c.o (symbol from plugin) (lbuf_init_btctrler)
+../../../../cpu/bd19/liba/btctrler.a(link_bulk.c.o)
+                              lmp.c.o (symbol from plugin) (bredr_rx_bulk_resume_wait)
+../../../../cpu/bd19/liba/btctrler.a(lmp_utils.c.o)
+                              lmp.c.o (symbol from plugin) (endian_change)
+../../../../cpu/bd19/liba/btctrler.a(lmp_hci_cmd_parser.c.o)
+                              hci_controller.c.o (symbol from plugin) (hci_lmp_link_control_cmd_handler)
+../../../../cpu/bd19/liba/btctrler.a(bredr_utils.c.o)
+                              bredr_frame.c.o (symbol from plugin) (bredr_clkn_after)
+../../../../cpu/bd19/liba/btctrler.a(bredr_fcc.c.o)
+                              vendor_manager.c.o (symbol from plugin) (bredr_fcc_set_param)
+../../../../cpu/bd19/liba/btctrler.a(tws_ble_link.c.o)
+                              ll_slave.c.o (symbol from plugin) (tws_phone_ble_link_connection)
+../../../../cpu/bd19/liba/btctrler.a(tws_event.c.o)
+                              tws_task.c.o (symbol from plugin) (tws_event_sync_init)
+../../../../cpu/bd19/liba/btctrler.a(ll_master.c.o)
+                              link_layer.c.o (symbol from plugin) (conn_master_rx_post_handler)
+../../../../cpu/bd19/liba/btctrler.a(ll_cis.c.o)
+                              ll_common_iso.c.o (symbol from plugin) (ll_cis_by_handle)
+../../../../cpu/bd19/liba/btctrler.a(ll_bis_slave.c.o)
+                              ll_bis.c.o (symbol from plugin) (ll_bis_slave_init)
+../../../../cpu/bd19/liba/btctrler.a(ll_init.c.o)
+                              ll_master.c.o (symbol from plugin) (le_ll_init_addr_process)
+../../../../cpu/bd19/liba/btctrler.a(ll_cis_slave.c.o)
+                              ll_cis.c.o (symbol from plugin) (ll_cis_slave_init)
+../../../../cpu/bd19/liba/btctrler.a(ll_msg.c.o)
+                              ll_bis_slave.c.o (symbol from plugin) (ll_msg_alloc)
+../../../../cpu/bd19/liba/btctrler.a(ll_cis_master.c.o)
+                              ll_cis.c.o (symbol from plugin) (ll_cis_master_init)
+../../../../cpu/bd19/liba/btctrler.a(ll_keys.c.o)
+                              hci_ll.c.o (symbol from plugin) (ll_read_local_p256_public_key)
+../../../../cpu/bd19/liba/rcsp_stack.a(JL_rcsp_api.c.o)
+                              objs/apps/common/third_party_profile/jieli/JL_rcsp/rcsp_bluetooth.c.o (symbol from plugin) (app_ntohs)
+../../../../cpu/bd19/liba/rcsp_stack.a(JL_rcsp_packet.c.o)
+                              objs/apps/common/third_party_profile/jieli/JL_rcsp/rcsp_bluetooth.c.o (symbol from plugin) (JL_packet_get_rx_max_mtu)
+../../../../cpu/bd19/liba/rcsp_stack.a(JL_rcsp_protocol.c.o)
+                              objs/apps/common/third_party_profile/jieli/JL_rcsp/rcsp_bluetooth.c.o (symbol from plugin) (rcsp_protocol_need_buf_size)
+../../../../cpu/bd19/liba/rcsp_stack.a(attr.c.o)
+                              objs/apps/common/third_party_profile/jieli/JL_rcsp/rcsp_bluetooth.c.o (symbol from plugin) (add_one_attr)
+../../../../cpu/bd19/liba/update.a(lmp_ch_update.c.o)
+                              lmp.c.o (symbol from plugin) (lmp_ch_update_resume_hdl)
+../../../../cpu/bd19/liba/update.a(ble_ll_ch_update.c.o)
+                              objs/apps/common/update/testbox_update.c.o (symbol from plugin) (ble_ll_ch_update_op)
+../../../../cpu/bd19/liba/update.a(update_main.c.o)
+                              objs/apps/common/update/testbox_update.c.o (symbol from plugin) (app_active_update_task_init)
+../../../../cpu/bd19/liba/update.a(version.z.o)
+                              ../../../../cpu/bd19/liba/cpu.a(startup.S.o) (lib_update_version)
+../../../../cpu/bd19/liba/update.a(download_loop.c.o)
+                              update_main.c.o (symbol from plugin) (update_get_err_code)
+../../../../cpu/bd19/liba/update.a(flash_fs_api.c.o)
+                              download_loop.c.o (symbol from plugin) (jl_file_head_valid_check)
+../../../../cpu/bd19/liba/update.a(encrypt_api.c.o)
+                              download_loop.c.o (symbol from plugin) (decode_data_by_user_key)
+../../../../cpu/bd19/liba/cpu.a(key0_decode.c.o)
+                              init.c.o (symbol from plugin) (mkey_dummy_func)
+../../../../cpu/bd19/liba/btstack.a(tws_host.c.o)
+                              tws_pair.c.o (symbol from plugin) (cheack_tws_connect_state)
+/opt/jieli/q32s/bin/../lib/libm.a(lib_a-s_ceil.o)
+                              ll_cis_master.c.o (symbol from plugin) (ceil)
+/opt/jieli/q32s/bin/../lib/libc.a(lib_a-ctype_.o)
+                              vCard.c.o (symbol from plugin) (__ctype_ptr__)
+/opt/jieli/q32s/bin/../lib/libc.a(lib_a-memcmp.o)
+                              objs/apps/common/third_party_profile/common/custom_cfg.c.o (symbol from plugin) (memcmp)
+/opt/jieli/q32s/bin/../lib/libc.a(lib_a-memcpy.o)
+                              objs/apps/common/third_party_profile/common/custom_cfg.c.o (symbol from plugin) (memcpy)
+/opt/jieli/q32s/bin/../lib/libc.a(lib_a-memset.o)
+                              objs/apps/common/third_party_profile/common/custom_cfg.c.o (symbol from plugin) (memset)
+/opt/jieli/q32s/bin/../lib/libc.a(lib_a-strchr.o)
+                              sdfile_new.c.o (symbol from plugin) (strchr)
+/opt/jieli/q32s/bin/../lib/libc.a(lib_a-strcmp.o)
+                              objs/apps/common/third_party_profile/common/custom_cfg.c.o (symbol from plugin) (strcmp)
+/opt/jieli/q32s/bin/../lib/libc.a(lib_a-strcpy.o)
+                              vfs.c.o (symbol from plugin) (strcpy)
+/opt/jieli/q32s/bin/../lib/libc.a(lib_a-strlen.o)
+                              objs/apps/common/third_party_profile/common/custom_cfg.c.o (symbol from plugin) (strlen)
+/opt/jieli/q32s/bin/../lib/libc.a(lib_a-strncmp.o)
+                              vm.c.o (symbol from plugin) (strncmp)
+/opt/jieli/q32s/bin/../lib/libcompiler-rt.a(adddf3.o)
+                              /opt/jieli/q32s/bin/../lib/libm.a(lib_a-s_ceil.o) (__adddf3)
+/opt/jieli/q32s/bin/../lib/libcompiler-rt.a(ashldi3.o)
+                              /opt/jieli/q32s/bin/../lib/libcompiler-rt.a(adddf3.o) (__ashldi3)
+/opt/jieli/q32s/bin/../lib/libcompiler-rt.a(comparedf2.o)
+                              /opt/jieli/q32s/bin/../lib/libm.a(lib_a-s_ceil.o) (__gtdf2)
+/opt/jieli/q32s/bin/../lib/libcompiler-rt.a(lshrdi3.o)
+                              /opt/jieli/q32s/bin/../lib/libcompiler-rt.a(adddf3.o) (__lshrdi3)
+/opt/jieli/q32s/bin/../lib/libcompiler-rt.a(addsf3.o)
+                              ../../../../cpu/bd19/tools/sdk.elf.o (__addsf3)
+/opt/jieli/q32s/bin/../lib/libcompiler-rt.a(fixsfsi.o)
+                              ../../../../cpu/bd19/tools/sdk.elf.o (__fixsfsi)
+/opt/jieli/q32s/bin/../lib/libcompiler-rt.a(floatsisf.o)
+                              ../../../../cpu/bd19/tools/sdk.elf.o (__floatsisf)
+/opt/jieli/q32s/bin/../lib/libcompiler-rt.a(floatunsisf.o)
+                              ../../../../cpu/bd19/tools/sdk.elf.o (__floatunsisf)
+/opt/jieli/q32s/bin/../lib/libcompiler-rt.a(muldi3.o)
+                              ../../../../cpu/bd19/tools/sdk.elf.o (__muldi3)
+/opt/jieli/q32s/bin/../lib/libcompiler-rt.a(subsf3.o)
+                              ../../../../cpu/bd19/tools/sdk.elf.o (__subsf3)
+/opt/jieli/q32s/bin/../lib/libcompiler-rt.a(udivdi3.o)
+                              ../../../../cpu/bd19/tools/sdk.elf.o (__udivdi3)
+/opt/jieli/q32s/bin/../lib/libcompiler-rt.a(udivmoddi4.o)
+                              /opt/jieli/q32s/bin/../lib/libcompiler-rt.a(udivdi3.o) (__udivmoddi4)
+/opt/jieli/q32s/bin/../lib/libcompiler-rt.a(umoddi3.o)
+                              ../../../../cpu/bd19/tools/sdk.elf.o (__umoddi3)
+
+Allocating common symbols
+Common symbol       size              file
+
+CurrentTCB          0x4               ../../../../cpu/bd19/tools/sdk.elf.o
+rx_bulk_size        0x0               link_bulk.c.o (symbol from plugin)
+sys_low_power       0x0               port_overwrite.c.o (symbol from plugin)
+etm_point_r_32      0x0               debug.c.o (symbol from plugin)
+remain_rx_bulk      0x0               link_bulk.c.o (symbol from plugin)
+palCodecScratch     0x0               audio_codec.c.o (symbol from plugin)
+tx_bulk_size        0x0               link_bulk.c.o (symbol from plugin)
+tws_link            0x0               tws_link.c.o (symbol from plugin)
+app_var             0x0               objs/apps/rider_core_temp/app_main.c.o (symbol from plugin)
+hdl                 0x0               power_wakeup.c.o (symbol from plugin)
+payload_length      0x0               direct_test_dut.c.o (symbol from plugin)
+tws_sniff           0x0               tws_sniff.c.o (symbol from plugin)
+sys_low_power_request
+                    0x0               port_overwrite.c.o (symbol from plugin)
+ll_set_code_type    0x0               ll_vendor.c.o (symbol from plugin)
+ir_code             0x0               objs/cpu/bd19/irflt.c.o (symbol from plugin)
+ccm_status          0x0               aes_hw.c.o (symbol from plugin)
+remain_rx_bulk_size
+                    0x0               link_bulk.c.o (symbol from plugin)
+tws_conn            0x0               tws_pair.c.o (symbol from plugin)
+send_cmd_buf        0x0               obex.c.o (symbol from plugin)
+xTaskResumeAll_maskrom
+                    0x0               port_overwrite.c.o (symbol from plugin)
+prvGetExpectedIdleTime_maskrom
+                    0x0               port_overwrite.c.o (symbol from plugin)
+tx_param            0x0               direct_test_dut.c.o (symbol from plugin)
+etm_point_r_16      0x0               debug.c.o (symbol from plugin)
+vm_poweroff_sfc_info
+                    0x0               vm.c.o (symbol from plugin)
+rx_bulk             0x0               link_bulk.c.o (symbol from plugin)
+rx_param            0x0               direct_test_dut.c.o (symbol from plugin)
+vTaskSuspendAll_maskrom
+                    0x0               port_overwrite.c.o (symbol from plugin)
+tx_bulk             0x0               link_bulk.c.o (symbol from plugin)
+JL_packet_c         0x0               JL_rcsp_packet.c.o (symbol from plugin)
+nor_sdfile_hdl      0x0               sdfile_new.c.o (symbol from plugin)
+pNVRAM_static       0x0               btcontroller_heap.c.o (symbol from plugin)
+rcsp_sem            0x0               objs/apps/common/third_party_profile/jieli/JL_rcsp/rcsp_bluetooth.c.o (symbol from plugin)
+p2m_ie              0x0               power_hw.c.o (symbol from plugin)
+etm_point_w_16      0x0               debug.c.o (symbol from plugin)
+highCurrentTCB      0x0               port_overwrite.c.o (symbol from plugin)
+etm_point_w_32      0x0               debug.c.o (symbol from plugin)
+etm_point_w_8       0x0               debug.c.o (symbol from plugin)
+temp_t_value        0x0               cap_rch.c.o (symbol from plugin)
+pClassic_mem_pool_static
+                    0x0               btcontroller_heap.c.o (symbol from plugin)
+power_wakeup_param  0x0               power_wakeup.c.o (symbol from plugin)
+pClassic_hci_mem_pool_static
+                    0x0               btcontroller_heap.c.o (symbol from plugin)
+etm_point_r_8       0x0               debug.c.o (symbol from plugin)
+
+Discarded input sections
+
+ .text          0x0000000000000000        0x0 objs/apps/common/debug/debug.c.o (symbol from plugin)
+ .btstack_pool  0x0000000000000000      0x3cc ../../../../cpu/bd19/tools/sdk.elf.o
+ .bredr_rxtx_bulk
+                0x0000000000000000      0xc80 ../../../../cpu/bd19/tools/sdk.elf.o
+ .text          0x0000000000000000        0x0 objs/apps/common/bt_common/bt_test_api.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/common/device/norflash/norflash.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/common/temp_trim/dtemp_pll_trim.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/common/third_party_profile/common/custom_cfg.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/common/third_party_profile/jieli/gatt_common/le_gatt_common.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/common/third_party_profile/jieli/gatt_common/le_gatt_server.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/common/update/testbox_update.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/common/update/update.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/rider_core_temp/app_main.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/rider_core_temp/version.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/rider_core_temp/config/lib_btctrler_config.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/rider_core_temp/config/lib_btstack_config.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/rider_core_temp/config/lib_driver_config.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/rider_core_temp/config/lib_media_config.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/rider_core_temp/config/lib_profile_config.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/rider_core_temp/config/lib_system_config.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/rider_core_temp/config/lib_update_config.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/rider_core_temp/config/log_config.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/rider_core_temp/modules/bt/core_temp_gatt.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/rider_core_temp/modules/bt/rider_temp_codec.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/rider_core_temp/modules/bt/rider_ble_lifecycle.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/common/third_party_profile/jieli/JL_rcsp/bt_trans_data/rcsp_hid_inter.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/common/third_party_profile/jieli/JL_rcsp/rcsp_bluetooth.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/common/third_party_profile/jieli/JL_rcsp/rcsp_updata/rcsp_ch_loader_download.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/common/third_party_profile/jieli/JL_rcsp/rcsp_updata/rcsp_user_update.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/rider_core_temp/modules/diag/rider_board_diag.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/rider_core_temp/modules/power/rider_power_key.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/rider_core_temp/modules/main/rider_core_temp_app.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/rider_core_temp/modules/system/rider_user_cfg.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/rider_core_temp/modules/temp/m601_1wire.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/rider_core_temp/modules/temp/rider_temp_filter.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/rider_core_temp/modules/temp/rider_heart_rate.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/rider_core_temp/modules/temp/rider_core_estimator.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/apps/rider_core_temp/board/bd19/board_ac632n_rider.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/cpu/bd19/adc_api.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/cpu/bd19/charge.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/cpu/bd19/chargestore.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/cpu/bd19/handshake_timer.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/cpu/bd19/iic_hw.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/cpu/bd19/iic_soft.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/cpu/bd19/irflt.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/cpu/bd19/ledc.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/cpu/bd19/mcpwm.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/cpu/bd19/plcnt.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/cpu/bd19/pwm_led.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/cpu/bd19/setup.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/cpu/bd19/spi.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 objs/cpu/bd19/uart_dev.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 crc16.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 uart.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 clock.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 gpio.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 wdt.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 efuse.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 debug.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 vm.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 p33.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 power_hw.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 power_wakeup.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 rtc.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 pmu_calibrate.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 cap_rch.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ../../../../cpu/bd19/liba/cpu.a(startup.S.o)
+ .noop_version  0x0000000000000000       0x18 ../../../../cpu/bd19/liba/cpu.a(startup.S.o)
+ .text          0x0000000000000000        0x0 timer.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 encryption.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 lp_timer_hw.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 lrc_hw.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 app_core.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 syscfg_api.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 cfg_bin.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 cfg_btif.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 memory.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 port_overwrite.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 heap_mmu.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ../../../../cpu/bd19/liba/system.a(port_asm_mmu.S.o)
+ .text          0x0000000000000000        0x0 hwi.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 sbrk.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 device_api.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 event.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 sdfile_new.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 vfs.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 init.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 puthex.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 log.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 printf-stdarg.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 task.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 timer.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ASCII_lib.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 circular_buf.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 common.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 lbuf.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 btstack_task.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 hci_vendor.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 btstack_memory.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 btstack_linked_list.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 utils.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 run_loop.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 l2cap.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 user_interface.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 le_device_db_memory.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 l2cap_signaling.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 map.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 vCard.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 gatt_client.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ancs_client.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ams_client.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 rfcomm.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 sdp_util.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 avctp_user.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 remote_device_db.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 bt_configs.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 att_send.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 client_user.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 btstack_main.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 att_dispatch.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 att_server.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 sm.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 btstack_sys_timer.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 bt_audio.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 a2dp.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 a2dp_sink.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 a2dp_source.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 avdtp.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 avctp.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 avrcp.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 hfp_profile.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 hfp_ag_profile.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 hid.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 spp_profile.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 opp.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 obex.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 iap_profile.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 hcrp.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 sdp.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 sdp_master.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 remote_device_list.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 database_file.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 att_db.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 analog.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 btagc.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 RF.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 tws_le_acc.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 lmp.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 lmp_hci.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 authentication.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 lmp_rxtx.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 bredr_frame.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 bredr_link.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 bredr_slot_timer.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 bredr_low_power.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 bredr_dut.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 tws_pair.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 tws_media_sync.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 tws_task.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 tws_power_balance.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 tws_sync_call.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 tws_lmp_sync.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 tws_sniff.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 tws_data_forwarding.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 tws_pair.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 tws_link.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 tws_esco.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 tws_schedule.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 btctrler_task.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 btencry_task.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 h4_controller_interface.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 h4_uart_interface_loop.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 hci_device_manager.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 hci_controller.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 device_manager.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 link_task.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 vendor_manager.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ll_resolve_list.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ll_extended_advertising.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 link_layer.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ll_vendor.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 hci_ll_5_cmds.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ll_data_extension.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ll_afh.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ll_multiple_phys.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ll_events.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ll_white_list.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ll_wifi_detect.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ll_scan.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ll_common_iso.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ll_slave.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ll_adv.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ll_bis.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 hci_ll.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 hci_ll_cmds.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ll_ext_scan.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ll_periodic_advertising.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ll_ext_init.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ll_ext_adv.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 RF_ble5.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 RF_ble.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 analog_ble.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 le_low_power.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 direct_test_dut.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 multilink_schedule.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ../../../../cpu/bd19/liba/btctrler.a(version.z.o)
+ .text          0x0000000000000000        0x0 misc_hw.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 aes_hw.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 h4_uart_hw.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 btcontroller_heap.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 btcontroller_util.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 hw_dma.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 aes128.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 audio_codec.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 thread.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 sys_timer.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 vsprintf.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 lbuf.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 link_bulk.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 lmp_utils.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 lmp_hci_cmd_parser.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 bredr_utils.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 bredr_fcc.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 tws_ble_link.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 tws_event.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ll_master.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ll_cis.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ll_bis_slave.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ll_init.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ll_cis_slave.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ll_msg.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ll_cis_master.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ll_keys.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 JL_rcsp_api.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 JL_rcsp_packet.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 JL_rcsp_protocol.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 attr.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 lmp_ch_update.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ble_ll_ch_update.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 update_main.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 ../../../../cpu/bd19/liba/update.a(version.z.o)
+ .text          0x0000000000000000        0x0 download_loop.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 flash_fs_api.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 encrypt_api.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 key0_decode.c.o (symbol from plugin)
+ .text          0x0000000000000000        0x0 tws_host.c.o (symbol from plugin)
+ .text          0x0000000000000000      0x112 /opt/jieli/q32s/bin/../lib/libm.a(lib_a-s_ceil.o)
+ .text          0x0000000000000000        0x0 /opt/jieli/q32s/bin/../lib/libc.a(lib_a-ctype_.o)
+ .rodata        0x0000000000000000      0x281 /opt/jieli/q32s/bin/../lib/libc.a(lib_a-ctype_.o)
+ .data          0x0000000000000000        0x4 /opt/jieli/q32s/bin/../lib/libc.a(lib_a-ctype_.o)
+ .text          0x0000000000000000       0x3c /opt/jieli/q32s/bin/../lib/libc.a(lib_a-memcmp.o)
+ .text          0x0000000000000000      0x106 /opt/jieli/q32s/bin/../lib/libc.a(lib_a-memcpy.o)
+ .text          0x0000000000000000       0x56 /opt/jieli/q32s/bin/../lib/libc.a(lib_a-memset.o)
+ .text          0x0000000000000000       0x16 /opt/jieli/q32s/bin/../lib/libc.a(lib_a-strchr.o)
+ .text          0x0000000000000000       0xa8 /opt/jieli/q32s/bin/../lib/libc.a(lib_a-strcmp.o)
+ .text          0x0000000000000000       0x82 /opt/jieli/q32s/bin/../lib/libc.a(lib_a-strcpy.o)
+ .text          0x0000000000000000        0xe /opt/jieli/q32s/bin/../lib/libc.a(lib_a-strlen.o)
+ .text          0x0000000000000000       0x1e /opt/jieli/q32s/bin/../lib/libc.a(lib_a-strncmp.o)
+ .text          0x0000000000000000      0x30e /opt/jieli/q32s/bin/../lib/libcompiler-rt.a(adddf3.o)
+ .text          0x0000000000000000       0x26 /opt/jieli/q32s/bin/../lib/libcompiler-rt.a(ashldi3.o)
+ .text          0x0000000000000000      0x156 /opt/jieli/q32s/bin/../lib/libcompiler-rt.a(comparedf2.o)
+ .text          0x0000000000000000       0x28 /opt/jieli/q32s/bin/../lib/libcompiler-rt.a(lshrdi3.o)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+code0            0x0000000001e00120 0x0000000000100000 xr
+ram0             0x0000000000000000 0x000000000000fb60 xrw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD objs/apps/common/debug/debug.c.o
+LOAD ../../../../cpu/bd19/tools/sdk.elf.o
+LOAD objs/apps/common/bt_common/bt_test_api.c.o
+LOAD objs/apps/common/device/norflash/norflash.c.o
+LOAD objs/apps/common/temp_trim/dtemp_pll_trim.c.o
+LOAD objs/apps/common/third_party_profile/common/custom_cfg.c.o
+LOAD objs/apps/common/third_party_profile/jieli/gatt_common/le_gatt_common.c.o
+LOAD objs/apps/common/third_party_profile/jieli/gatt_common/le_gatt_server.c.o
+LOAD objs/apps/common/update/testbox_update.c.o
+LOAD objs/apps/common/update/update.c.o
+LOAD objs/apps/rider_core_temp/app_main.c.o
+LOAD objs/apps/rider_core_temp/version.c.o
+LOAD objs/apps/rider_core_temp/config/lib_btctrler_config.c.o
+LOAD objs/apps/rider_core_temp/config/lib_btstack_config.c.o
+LOAD objs/apps/rider_core_temp/config/lib_driver_config.c.o
+LOAD objs/apps/rider_core_temp/config/lib_media_config.c.o
+LOAD objs/apps/rider_core_temp/config/lib_profile_config.c.o
+LOAD objs/apps/rider_core_temp/config/lib_system_config.c.o
+LOAD objs/apps/rider_core_temp/config/lib_update_config.c.o
+LOAD objs/apps/rider_core_temp/config/log_config.c.o
+LOAD objs/apps/rider_core_temp/modules/bt/core_temp_gatt.c.o
+LOAD objs/apps/rider_core_temp/modules/bt/rider_temp_codec.c.o
+LOAD objs/apps/rider_core_temp/modules/bt/rider_ble_lifecycle.c.o
+LOAD objs/apps/common/third_party_profile/jieli/JL_rcsp/bt_trans_data/rcsp_hid_inter.c.o
+LOAD objs/apps/common/third_party_profile/jieli/JL_rcsp/rcsp_bluetooth.c.o
+LOAD objs/apps/common/third_party_profile/jieli/JL_rcsp/rcsp_updata/rcsp_ch_loader_download.c.o
+LOAD objs/apps/common/third_party_profile/jieli/JL_rcsp/rcsp_updata/rcsp_user_update.c.o
+LOAD objs/apps/rider_core_temp/modules/diag/rider_board_diag.c.o
+LOAD objs/apps/rider_core_temp/modules/power/rider_power_key.c.o
+LOAD objs/apps/rider_core_temp/modules/main/rider_core_temp_app.c.o
+LOAD objs/apps/rider_core_temp/modules/system/rider_user_cfg.c.o
+LOAD objs/apps/rider_core_temp/modules/temp/m601_1wire.c.o
+LOAD objs/apps/rider_core_temp/modules/temp/rider_temp_filter.c.o
+LOAD objs/apps/rider_core_temp/modules/temp/rider_heart_rate.c.o
+LOAD objs/apps/rider_core_temp/modules/temp/rider_core_estimator.c.o
+LOAD objs/apps/rider_core_temp/board/bd19/board_ac632n_rider.c.o
+LOAD objs/cpu/bd19/adc_api.c.o
+LOAD objs/cpu/bd19/charge.c.o
+LOAD objs/cpu/bd19/chargestore.c.o
+LOAD objs/cpu/bd19/handshake_timer.c.o
+LOAD objs/cpu/bd19/iic_hw.c.o
+LOAD objs/cpu/bd19/iic_soft.c.o
+LOAD objs/cpu/bd19/irflt.c.o
+LOAD objs/cpu/bd19/ledc.c.o
+LOAD objs/cpu/bd19/mcpwm.c.o
+LOAD objs/cpu/bd19/plcnt.c.o
+LOAD objs/cpu/bd19/pwm_led.c.o
+LOAD objs/cpu/bd19/setup.c.o
+LOAD objs/cpu/bd19/spi.c.o
+LOAD objs/cpu/bd19/uart_dev.c.o
+START GROUP
+LOAD ../../../../cpu/bd19/liba/cpu.a
+LOAD ../../../../cpu/bd19/liba/system.a
+LOAD ../../../../cpu/bd19/liba/btstack.a
+LOAD ../../../../cpu/bd19/liba/btctrler.a
+LOAD ../../../../cpu/bd19/liba/agreement.a
+LOAD ../../../../cpu/bd19/liba/rcsp_stack.a
+LOAD ../../../../cpu/bd19/liba/media.a
+LOAD ../../../../cpu/bd19/liba/lc3_codec_lib.a
+LOAD ../../../../cpu/bd19/liba/usbc_codec_lib.a
+LOAD ../../../../cpu/bd19/liba/lib_adpcm_ima_code.a
+LOAD ../../../../cpu/bd19/liba/wav_dec_lib.a
+LOAD ../../../../cpu/bd19/liba/wtgv2_dec_lib.a
+LOAD ../../../../cpu/bd19/liba/opus_enc_lib.a
+LOAD ../../../../cpu/bd19/liba/msbc_codec_lib.a
+LOAD ../../../../cpu/bd19/liba/update.a
+END GROUP
+                0x0000000000106d98                _local_irq_enable = 0x106d98
+                0x0000000000106d9c                _local_irq_disable = 0x106d9c
+                0x0000000000106da0                lp_signature_set = 0x106da0
+                0x0000000000106da4                os_init = 0x106da4
+                0x0000000000106da8                os_start = 0x106da8
+                0x0000000000106dac                os_get_curr_tcb_var = 0x106dac
+                0x0000000000106db0                os_task_create_rom = 0x106db0
+                0x0000000000106db4                os_current_task_rom = 0x106db4
+                0x0000000000106db8                os_time_dly = 0x106db8
+                0x0000000000106dbc                os_time_get = 0x106dbc
+                0x0000000000106dc0                os_task_del_req = 0x106dc0
+                0x0000000000106dc4                os_task_del_res = 0x106dc4
+                0x0000000000106dc8                os_task_del = 0x106dc8
+                0x0000000000106dcc                __os_taskq_pend = 0x106dcc
+                0x0000000000106dd0                os_taskq_pend = 0x106dd0
+                0x0000000000106dd4                os_task_pend = 0x106dd4
+                0x0000000000106dd8                __os_taskq_post = 0x106dd8
+                0x0000000000106ddc                os_taskq_post = 0x106ddc
+                0x0000000000106de0                os_taskq_post_type = 0x106de0
+                0x0000000000106de4                os_taskq_flush = 0x106de4
+                0x0000000000106de8                task_queue_post_event = 0x106de8
+                0x0000000000106dec                os_taskq_post_msg = 0x106dec
+                0x0000000000106df0                os_taskq_post_event = 0x106df0
+                0x0000000000106df4                os_taskq_accept = 0x106df4
+                0x0000000000106df8                os_taskq_del = 0x106df8
+                0x0000000000106dfc                os_taskq_del_type = 0x106dfc
+                0x0000000000106e00                os_sem_create = 0x106e00
+                0x0000000000106e04                os_sem_del = 0x106e04
+                0x0000000000106e08                os_sem_pend = 0x106e08
+                0x0000000000106e0c                os_sem_post = 0x106e0c
+                0x0000000000106e10                os_sem_set = 0x106e10
+                0x0000000000106e14                os_sem_valid = 0x106e14
+                0x0000000000106e18                os_sem_query = 0x106e18
+                0x0000000000106e1c                os_mutex_create = 0x106e1c
+                0x0000000000106e20                os_mutex_del = 0x106e20
+                0x0000000000106e24                os_mutex_pend = 0x106e24
+                0x0000000000106e28                os_mutex_post = 0x106e28
+                0x0000000000106e2c                os_mutex_valid = 0x106e2c
+                0x0000000000106e30                xTaskCreate = 0x106e30
+                0x0000000000106e34                xTaskGetCurrentTaskHandle = 0x106e34
+                0x0000000000106e38                xTaskGetTickCount = 0x106e38
+                0x0000000000106e3c                xTaskGetHandle = 0x106e3c
+                0x0000000000106e40                vTaskDelete = 0x106e40
+                0x0000000000106e44                xTaskGetApplicationTaskTag = 0x106e44
+                0x0000000000106e48                vTaskSetApplicationTaskTag = 0x106e48
+                0x0000000000106e4c                xQueueGenericCreateStatic = 0x106e4c
+                0x0000000000106e50                xQueueGenericReset = 0x106e50
+                0x0000000000106e54                xQueueGenericSend = 0x106e54
+                0x0000000000106e58                xQueueGenericSendFromISR = 0x106e58
+                0x0000000000106e5c                xQueueGenericReceive = 0x106e5c
+                0x0000000000106e60                xQueueReceiveFromISR = 0x106e60
+                0x0000000000106e64                vQueueDelete = 0x106e64
+                0x0000000000106e68                uxQueueMessagesWaiting = 0x106e68
+                0x0000000000106e6c                uxQueueMessagesWaitingFromISR = 0x106e6c
+                0x0000000000106e70                uxQueueSpacesAvailable = 0x106e70
+                0x0000000000106e74                pcTaskGetName = 0x106e74
+                0x0000000000106e78                prvGetExpectedIdleTime = 0x106e78
+                0x0000000000106e7c                eTaskConfirmSleepModeStatus = 0x106e7c
+                0x0000000000106e80                vTaskStepTick = 0x106e80
+                0x0000000000106e84                pxPortInitialiseStack = 0x106e84
+                0x0000000000106e88                xPortStartScheduler = 0x106e88
+                0x0000000000106e8c                vPortEndScheduler = 0x106e8c
+                0x0000000000106e90                vPortYield = 0x106e90
+                0x0000000000106e94                vPortExitCritical = 0x106e94
+                0x0000000000106e98                OS_ClrPending = 0x106e98
+                0x0000000000106e9c                vTickISR = 0x106e9c
+                0x0000000000106ea0                pmalloc_init = 0x106ea0
+                0x0000000000106ea4                pmalloc = 0x106ea4
+                0x0000000000106ea8                pfree = 0x106ea8
+                0x0000000000106eac                pmalloc_get_unused_pages = 0x106eac
+                0x0000000000106eb0                get_physic_address = 0x106eb0
+                0x0000000000106eb4                pmm_get_var = 0x106eb4
+                0x0000000000106eb8                vmm_init_ = 0x106eb8
+                0x0000000000106ebc                vmalloc_ = 0x106ebc
+                0x0000000000106ec0                vfree_ = 0x106ec0
+                0x0000000000106ec4                vmem_get_phy_adr = 0x106ec4
+                0x0000000000106ec8                vmem_start = 0x106ec8
+                0x0000000000106ecc                vmem_end = 0x106ecc
+                0x0000000000106ed0                vmm_get_var = 0x106ed0
+                0x0000000000106ed4                vmalloc_v2 = 0x106ed4
+                0x0000000000106ed8                vfree_v2 = 0x106ed8
+                0x0000000000106edc                vcopy_ = 0x106edc
+                0x0000000000106ee0                memmem = 0x106ee0
+                0x0000000000106ee4                memcpy = 0x106ee4
+                0x0000000000106ee8                memmove = 0x106ee8
+                0x0000000000106eec                memcmp = 0x106eec
+                0x0000000000106ef0                memset = 0x106ef0
+                0x0000000000106ef4                strcmp = 0x106ef4
+                0x0000000000106ef8                strcpy = 0x106ef8
+                0x0000000000106efc                strlen = 0x106efc
+                0x0000000000106f00                strncmp = 0x106f00
+                0x0000000000106f04                strstr = 0x106f04
+                0x0000000000106f08                strchr = 0x106f08
+                0x0000000000106f0c                IcuInitial = 0x106f0c
+                0x0000000000106f10                DcuInitial = 0x106f10
+                0x0000000000106f14                IcuCmdKst = 0x106f14
+                0x0000000000106f18                DcuCmdKst = 0x106f18
+                0x0000000000106f1c                IcuCmdSend = 0x106f1c
+                0x0000000000106f20                DcuCmdSend = 0x106f20
+                0x0000000000106f28                sfc_resume = 0x106f28
+                0x0000000000106f2c                sfc_drop_cache = 0x106f2c
+                0x0000000000106f30                chip_crc16 = 0x106f30
+                0x0000000000106f34                CrcDecode = 0x106f34
+                0x0000000000106f38                mask_init = 0x106f38
+                0x0000000000106f3c                wdt_clr = 0x106f3c
+                0x0000000000106f40                nvram_set_boot_state = 0x106f40
+                0x0000000000106f44                chip_reset = 0x106f44
+                0x0000000000106f48                the_debug_isr = 0x106f48
+                0x0000000000106f4c                doe = 0x106f4c
+                0x0000000000106f50                _pll_init = 0x106f50
+                0x0000000000106f54                flash_poweron = 0x106f54
+                0x0000000000106f58                spi_unmount = 0x106f58
+                0x0000000000106f5c                spi_port_io_init = 0x106f5c
+                0x0000000000106f60                LZ4_setStreamDecode = 0x106f60
+                0x0000000000106f64                LZ4_decompress_safe_continue = 0x106f64
+                0x0000000000106f68                LZ4_decompress_safe_usingDict = 0x106f68
+                0x0000000000106f6c                _sdk_mkey_lock = 0x106f6c
+                0x0000000000106f70                g_hash_function = 0x106f70
+                0x0000000000106f74                f1_hash_function = 0x106f74
+                0x0000000000106f78                f2_hash_function = 0x106f78
+                0x0000000000106f7c                f3_hash_function = 0x106f7c
+                0x0000000000106f80                h2_hash_function = 0x106f80
+                0x0000000000106f84                h3_hash_function = 0x106f84
+                0x0000000000106f88                h4_hash_function = 0x106f88
+                0x0000000000106f8c                h5_hash_function = 0x106f8c
+                0x0000000000106f90                g_function = 0x106f90
+                0x0000000000106f94                f1_function = 0x106f94
+                0x0000000000106f98                f2_function = 0x106f98
+                0x0000000000106f9c                f3_function = 0x106f9c
+                0x0000000000106fa0                sha256Compute = 0x106fa0
+                0x0000000000106fa4                uECC_compute_public_key = 0x106fa4
+                0x0000000000106fa8                uECC_valid_public_key = 0x106fa8
+                0x0000000000106fac                uECC_make_key = 0x106fac
+                0x0000000000106fb0                uECC_shared_secret = 0x106fb0
+                0x0000000000106fb4                bi_initialize = 0x106fb4
+                0x0000000000106fb8                bi_read_from_byte = 0x106fb8
+                0x0000000000106fbc                bi_poly_mod2 = 0x106fbc
+                0x0000000000106fc0                bi_poly_mul = 0x106fc0
+                0x0000000000106fc4                trim = 0x106fc4
+                0x0000000000106fc8                bi_wirte_to_byte = 0x106fc8
+                0x0000000000106fcc                bi_free = 0x106fcc
+                0x0000000000106fd0                bi_terminate = 0x106fd0
+                0x0000000000106fd4                uECC_vli_isZero = 0x106fd4
+                0x0000000000106fd8                uECC_vli_modSquare_fast = 0x106fd8
+                0x0000000000106fdc                uECC_vli_modMult_fast = 0x106fdc
+                0x0000000000106fe0                uECC_vli_modAdd = 0x106fe0
+                0x0000000000106fe4                uECC_vli_modSub = 0x106fe4
+                0x0000000000106fe8                uECC_vli_testBit = 0x106fe8
+                0x0000000000106fec                uECC_vli_add = 0x106fec
+                0x0000000000106ff0                uECC_vli_rshift1 = 0x106ff0
+                0x0000000000106ff4                uECC_vli_set = 0x106ff4
+                0x0000000000106ff8                uECC_vli_sub = 0x106ff8
+                0x0000000000106ffc                uECC_vli_cmp_unsafe = 0x106ffc
+                0x000000000000fc00                boot_arg_list = 0xfc00
+                0x000000000000ff00                _IRQ_MEM_ADDR = 0xff00
+                0x000000000000fbe0                _MASK_MEM_BEGIN = 0xfbe0
+                0x0000000000000294                _MASK_MEM_SIZE = 0x294
+                0x0000000000000080                UPDATA_SIZE = 0x80
+                0x000000000000fb60                UPDATA_BEG = (_MASK_MEM_BEGIN - UPDATA_SIZE)
+                0x000000000000eb60                UPDATA_BREDR_BASE_BEG = 0xeb60
+                0x0000000000000000                RAM_LIMIT_L = 0x0
+                0x000000000000fb60                RAM_LIMIT_H = UPDATA_BEG
+                0x000000000000fb60                PHY_RAM_SIZE = (RAM_LIMIT_H - RAM_LIMIT_L)
+                0x000000000000ff00                ISR_BASE = _IRQ_MEM_ADDR
+                0x0000000000000294                ROM_RAM_SIZE = _MASK_MEM_SIZE
+                0x000000000000fbe0                ROM_RAM_BEG = _MASK_MEM_BEGIN
+                0x0000000000000000                RAM0_BEG = RAM_LIMIT_L
+                0x000000000000fb60                RAM0_END = RAM_LIMIT_H
+                0x000000000000fb60                RAM0_SIZE = (RAM0_END - RAM0_BEG)
+                0x0000000001e00120                CODE_BEG = 0x1e00120
+                0x0000000001e00120                . = ORIGIN (code0)
+
+.text           0x0000000001e00120    0x248d8
+                [!provide]                        PROVIDE (text_rodata_begin, .)
+ *(.entry_text)
+ *(.startup.text)
+ .startup.text  0x0000000001e00120      0x13c ../../../../cpu/bd19/liba/cpu.a(startup.S.o)
+                0x0000000001e00120                _start
+                0x0000000001e001d0                __BT_UPDATA_JUMP
+ *(.text)
+ .text          0x0000000001e0025c     0xaa24 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000001e01d6c                update_result_get
+                0x0000000001e01da8                __errno
+                0x0000000001e02d7e                lib_media_version
+                0x0000000001e02d82                lib_btstack_version
+                0x0000000001e06f80                exception_analyze
+ .text          0x0000000001e0ac80      0x16a /opt/jieli/q32s/bin/../lib/libcompiler-rt.a(addsf3.o)
+                0x0000000001e0ac80                __addsf3
+ .text          0x0000000001e0adea       0x4c /opt/jieli/q32s/bin/../lib/libcompiler-rt.a(fixsfsi.o)
+                0x0000000001e0adea                __fixsfsi
+ .text          0x0000000001e0ae36       0x60 /opt/jieli/q32s/bin/../lib/libcompiler-rt.a(floatsisf.o)
+                0x0000000001e0ae36                __floatsisf
+ .text          0x0000000001e0ae96       0x54 /opt/jieli/q32s/bin/../lib/libcompiler-rt.a(floatunsisf.o)
+                0x0000000001e0ae96                __floatunsisf
+ .text          0x0000000001e0aeea       0x36 /opt/jieli/q32s/bin/../lib/libcompiler-rt.a(muldi3.o)
+                0x0000000001e0aeea                __muldi3
+ .text          0x0000000001e0af20        0x8 /opt/jieli/q32s/bin/../lib/libcompiler-rt.a(subsf3.o)
+                0x0000000001e0af20                __subsf3
+ .text          0x0000000001e0af28       0x10 /opt/jieli/q32s/bin/../lib/libcompiler-rt.a(udivdi3.o)
+                0x0000000001e0af28                __udivdi3
+ .text          0x0000000001e0af38       0xa4 /opt/jieli/q32s/bin/../lib/libcompiler-rt.a(udivmoddi4.o)
+                0x0000000001e0af38                __udivmoddi4
+ .text          0x0000000001e0afdc       0x14 /opt/jieli/q32s/bin/../lib/libcompiler-rt.a(umoddi3.o)
+                0x0000000001e0afdc                __umoddi3
+                0x0000000001e0aff0                btstack_code_start = .
+                0x0000000001e0aff0                . = ALIGN (0x4)
+                0x0000000001e0aff0                a2dp_source_media_codec_begin = .
+ *(.a2dp_source_media_codec)
+                0x0000000001e0aff0                a2dp_source_media_codec_end = .
+                0x0000000001e0aff0                a2dp_sink_media_probe_begin = .
+ *(.a2dp_sink_media_probe)
+                0x0000000001e0aff0                a2dp_sink_media_probe_end = .
+                0x0000000001e0aff0                a2dp_sink_media_codec_begin = .
+ *(.a2dp_sink_media_codec)
+                0x0000000001e0aff0                a2dp_sink_media_codec_end = .
+                0x0000000001e0aff0                a2dp_event_handler_begin = .
+ *(.a2dp_event_handler)
+ .a2dp_event_handler
+                0x0000000001e0aff0       0x1c ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000001e0aff0                a2dp_sink_event_handler
+                0x0000000001e0b00c                a2dp_event_handler_end = .
+                0x0000000001e0b00c                sdp_record_item_begin = .
+ *(.sdp_record_item)
+                0x0000000001e0b00c                sdp_record_item_end = .
+                0x0000000001e0b00c                bt_sleep_begin = .
+ *(.bt_sleep)
+ .bt_sleep      0x0000000001e0b00c       0x60 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000001e0b00c                bt_suspend_user_cmd_loop_resumeuser_cmd_loop_release
+                0x0000000001e0b018                bt_suspend_a2dp_resumea2dp_release
+                0x0000000001e0b024                bt_suspend_avctp_resumeavctp_release
+                0x0000000001e0b030                bt_suspend_hfp_resumehfp_release
+                0x0000000001e0b03c                bt_suspend_hid_resumehid_release
+                0x0000000001e0b048                bt_suspend_spp_resumespp_release
+                0x0000000001e0b054                bt_suspend_iap_resumeiap_release
+                0x0000000001e0b060                bt_suspend_sdp_resumesdp_release
+                0x0000000001e0b06c                bt_sleep_end = .
+ *(.bt_stack_const)
+ .bt_stack_const
+                0x0000000001e0b06c       0x58 ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.bt_stack_code)
+ .bt_stack_code
+                0x0000000001e0b0c4     0x2af6 ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.ble_db_const)
+ *(.ble_db_code)
+ .ble_db_code   0x0000000001e0dbba       0xb2 ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.ble_sm_const)
+ .ble_sm_const  0x0000000001e0dc6c       0x73 ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.ble_sm_code)
+ *fill*         0x0000000001e0dcdf        0x1 
+ .ble_sm_code   0x0000000001e0dce0     0x21c6 ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.ble_att_const)
+ .ble_att_const
+                0x0000000001e0fea6       0x17 ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.ble_att_code)
+ *fill*         0x0000000001e0febd        0x1 
+ .ble_att_code  0x0000000001e0febe      0x79c ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.ble_gatt_const)
+ *(.ble_gatt_code)
+                0x0000000001e1065a                BTSTACK_LE_HOST_MESH_CODE_START = .
+ *(.ble_mesh_code)
+ *(.ble_mesh_tinycrypt_code)
+ *(.ble_mesh_const)
+ *(.ble_mesh_tinycrypt_const)
+                0x0000000000000000                BTSTACK_LE_HOST_MESH_CODE_SIZE = ABSOLUTE ((. - BTSTACK_LE_HOST_MESH_CODE_START))
+                0x0000000001e1065a                _fmna_const_begin = .
+ *(.fmna_stack_const)
+ *(.fmna_plaform_const)
+ *(.fmna_crypto_const)
+                0x0000000001e1065a                _fmna_const_end = .
+                0x0000000001e1065c                . = ALIGN (0x4)
+ *fill*         0x0000000001e1065a        0x2 
+                0x0000000001e1065c                _fmna_code_begin = .
+ *(.fmna_stack_code)
+ *(.fmna_plaform_code)
+ *(.fmna_crypto_code)
+                0x0000000001e1065c                _fmna_code_end = .
+                0x0000000000000000                btstack_fmna_const_size = (_fmna_const_end - _fmna_const_begin)
+                0x0000000000000000                btstack_fmna_code_size = (_fmna_code_end - _fmna_code_begin)
+                0x0000000001e1065c                . = ALIGN (0x4)
+                0x0000000001e1065c                btstack_code_end = .
+                0x0000000001e1065c                . = ALIGN (0x4)
+                0x000000000000566c                BTSTACK_CODE_TOTAL_SIZE = (btstack_code_end - btstack_code_start)
+                0x0000000001e1065c                . = ALIGN (0x4)
+                0x0000000001e1065c                system_text_start = .
+                0x0000000001e1065c                _device_node_begin = .
+                0x0000000001e1065c                PROVIDE (device_node_begin, .)
+ *(.device)
+ .device        0x0000000001e1065c        0x0 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000001e1065c                device_table
+                0x0000000001e1065c                _device_node_end = .
+                0x0000000001e1065c                PROVIDE (device_node_end, .)
+                0x0000000001e1065c                config_target_begin = .
+                [!provide]                        PROVIDE (config_target_begin, .)
+ *(.config_target)
+                0x0000000001e1065c                config_target_end = .
+                [!provide]                        PROVIDE (config_target_end, .)
+                0x0000000001e1065c                system_code_begin = .
+ *(.system.*.text)
+ .system.printf.text
+                0x0000000001e1065c      0x9dc ../../../../cpu/bd19/tools/sdk.elf.o
+ .system.lbuf.text
+                0x0000000001e11038      0x33a ../../../../cpu/bd19/tools/sdk.elf.o
+ .system.cbuf.text
+                0x0000000001e11372      0x19e ../../../../cpu/bd19/tools/sdk.elf.o
+ .system.cpu.text
+                0x0000000001e11510     0x121e ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000001e11974                vFillingTaskStack
+                0x0000000001e119a4                maskrom_init
+                0x0000000001e12534                breakpoint_init
+ .system.task.text
+                0x0000000001e1272e       0x4a ../../../../cpu/bd19/tools/sdk.elf.o
+ .system.fs.text
+                0x0000000001e12778      0xc3a ../../../../cpu/bd19/tools/sdk.elf.o
+ .system.timer.text
+                0x0000000001e133b2      0x728 ../../../../cpu/bd19/tools/sdk.elf.o
+ .system.event.text
+                0x0000000001e13ada      0x37a ../../../../cpu/bd19/tools/sdk.elf.o
+ .system.device.text
+                0x0000000001e13e54       0xba ../../../../cpu/bd19/tools/sdk.elf.o
+ .system.app_core.text
+                0x0000000001e13f0e      0x26c ../../../../cpu/bd19/tools/sdk.elf.o
+ .system.cfg_tool.text
+                0x0000000001e1417a      0x6c8 ../../../../cpu/bd19/tools/sdk.elf.o
+ .system.ascii.text
+                0x0000000001e14842       0x36 ../../../../cpu/bd19/tools/sdk.elf.o
+ .system.init.text
+                0x0000000001e14878      0x17c ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000001e14878                boot_info_init
+                0x0000000001e148a2                main
+                0x0000000001e149f4                system_code_end = .
+                0x0000000001e149f4                . = ALIGN (0x4)
+                0x0000000000004398                system_code_size = (system_code_end - system_code_begin)
+                0x0000000001e149f4                vfs_ops_begin = .
+ *(.vfs_operations)
+ .vfs_operations
+                0x0000000001e149f4       0x74 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000001e149f4                sdfile_vfs_ops
+                0x0000000001e14a68                vfs_ops_end = .
+                0x0000000001e14a68                _lib_version_begin = .
+                [!provide]                        PROVIDE (lib_version_begin, .)
+ *(.lib_version)
+ .lib_version   0x0000000001e14a68        0x4 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000001e14a68                __version_sdfile
+                0x0000000001e14a6c                _lib_version_end = .
+                [!provide]                        PROVIDE (lib_version_end, .)
+                0x0000000001e14a6c                _initcall_begin = .
+                0x0000000001e14a6c                PROVIDE (initcall_begin, .)
+ *(.initcall)
+ .initcall      0x0000000001e14a6c        0x8 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000001e14a6c                __initcall_trim_timer_add
+                0x0000000001e14a70                __initcall_app_update_init
+                0x0000000001e14a74                _initcall_end = .
+                0x0000000001e14a74                PROVIDE (initcall_end, .)
+                0x0000000001e14a74                _early_initcall_begin = .
+                0x0000000001e14a74                PROVIDE (early_initcall_begin, .)
+ *(.early.initcall)
+ .early.initcall
+                0x0000000001e14a74        0x8 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000001e14a74                __initcall_sys_event_init
+                0x0000000001e14a78                __initcall_sdfile_init
+                0x0000000001e14a7c                _early_initcall_end = .
+                0x0000000001e14a7c                PROVIDE (early_initcall_end, .)
+                0x0000000001e14a7c                _late_initcall_begin = .
+                0x0000000001e14a7c                PROVIDE (late_initcall_begin, .)
+ *(.late.initcall)
+ .late.initcall
+                0x0000000001e14a7c        0x8 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000001e14a7c                __initcall_check_otp_data
+                0x0000000001e14a80                __initcall_sdk_meky_check
+                0x0000000001e14a84                _late_initcall_end = .
+                0x0000000001e14a84                PROVIDE (late_initcall_end, .)
+                0x0000000001e14a84                _platform_initcall_begin = .
+                0x0000000001e14a84                PROVIDE (platform_initcall_begin, .)
+ *(.platform.initcall)
+ .platform.initcall
+                0x0000000001e14a84        0x4 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000001e14a84                __initcall_syscfg_tools_init
+                0x0000000001e14a88                _platform_initcall_end = .
+                0x0000000001e14a88                PROVIDE (platform_initcall_end, .)
+                0x0000000001e14a88                _module_initcall_begin = .
+                0x0000000001e14a88                PROVIDE (module_initcall_begin, .)
+ *(.module.initcall)
+                0x0000000001e14a88                _module_initcall_end = .
+                0x0000000001e14a88                PROVIDE (module_initcall_end, .)
+                0x0000000001e14a88                _sys_event_handler_begin = .
+                0x0000000001e14a88                PROVIDE (sys_event_handler_begin, .)
+ *(.sys_event.4.handler)
+ *(.sys_event.3.handler)
+ *(.sys_event.2.handler)
+ *(.sys_event.1.handler)
+ *(.sys_event.0.handler)
+                0x0000000001e14a88                _sys_event_handler_end = .
+                0x0000000001e14a88                PROVIDE (sys_event_handler_end, .)
+                0x0000000001e14a88                _syscfg_arg_begin = .
+                [!provide]                        PROVIDE (syscfg_arg_begin, .)
+ *(.syscfg.arg)
+                0x0000000001e14a88                _syscfg_arg_end = .
+                [!provide]                        PROVIDE (syscfg_arg_end, .)
+                0x0000000001e14a88                _syscfg_handler_begin = .
+                [!provide]                        PROVIDE (syscfg_handler_begin, .)
+ *(.syscfg.handler)
+                0x0000000001e14a88                _syscfg_handler_end = .
+                [!provide]                        PROVIDE (syscfg_handler_end, .)
+                0x0000000001e14a88                _syscfg_ops_begin = .
+                0x0000000001e14a88                PROVIDE (syscfg_ops_begin, .)
+ *(.syscfg.2.ops)
+ .syscfg.2.ops  0x0000000001e14a88       0x1c ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000001e14a88                cfg_btif
+ *(.syscfg.1.ops)
+ .syscfg.1.ops  0x0000000001e14aa4       0x1c ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000001e14aa4                cfg_vm
+ *(.syscfg.0.ops)
+ .syscfg.0.ops  0x0000000001e14ac0       0x1c ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000001e14ac0                cfg_bin
+                0x0000000001e14adc                _syscfg_ops_end = .
+                0x0000000001e14adc                PROVIDE (syscfg_ops_end, .)
+                0x0000000001e14adc                _server_info_begin = .
+                [!provide]                        PROVIDE (server_info_begin, .)
+ *(.server_info)
+                0x0000000001e14adc                _server_info_end = .
+                [!provide]                        PROVIDE (server_info_end, .)
+                0x0000000001e14adc                _bus_device_begin = .
+                [!provide]                        PROVIDE (bus_device_begin, .)
+ *(.bus_device)
+                0x0000000001e14adc                _bus_device_end = .
+                [!provide]                        PROVIDE (bus_device_end, .)
+                0x0000000001e14adc                _sys_power_hal_ops_begin = .
+                [!provide]                        PROVIDE (sys_power_hal_ops_begin, .)
+ *(.sys_power_hal_ops)
+                0x0000000001e14adc                _sys_power_hal_ops_end = .
+                [!provide]                        PROVIDE (sys_power_hal_ops_end, .)
+                0x0000000001e14adc                . = ALIGN (0x4)
+                0x0000000001e14adc                lp_target_begin = .
+                [!provide]                        PROVIDE (lp_target_begin, .)
+ *(.lp_target)
+ .lp_target     0x0000000001e14adc       0x54 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000001e14adc                bt_test_lp_target
+                0x0000000001e14ae8                plll_trim_lp_target
+                0x0000000001e14af4                ota_lp_target
+                0x0000000001e14b00                __wakeup_is_idle_target
+                0x0000000001e14b0c                usr_systimer_lp_target
+                0x0000000001e14b18                btstack_lowpower_target
+                0x0000000001e14b24                ble_slave_multlp_target
+                0x0000000001e14b30                lp_target_end = .
+                [!provide]                        PROVIDE (lp_target_end, .)
+                0x0000000001e14b30                . = ALIGN (0x4)
+                0x0000000001e14b30                deepsleep_target_begin = .
+                [!provide]                        PROVIDE (deepsleep_target_begin, .)
+ *(.deepsleep_target)
+ .deepsleep_target
+                0x0000000001e14b30       0x48 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000001e14b30                uart
+                0x0000000001e14b3c                clock_sfc
+                0x0000000001e14b48                vm_sfc
+                0x0000000001e14b54                tmr
+                0x0000000001e14b60                os
+                0x0000000001e14b6c                bt
+                0x0000000001e14b78                deepsleep_target_end = .
+                [!provide]                        PROVIDE (deepsleep_target_end, .)
+                0x0000000001e14b78                crypto_begin = .
+ *(.crypto_ecdh_code)
+ *(.crypto_ecdh_const)
+ *(.crypto_bigint_code)
+ *(.crypto_bigint_const)
+ *(.crypto_code)
+ *(.crypto_const)
+ *(.ECDH_sample_code)
+ *(.ECDH_sample_const)
+ *(.uECC_code)
+ *(.uECC_const)
+ *(.hmac_code)
+ *(.hmac_const)
+ *(.hash_sample_code)
+ *(.hash_sample_const)
+ *(.aes_cmac_sample_code)
+ *(.aes_cmac_sample_const)
+                0x0000000001e14b78                crypto_end = .
+                0x0000000000000000                crypto_size = (. - crypto_begin)
+ *(.mem_code)
+ *(.mem_const)
+ *(.os_port_code)
+ *(.os_port_const)
+ *(.math_fast_funtion_code)
+                0x0000000001e14b78                __movable_function_start = .
+ *(movable.text.*)
+ *(movable.stub.*)
+ *(movable.region.*)
+                0x0000000001e14b78                __movable_function_end = .
+                0x0000000000000000                __movable_function_size = (__movable_function_end - __movable_function_start)
+                0x0000000001e14b78                system_text_end = .
+                0x000000000000451c                system_code_total_size = (system_text_end - system_text_start)
+                0x0000000001e14b78                . = ALIGN (0x4)
+                0x0000000001e14b78                update_target_begin = .
+                [!provide]                        PROVIDE (update_target_begin, .)
+ *(.update_target)
+ .update_target
+                0x0000000001e14b78        0x8 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000001e14b78                ble_update_target
+                0x0000000001e14b80                update_target_end = .
+                [!provide]                        PROVIDE (update_target_end, .)
+                0x0000000001e14b80                . = ALIGN (0x4)
+ *(.LOG_TAG_CONST*)
+ *(.rodata*)
+ .rodata.str1.1
+                0x0000000001e14b80     0x366f ../../../../cpu/bd19/tools/sdk.elf.o
+                                       0x3701 (size before relaxing)
+ *fill*         0x0000000001e181ef       0x11 
+ .rodata        0x0000000001e18200      0x9f8 ../../../../cpu/bd19/tools/sdk.elf.o
+ .rodata.cst16  0x0000000001e18bf8       0x20 ../../../../cpu/bd19/tools/sdk.elf.o
+ .rodata.cst4   0x0000000001e18c18        0xc ../../../../cpu/bd19/tools/sdk.elf.o
+ .rodata.cst32  0x0000000001e18c24       0x20 ../../../../cpu/bd19/tools/sdk.elf.o
+ *fill*         0x0000000001e18c44        0xc 
+ .rodata.str1.16
+                0x0000000001e18c50      0x2d0 ../../../../cpu/bd19/tools/sdk.elf.o
+                                        0x2ca (size before relaxing)
+ *(.fat_data_code_ex)
+                0x0000000001e18f20                . = ALIGN (0x4)
+                [!provide]                        PROVIDE (text_rodata_end, .)
+                0x0000000001e18f20                clock_critical_handler_begin = .
+ *(.clock_critical_txt)
+ .clock_critical_txt
+                0x0000000001e18f20       0x28 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000001e18f20                clock_mcpwm
+                0x0000000001e18f28                clock_uart
+                0x0000000001e18f30                clock_timer
+                0x0000000001e18f38                clock_lrc
+                0x0000000001e18f40                clock_port
+                0x0000000001e18f48                clock_critical_handler_end = .
+                0x0000000001e18f48                chargestore_handler_begin = .
+ *(.chargestore_callback_txt)
+                0x0000000001e18f48                chargestore_handler_end = .
+                0x0000000001e18f48                gsensor_dev_begin = .
+ *(.gsensor_dev)
+                0x0000000001e18f48                gsensor_dev_end = .
+                0x0000000001e18f48                . = ALIGN (0x4)
+                0x0000000001e18f48                OMSensor_dev_begin = .
+ *(.omsensor_dev)
+                0x0000000001e18f48                OMSensor_dev_end = .
+                0x0000000001e18f48                . = ALIGN (0x4)
+                0x0000000001e18f48                _bt_mesh_scene_entry_sig_list_start = .
+ *(.bt_mesh_scene_entry_sig)
+                0x0000000001e18f48                _bt_mesh_scene_entry_sig_list_end = .
+                0x0000000001e18f48                . = ALIGN (0x4)
+                0x0000000001e18f48                _bt_mesh_scene_entry_vnd_list_start = .
+ *(.bt_mesh_scene_entry_vnd)
+                0x0000000001e18f48                _bt_mesh_scene_entry_vnd_list_end = .
+                0x0000000001e18f48                storage_device_begin = .
+ *(.storage_device)
+                0x0000000001e18f48                storage_device_end = .
+ *(.opcore_table_maskrom)
+ *(.bfilt_table_maskroom)
+ *(.opcore_maskrom)
+ *(.bfilt_code)
+ *(.bfilt_const)
+                0x0000000001e18f48                . = ALIGN (0x4)
+ *(.audio_decoder_code)
+ *(.audio_decoder_const)
+ *(.audio_encoder_code)
+ *(.audio_encoder_const)
+ *(.audio_codec_code)
+                0x0000000001e18f48                . = ALIGN (0x4)
+ *(.media.audio_decoder.text)
+ *(.media.audio_encoder.text)
+                0x0000000001e18f48                . = ALIGN (0x4)
+ *(.usbc_encoder_code)
+ *(.usbc_decoder_code)
+ *(.resample_fastcal_const)
+ *(.resample_fastcal_code)
+ *(.resample_fastcal_sparse_code)
+ *(.adpcm_encode_sparse_code)
+ *(.adpcm_encode_code)
+ *(.adpcm_encode_const)
+ *(.pcm_code)
+                0x0000000001e18f48                . = ALIGN (0x4)
+ *(.wav_code)
+ *(.wav_const)
+ *(.wav_dec_sparse_code)
+ *(.wav_dec_const)
+ *(.wav_dec_code)
+ *(.wtgv2_code)
+ *(.wtgv2_const)
+ *(.wtgv2dec_code)
+ *(.wtgv2dec_const)
+ *(.wtgv2dec_str)
+ *(.wtg_decv2_sparse_code)
+ *(.lc3_decoder_code)
+ *(.msbc_codec_const)
+ *(.msbc_codec_code)
+ *(.msbc_const)
+ *(.msbc_code)
+ *(.audio_pwm_code)
+ *(.opus_code)
+ *(.opus_encoder_code)
+ *(.opus_encoder_const)
+ *(.opus_enc_const)
+ *(.opus_enc_code)
+                0x0000000001e18f48                . = ALIGN (0x4)
+                0x0000000001e18f48                _audio_decoder_begin = .
+                [!provide]                        PROVIDE (audio_decoder_begin, .)
+ *(.audio_decoder)
+                0x0000000001e18f48                _audio_decoder_end = .
+                [!provide]                        PROVIDE (audio_decoder_end, .)
+                0x0000000001e18f48                _audio_encoder_begin = .
+                [!provide]                        PROVIDE (audio_encoder_begin, .)
+ *(.audio_encoder)
+                0x0000000001e18f48                _audio_encoder_end = .
+                [!provide]                        PROVIDE (audio_encoder_end, .)
+                0x0000000001e18f48                . = ALIGN (0x4)
+                0x0000000001e18f48                __VERSION_BEGIN = .
+ *(.sys.version)
+ .sys.version   0x0000000001e18f48       0x22 ../../../../cpu/bd19/liba/btctrler.a(version.z.o)
+                0x0000000001e18f48                lib_btctler_version
+ .sys.version   0x0000000001e18f6a       0x1e ../../../../cpu/bd19/liba/update.a(version.z.o)
+                0x0000000001e18f6a                lib_update_version
+                0x0000000001e18f88                __VERSION_END = .
+ *(.noop_version)
+                0x0000000001e18fa0                . = ALIGN (0x20)
+ *fill*         0x0000000001e18f88       0x18 
+                0x0000000001e18fa0                m_code_addr = .
+ *(.m.code*)
+ *(.movable.code*)
+                0x0000000000000000                m_code_size = ABSOLUTE ((. - m_code_addr))
+                0x0000000001e18fa0                . = ALIGN (0x20)
+                0x0000000001e18fa0                btctler_code_start = .
+                0x0000000001e18fa0                BTCTLER_CONTROLLER_CODE_START = .
+ *(.bt_rf_const)
+ .bt_rf_const   0x0000000001e18fa0      0x3f8 ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.bt_rf_code)
+ .bt_rf_code    0x0000000001e19398     0x23ca ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.vendor_manager_const)
+ *(.vendor_manager_code)
+ *(.device_manager_const)
+ *(.device_manager_code)
+ *(.hci_controller_const)
+ *fill*         0x0000000001e1b762        0x2 
+ .hci_controller_const
+                0x0000000001e1b764       0x28 ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.hci_controller_code)
+ .hci_controller_code
+                0x0000000001e1b78c      0x37a ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.hci_interface_const)
+ *(.hci_interface_code)
+                0x0000000000002b66                BTCTLER_CONTROLLER_CODE_SIZE = ABSOLUTE ((. - BTCTLER_CONTROLLER_CODE_START))
+                0x0000000001e1bb06                BTCTLER_LE_CONTROLLER_CODE_START = .
+ *(.ble_rf_const)
+ *fill*         0x0000000001e1bb06        0x2 
+ .ble_rf_const  0x0000000001e1bb08       0x18 ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.ble_rf_code)
+ .ble_rf_code   0x0000000001e1bb20     0x3b9e ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.ble_ll_const)
+ *fill*         0x0000000001e1f6be        0x2 
+ .ble_ll_const  0x0000000001e1f6c0       0x90 ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.ble_ll_code)
+ .ble_ll_code   0x0000000001e1f750     0x20e0 ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.ble_hci_const)
+ .ble_hci_const
+                0x0000000001e21830       0x19 ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.ble_hci_code)
+ *fill*         0x0000000001e21849        0x1 
+ .ble_hci_code  0x0000000001e2184a      0x89a ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.classic_hci_const)
+ *(.classic_hci_code)
+                0x00000000000065de                BTCTLER_LE_CONTROLLER_CODE_SIZE = ABSOLUTE ((. - BTCTLER_LE_CONTROLLER_CODE_START))
+                0x0000000001e220e4                BTCTLER_CL_CODE_START = .
+ *(.bredr_irq)
+ *(.bredr_irq_code)
+ *(.bredr_irq_const)
+ *(.classic_lmp_const)
+ *(.classic_lmp_auth_const)
+ .classic_lmp_auth_const
+                0x0000000001e220e4      0x310 ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.classic_lmp_bigint_const)
+ *(.classic_lmp_crypt_const)
+ *(.classic_lmp_ecdh_const)
+ *(.classic_lmp_hmac_const)
+ *(.classic_lmp_code)
+ .classic_lmp_code
+                0x0000000001e223f4       0xca ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.classic_lmp_auth_code)
+ .classic_lmp_auth_code
+                0x0000000001e224be      0x45e ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.classic_lmp_bigint_code)
+ *(.classic_lmp_crypt_code)
+ *(.classic_lmp_ecdh_code)
+ *(.classic_lmp_hmac_code)
+ *(.classic_rf_const)
+ *(.classic_rf_code)
+ .classic_rf_code
+                0x0000000001e2291c      0x116 ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.classic_bb_const)
+ *(.classic_bb_code)
+                0x000000000000094e                BTCTLER_CL_CODE_SIZE = ABSOLUTE ((. - BTCTLER_CL_CODE_START))
+                0x0000000001e22a34                . = ALIGN (0x4)
+ *fill*         0x0000000001e22a32        0x2 
+ *(.classic_tws_const)
+ *(.classic_tws_code)
+ .classic_tws_code
+                0x0000000001e22a34        0x4 ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.classic_tws_code.esco)
+                0x0000000001e22a38                btctler_code_end = .
+                0x0000000001e22a38                . = ALIGN (0x4)
+                0x0000000001e22a38                update_code_start = .
+ *(.bt_updata_ram_code)
+ .bt_updata_ram_code
+                0x0000000001e22a38       0x88 ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.update_const)
+ .update_const  0x0000000001e22ac0      0x16e ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.update_code)
+ .update_code   0x0000000001e22c2e     0x1606 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000001e24234                update_code_end = .
+                0x0000000001e24234                . = ALIGN (0x4)
+                0x0000000001e24234                driver_code_start = .
+ *(.fm_code)
+                0x0000000001e24234                CLOCK_CODE_START = .
+ *(.clock_code)
+ .clock_code    0x0000000001e24234      0x7c4 ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.clock_const)
+                0x00000000000007c4                CLOCK_CODE_SIZE = ABSOLUTE ((. - CLOCK_CODE_START))
+ *(.debug_code)
+ *(.debug_const)
+ *(.power_code)
+ *(.power_const)
+ *(.uart_code)
+ *(.uart_const)
+                0x0000000001e249f8                driver_code_end = .
+                0x0000000001e249f8                . = ALIGN (0x4)
+                0x0000000000000000                . = ORIGIN (ram0)
+
+.mmu_tlb        0x0000000000000000      0x800
+ *(.mmu_tlb_segment)
+ .mmu_tlb_segment
+                0x0000000000000000      0x800 ../../../../cpu/bd19/tools/sdk.elf.o
+
+.boot_info      0x0000000000000800       0x40
+ *(.boot_info)
+ .boot_info     0x0000000000000800       0x28 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000000000840                . = ALIGN (0x20)
+ *fill*         0x0000000000000828       0x18 
+
+.data           0x0000000000000840      0x860
+ *(.data*)
+ .data          0x0000000000000840       0xf8 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x000000000000089c                jiffies
+ .data_magic    0x0000000000000938       0x40 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000000000938                data_magic
+                0x0000000000000980                . = ALIGN (0x20)
+ *fill*         0x0000000000000978        0x8 
+                0x0000000000000980                btstack_data_start = .
+ *(.bt_stack_data)
+ .bt_stack_data
+                0x0000000000000980       0x56 ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.ble_db_data)
+ *(.ble_sm_data)
+ *(.ble_att_data)
+ *(.ble_gatt_data)
+                0x00000000000009d6                BTSTACK_LE_HOST_MESH_DATA_START = .
+                0x00000000000009d8                . = ((. + 0x3) & 0xfffffffffffffffc)
+ *fill*         0x00000000000009d6        0x2 
+                0x00000000000009d8                _net_buf_pool_list = .
+ *(._net_buf_pool.static.*)
+ *(.ble_mesh_data)
+ *(.ble_mesh_tinycrypt_data)
+                0x0000000000000002                BTSTACK_LE_HOST_MESH_DATA_SIZE = ABSOLUTE ((. - BTSTACK_LE_HOST_MESH_DATA_START))
+                0x00000000000009d8                _fmna_data_begin = .
+ *(.fmna_stack_data)
+ *(.fmna_plaform_data)
+ *(.fmna_crypto_data)
+                0x00000000000009d8                _fmna_data_end = .
+                0x0000000000000000                btstack_fmna_data_size = (_fmna_data_end - _fmna_data_begin)
+                0x00000000000009d8                . = ALIGN (0x4)
+                0x00000000000009d8                btstack_data_end = .
+                0x00000000000009d8                . = ALIGN (0x4)
+                0x00000000000009d8                . = ALIGN (0x4)
+                0x00000000000009d8                system_data_start = .
+                0x00000000000009d8                _video_subdev_begin = .
+                [!provide]                        PROVIDE (video_subdev_begin, .)
+ *(.video_subdev.0)
+ *(.video_subdev.1)
+ *(.video_subdev.2)
+ *(.video_subdev.3)
+ *(.video_subdev.4)
+ *(.video_subdev.5)
+                0x00000000000009d8                _video_subdev_end = .
+                [!provide]                        PROVIDE (video_subdev_end, .)
+                0x00000000000009d8                _audio_subdev_begin = .
+                [!provide]                        PROVIDE (audio_subdev_begin, .)
+ *(.audio_subdev.0)
+ *(.audio_subdev.1)
+ *(.audio_subdev.2)
+ *(.audio_subdev.3)
+                0x00000000000009d8                _audio_subdev_end = .
+                [!provide]                        PROVIDE (audio_subdev_end, .)
+                0x00000000000009d8                _iic_device_begin = .
+                [!provide]                        PROVIDE (iic_device_begin, .)
+ *(.iic)
+                0x00000000000009d8                _iic_device_end = .
+                [!provide]                        PROVIDE (iic_device_end, .)
+                0x00000000000009d8                _avin_spi_device_begin = .
+                [!provide]                        PROVIDE (avin_spi_device_begin, .)
+ *(.sw_spi)
+                0x00000000000009d8                _avin_spi_device_end = .
+                [!provide]                        PROVIDE (avin_spi_device_end, .)
+                0x00000000000009d8                _video_dev_begin = .
+                [!provide]                        PROVIDE (video_dev_begin, .)
+ *(.video_device)
+                0x00000000000009d8                _video_dev_end = .
+                [!provide]                        PROVIDE (video_dev_end, .)
+                0x00000000000009d8                _key_driver_ops_begin = .
+                [!provide]                        PROVIDE (key_driver_ops_begin, .)
+ *(.key_driver_ops)
+                0x00000000000009d8                _key_driver_ops_end = .
+                [!provide]                        PROVIDE (key_driver_ops_end, .)
+                0x00000000000009d8                _touch_driver_begin = .
+                [!provide]                        PROVIDE (touch_driver_begin, .)
+ *(.touch_driver)
+                0x00000000000009d8                _touch_driver_end = .
+                [!provide]                        PROVIDE (touch_driver_end, .)
+                0x00000000000009d8                _static_hi_timer_begin = .
+                [!provide]                        PROVIDE (static_hi_timer_begin, .)
+ *(.hi_timer)
+                0x00000000000009d8                _static_hi_timer_end = .
+                [!provide]                        PROVIDE (static_hi_timer_end, .)
+                0x00000000000009d8                _sys_cpu_timer_begin = .
+                0x00000000000009d8                PROVIDE (sys_cpu_timer_begin, .)
+ *(.sys_cpu_timer)
+                0x00000000000009d8                _sys_cpu_timer_end = .
+                0x00000000000009d8                PROVIDE (sys_cpu_timer_end, .)
+                0x00000000000009d8                _sys_config_begin = .
+                [!provide]                        PROVIDE (sys_config_begin, .)
+ *(.sys_cfg)
+                0x00000000000009d8                _sys_config_end = .
+                [!provide]                        PROVIDE (sys_config_end, .)
+                0x00000000000009d8                _sys_fat_begin = .
+                [!provide]                        PROVIDE (sys_fat_begin, .)
+ *(.fs_fat)
+                0x00000000000009d8                _sys_fat_end = .
+                [!provide]                        PROVIDE (sys_fat_end, .)
+                0x00000000000009d8                _app_begin = .
+                0x00000000000009d8                PROVIDE (app_begin, .)
+ *(.app)
+ .app           0x00000000000009d8       0x20 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x00000000000009f8                _app_end = .
+                0x00000000000009f8                PROVIDE (app_end, .)
+                0x00000000000009f8                _os_begin = .
+                [!provide]                        PROVIDE (os_begin, .)
+ *(.os_str)
+ *(.os_data)
+                0x00000000000009f8                _os_end = .
+                [!provide]                        PROVIDE (os_end, .)
+ *(.crypto_ecdh_data)
+ *(.crypto_data)
+ *(.mem_data)
+ *(.os_port_data)
+ *(.uECC_data)
+ *(.ECDH_sample_data)
+                0x00000000000009f8                __movable_slot_start = .
+ *(movable.slot.*)
+                0x00000000000009f8                __movable_slot_end = .
+                0x00000000000009f8                system_data_end = .
+                0x00000000000009f8                . = ALIGN (0x4)
+ *(.wav_data)
+ *(.usbc_encoder_data)
+ *(.usbc_decoder_data)
+ *(.resample_fastcal_data)
+ *(.wtgv2_data)
+ *(.wtgv2dec_data)
+ *(.opus_encoder_data)
+ *(.opus_enc_data)
+ *(.msbc_data)
+ *(.msbc_codec_data)
+                0x00000000000009f8                . = ALIGN (0x4)
+                0x00000000000009f8                . = ALIGN (0x4)
+                0x00000000000009f8                btctler_data_start = .
+                0x00000000000009f8                BTCTLER_CONTROLLER_DATA_START = .
+ *(.bt_rf_data)
+ .bt_rf_data    0x00000000000009f8      0x400 ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.vendor_manager_data)
+ *(.device_manager_data)
+ *(.hci_controller_data)
+ .hci_controller_data
+                0x0000000000000df8       0xbe ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.hci_interface_data)
+                0x00000000000004be                BTCTLER_CONTROLLER_DATA_SIZE = ABSOLUTE ((. - BTCTLER_CONTROLLER_DATA_START))
+                0x0000000000000eb6                BTCTLER_LE_CONTROLLER_DATA_START = .
+ *(.ble_ll_data)
+ *fill*         0x0000000000000eb6        0x2 
+ .ble_ll_data   0x0000000000000eb8       0x14 ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.ble_hci_data)
+ .ble_hci_data  0x0000000000000ecc       0xad ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.classic_hci_data)
+ *(.ble_rf_data)
+ *fill*         0x0000000000000f79        0x3 
+ .ble_rf_data   0x0000000000000f7c       0x70 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000000000136                BTCTLER_LE_CONTROLLER_DATA_SIZE = ABSOLUTE ((. - BTCTLER_LE_CONTROLLER_DATA_START))
+                0x0000000000000fec                BTCTLER_CL_DATA_START = .
+ *(.classic_lmp_data)
+ .classic_lmp_data
+                0x0000000000000fec       0x10 ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.classic_lmp_auth_data)
+ *(.classic_lmp_bigint_data)
+ *(.classic_lmp_crypt_data)
+ *(.classic_lmp_ecdh_data)
+ *(.classic_lmp_linkbulk_data)
+ *(.classic_lmp_hmac_data)
+ *(.classic_rf_data)
+ *(.classic_bb_data)
+                0x0000000000000010                BTCTLER_CL_DATA_SIZE = ABSOLUTE ((. - BTCTLER_CL_DATA_START))
+                0x0000000000000ffc                btctler_data_end = .
+                0x0000000000000ffc                . = ALIGN (0x4)
+                0x0000000000000ffc                update_data_start = .
+                0x0000000000000ffc                update_data_end = .
+                0x0000000000000ffc                . = ALIGN (0x4)
+                0x0000000000000ffc                driver_data_start = .
+                0x0000000000000ffc                CLOCK_DATA_START = .
+ *(.clock_data)
+ .clock_data    0x0000000000000ffc       0x9c ../../../../cpu/bd19/tools/sdk.elf.o
+                0x000000000000009c                CLOCK_DATA_SIZE = ABSOLUTE ((. - CLOCK_DATA_START))
+ *(.debug_data)
+ *(.power_data)
+ *(.uart_data)
+                0x0000000000001098                driver_data_end = .
+                0x00000000000010a0                . = ALIGN (0x20)
+ *fill*         0x0000000000001098        0x8 
+
+.irq_stack      0x00000000000010a0      0x820
+ *(.stack_magic)
+ .stack_magic   0x00000000000010a0       0x10 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x00000000000010a0                stack_magic
+                0x00000000000010b0                _cpu0_sstack_begin = .
+                [!provide]                        PROVIDE (cpu0_sstack_begin, .)
+ *(.stack)
+ .stack         0x00000000000010b0      0x800 ../../../../cpu/bd19/liba/cpu.a(startup.S.o)
+                0x00000000000018b0                _stack
+                0x00000000000018b0                _cpu0_sstack_end = .
+                [!provide]                        PROVIDE (cpu0_sstack_end, .)
+                0x00000000000018b0                _stack_end = .
+ *(.stack_magic0)
+ .stack_magic0  0x00000000000018b0       0x10 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x00000000000018b0                stack_magic0
+                0x00000000000018c0                . = ALIGN (0x4)
+
+.bss            0x00000000000018c0     0x1c34
+ *(.usb_audio_play_dma)
+ *(.usb_audio_rec_dma)
+ *(.uac_rx)
+ *(.mass_storage)
+ *(.usb_h_dma)
+ *(.usb_ep0)
+ *(.usb_msd_dma)
+ *(.usb_hid_dma)
+ *(.usb_iso_dma)
+ *(.usb_cdc_dma)
+ *(.uac_var)
+ *(.usb_config_var)
+ *(.cdc_var)
+                0x00000000000018c0                . = ALIGN (0x4)
+ *(.wav_bss)
+ *(.wtgv2_bss)
+ *(.wtgv2dec_bss)
+ *(.opus_encoder_bss)
+ *(.opus_enc_bss)
+ *(.resample_fastcal_bss)
+ *(.msbc_bss)
+ *(.msbc_codec_bss)
+                0x00000000000018c0                . = ALIGN (0x4)
+                0x00000000000018c0                btstack_bss_start = .
+ *(.bt_stack_bss)
+ .bt_stack_bss  0x00000000000018c0      0x454 ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.ble_db_bss)
+ *(.ble_sm_bss)
+ .ble_sm_bss    0x0000000000001d14        0x4 ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.ble_att_bss)
+ .ble_att_bss   0x0000000000001d18       0x40 ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.ble_gatt_bss)
+ *(.btstack_pool)
+                0x0000000000001d58                BTSTACK_LE_HOST_MESH_BSS_START = .
+ *(.ble_mesh_bss)
+ *(.ble_mesh_tinycrypt_bss)
+                0x0000000000000000                BTSTACK_LE_HOST_MESH_BSS_SIZE = ABSOLUTE ((. - BTSTACK_LE_HOST_MESH_BSS_START))
+                0x0000000000001d58                . = ALIGN (0x4)
+                0x0000000000001d58                _fmna_bss_begin = .
+ *(.fmna_stack_bss)
+ *(.fmna_plaform_bss)
+ *(.fmna_crypto_bss)
+                0x0000000000001d58                _fmna_bss_end = .
+                0x0000000000000000                btstack_fmna_bss_size = (_fmna_bss_end - _fmna_bss_begin)
+                0x0000000000001d58                . = ALIGN (0x4)
+                0x0000000000001d58                btstack_bss_end = .
+                0x0000000000001d58                . = ALIGN (0x4)
+                0x0000000000001d58                system_bss_start = .
+                0x0000000000001d58                . = ALIGN (0x4)
+ *(.os_bss)
+ *(.mem_heap)
+ *(.memp_memory_x)
+ *(.mem_bss)
+ *(.os_port_bss)
+ *(.uECC_bss)
+ *(.ECDH_sample_bss)
+                0x0000000000001d58                system_bss_end = .
+                0x0000000000001d58                . = ALIGN (0x4)
+ *(.bss)
+ *fill*         0x0000000000001d58        0x8 
+ .bss           0x0000000000001d60      0xf0c ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000000002c6c                . = ALIGN (0x4)
+ *(.os_bss)
+ *(.volatile_ram)
+ *(.btstack_pool)
+ *(.mem_heap)
+ *(.memp_memory_x)
+                0x0000000000002c80                . = ALIGN (0x20)
+ *fill*         0x0000000000002c6c       0x14 
+                0x0000000000002c80                btctler_bss_start = .
+                0x0000000000002c80                BTCTLER_CONTROLLER_BSS_START = .
+ *(.bd_base)
+ .bd_base       0x0000000000002c80      0x15c ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000000002c80                bd_base
+ *(.bredr_rxtx_bulk)
+                0x0000000000002ddc                acl_tx_pool = .
+ *(.bredr_tx_bulk)
+                0x0000000000002ddc                acl_tx_pool_end = (acl_tx_pool + 0x0)
+                0x0000000000002ddc                . = acl_tx_pool_end
+                0x0000000000002ddc                acl_rx_pool = .
+ *(.bredr_rx_bulk)
+                0x0000000000002ddc                acl_rx_pool_end = (acl_rx_pool + 0x0)
+                0x0000000000002ddc                . = acl_rx_pool_end
+                0x0000000000002ddc                tws_bulk_pool = .
+                0x0000000000002ddc                tws_bulk_pool_end = tws_bulk_pool
+                0x0000000000002ddc                . = tws_bulk_pool_end
+ *(.bt_rf_bss)
+ .bt_rf_bss     0x0000000000002ddc       0x30 ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.hci_controller_bss)
+ .hci_controller_bss
+                0x0000000000002e0c       0x3c ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.hci_interface_bss)
+ *(.device_manager_bss)
+ *(.vendor_manager_bss)
+                0x00000000000001c8                BTCTLER_CONTROLLER_BSS_SIZE = ABSOLUTE ((. - BTCTLER_CONTROLLER_BSS_START))
+                0x0000000000002e48                BTCTLER_LE_CONTROLLER_BSS_START = .
+ *(.ble_hci_bss)
+ .ble_hci_bss   0x0000000000002e48       0x9c ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.ble_ll_bss)
+ .ble_ll_bss    0x0000000000002ee4      0x2fb ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.ble_rf_bss)
+ *fill*         0x00000000000031df        0x1 
+ .ble_rf_bss    0x00000000000031e0        0x8 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x00000000000003a0                BTCTLER_LE_CONTROLLER_BSS_SIZE = ABSOLUTE ((. - BTCTLER_LE_CONTROLLER_BSS_START))
+                0x00000000000031e8                BTCTLER_CL_BSS_START = .
+ *(.classic_rf_bss)
+ .classic_rf_bss
+                0x00000000000031e8       0xac ../../../../cpu/bd19/tools/sdk.elf.o
+ *(.classic_lmp_bss)
+ *(.classic_lmp_auth_bss)
+ *(.classic_lmp_bigint_bss)
+ *(.classic_lmp_crypt_bss)
+ *(.classic_lmp_ecdh_bss)
+ *(.classic_lmp_linkbulk_bss)
+ *(.classic_lmp_hmac_bss)
+ *(.classic_bb_bss)
+ *(.classic_hci_bss)
+                0x00000000000000ac                BTCTLER_CL_BSS_SIZE = ABSOLUTE ((. - BTCTLER_CL_BSS_START))
+                0x0000000000003294                btctler_bss_end = .
+                0x0000000000003294                . = ALIGN (0x4)
+                0x0000000000003294                update_bss_start = .
+ *(.update_bss)
+ .update_bss    0x0000000000003294      0x204 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000000003498                update_bss_end = .
+                0x0000000000003498                . = ALIGN (0x4)
+                0x0000000000003498                driver_bss_start = .
+                0x0000000000003498                CLOCK_BSS_START = .
+ *(.clock_bss)
+ .clock_bss     0x0000000000003498       0x56 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000000000056                CLOCK_BSS_SIZE = ABSOLUTE ((. - CLOCK_BSS_START))
+ *(.debug_bss)
+ *(.power_bss)
+ *(.uart_bss)
+ *(.sd_var)
+                0x00000000000034ee                driver_bss_end = .
+                0x00000000000034f0                . = ALIGN (0x4)
+ *fill*         0x00000000000034ee        0x2 
+ COMMON         0x00000000000034f0        0x4 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x00000000000034f0                CurrentTCB
+
+.data_code      0x0000000000003500     0x1f28
+                0x0000000000003500                data_code_pc_limit_begin = .
+ *(.flushinv_icache)
+ *(.cache)
+ *(.os_critical_code)
+ .os_critical_code
+                0x0000000000003500      0x212 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000000003500                jiffies_half_msec
+                0x0000000000003560                jiffies_msec
+                0x000000000000359e                pcTaskName
+                0x0000000000003632                pvPortSwitch
+                0x0000000000003670                uxTaskStack
+                0x0000000000003674                uxTaskStackDepth
+                0x00000000000036e8                jiffies_msec2offset
+                0x0000000000003702                jiffies_offset2msec
+ .os_critical_code
+                0x0000000000003712       0x4a ../../../../cpu/bd19/liba/system.a(port_asm_mmu.S.o)
+                0x0000000000003712                vAppPortStartFirstTask
+                0x0000000000003740                begin_of_data
+                0x0000000000003740                __tick_irq_handler
+ *(.volatile_ram_code)
+ *fill*         0x000000000000375c        0x4 
+ .volatile_ram_code
+                0x0000000000003760     0x1ca0 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000000003d44                update_norflash_write_protect
+                0x0000000000003f72                read_flash_id
+                0x00000000000040d2                norflash_erase
+                0x00000000000041ac                flushinv_dcache_api
+                0x0000000000004570                spi_soft_writebyte
+                0x0000000000004738                spi_soft_readbyte
+                0x000000000000476a                ze_flash_cam_patch
+                0x0000000000004864                check_flash_type
+                0x00000000000048e4                check_ze_flash_id
+                0x0000000000004962                flash_enter_2bit_mode_by_spi_soft
+                0x0000000000004a18                flash_enter_4bit_mode_by_spi_soft
+                0x0000000000004af4                flash_exit_2bit_mode_by_spi_soft
+                0x0000000000004b50                flash_exit_4bit_mode_by_spi_soft
+                0x0000000000004cb2                norflash_get_uuid
+ .volatile_ram_code
+                0x0000000000005400       0x12 ../../../../cpu/bd19/liba/cpu.a(startup.S.o)
+                0x0000000000005400                exception_irq_handler
+ *(.chargebox_code)
+ *(.os_code)
+ *(.os_str)
+ *(.fat_data_code)
+                0x0000000000005414                . = ALIGN (0x4)
+ *fill*         0x0000000000005412        0x2 
+                0x0000000000005414                _SPI_CODE_START = .
+ *(.spi_code)
+                0x0000000000005414                . = ALIGN (0x4)
+                0x0000000000005414                _SPI_CODE_END = .
+                0x0000000000005414                . = ALIGN (0x4)
+                0x0000000000005414                btctler_ram_code_start = .
+ *(.lmp_irq_code)
+ *(.link_bulk_code)
+ *(.frame_irq_code)
+                0x0000000000005414                . = ALIGN (0x4)
+ *(.link_task_const)
+ *(.link_task_code)
+                0x0000000000005414                . = ALIGN (0x4)
+ *(.classic_irq_const)
+ *(.classic_irq_code)
+                0x0000000000005414                . = ALIGN (0x4)
+ *(.tws_irq_code)
+                0x0000000000005414                . = ALIGN (0x4)
+                0x0000000000005414                tws_sync_call_begin = .
+ *(.tws_sync_call)
+ .tws_sync_call
+                0x0000000000005414        0xc ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000000005420                tws_sync_call_end = .
+                0x0000000000005420                . = ALIGN (0x4)
+                0x0000000000005420                tws_func_stub_begin = .
+ *(.tws_func_stub)
+ .tws_func_stub
+                0x0000000000005420        0x8 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000000005428                tws_func_stub_end = .
+ *(.tws_media_sync_code)
+ *(.tws_media_sync_const)
+ *(.tws_data_forward_code)
+ *(.tws_data_forward_const)
+                0x0000000000005428                . = ALIGN (0x4)
+                0x0000000000005428                tws_sync_channel_begin = .
+ *(.tws_sync_channel.0)
+ *(.tws_sync_channel.1)
+ *(.tws_sync_channel.2)
+ *(.tws_sync_channel.3)
+ *(.tws_sync_channel.4)
+ *(.tws_sync_channel.5)
+ *(.tws_sync_channel.6)
+ *(.tws_sync_channel.7)
+ *(.tws_sync_channel.8)
+ *(.tws_sync_channel.9)
+ *(.tws_sync_channel.10)
+ *(.tws_sync_channel.11)
+ *(.tws_sync_channel.12)
+ *(.tws_sync_channel.13)
+                0x0000000000005428                tws_sync_channel_end = .
+                0x0000000000005428                btctler_ram_code_end = .
+                0x0000000000005428                . = ALIGN (0x4)
+
+.nv_bss         0x0000000000005440      0x344
+                0x0000000000005440                NVRAM_DATA_START = .
+ *(.non_volatile_ram)
+ .non_volatile_ram
+                0x0000000000005440      0x344 ../../../../cpu/bd19/tools/sdk.elf.o
+                0x0000000000000344                NVRAM_DATA_SIZE = ABSOLUTE ((. - NVRAM_DATA_START))
+                0x0000000000005784                . = ALIGN (0x4)
+                0x0000000000005784                NVRAM_END = .
+                0x0000000000005784                _nv_pre_begin = .
+                0x0000000000005784                __report_overlay_begin = .
+
+.overlay_aec    0x0000000000005784        0x0 load address 0x0000000000200000
+                0x0000000000005784                . = ALIGN (0x4)
+                0x0000000000005784                aec_code_begin = .
+ *(.text._*)
+ *(.data._*)
+ *(.aec_code)
+ *(.aec_const)
+ *(.res_code)
+ *(.res_const)
+ *(.ns_code)
+ *(.ns_const)
+ *(.fft_code)
+ *(.fft_const)
+ *(.nlp_code)
+ *(.nlp_const)
+ *(.der_code)
+ *(.der_const)
+ *(.qmf_code)
+ *(.qmf_const)
+ *(.aec_data)
+ *(.res_data)
+ *(.ns_data)
+ *(.nlp_data)
+ *(.der_data)
+ *(.qmf_data)
+ *(.fft_data)
+ *(.dms_code)
+ *(.dms_const)
+ *(.dms_data)
+                0x0000000000005784                . = ALIGN (0x4)
+ *(.aec_mux)
+                0x0000000000005784                . = ALIGN (0x4)
+                0x0000000000005784                aec_code_end = .
+                0x0000000000000000                aec_code_size = (aec_code_end - aec_code_begin)
+                [!provide]                        PROVIDE (__load_start_overlay_aec, LOADADDR (.overlay_aec))
+                [!provide]                        PROVIDE (__load_stop_overlay_aec, (LOADADDR (.overlay_aec) + SIZEOF (.overlay_aec)))
+
+.overlay_aac    0x0000000000005784        0x0 load address 0x0000000000200000
+                0x0000000000005784                . = ALIGN (0x4)
+                0x0000000000005784                aac_dec_code_begin = .
+ *(.bt_aac_dec_code)
+ *(.bt_aac_dec_sparse_code)
+                0x0000000000005784                aac_dec_code_end = .
+                0x0000000000000000                aac_dec_code_size = (aac_dec_code_end - aac_dec_code_begin)
+                0x0000000000005784                . = ALIGN (0x4)
+                0x0000000000005784                bt_aac_dec_const_begin = .
+ *(.bt_aac_dec_const)
+ *(.bt_aac_dec_sparse_const)
+                0x0000000000005784                . = ALIGN (0x4)
+                0x0000000000005784                bt_aac_dec_const_end = .
+                0x0000000000000000                bt_aac_dec_const_size = (bt_aac_dec_const_end - bt_aac_dec_const_begin)
+ *(.bt_aac_dec_data)
+                0x0000000000005784                . = ALIGN (0x4)
+                [!provide]                        PROVIDE (__load_start_overlay_aac, LOADADDR (.overlay_aac))
+                [!provide]                        PROVIDE (__load_stop_overlay_aac, (LOADADDR (.overlay_aac) + SIZEOF (.overlay_aac)))
+
+.ram0_empty0    0x0000000000005784        0x4
+                0x0000000000005788                . = (. + 0x4)
+ *fill*         0x0000000000005784        0x4 
+
+.overlay_aec_ram
+                0x0000000000005788        0x0 load address 0x0000000000210000
+                0x0000000000005788                . = ALIGN (0x4)
+ *(.msbc_enc)
+ *(.cvsd_codec)
+ *(.aec_bss)
+ *(.res_bss)
+ *(.ns_bss)
+ *(.nlp_bss)
+ *(.der_bss)
+ *(.qmf_bss)
+ *(.fft_bss)
+ *(.aec_mem)
+ *(.dms_bss)
+                [!provide]                        PROVIDE (__load_start_overlay_aec_ram, LOADADDR (.overlay_aec_ram))
+                [!provide]                        PROVIDE (__load_stop_overlay_aec_ram, (LOADADDR (.overlay_aec_ram) + SIZEOF (.overlay_aec_ram)))
+
+.overlay_aac_ram
+                0x0000000000005788        0x0 load address 0x0000000000210000
+                0x0000000000005788                . = ALIGN (0x4)
+ *(.bt_aac_dec_bss)
+                0x0000000000005788                . = ALIGN (0x4)
+ *(.aac_mem)
+ *(.aac_ctrl_mem)
+                [!provide]                        PROVIDE (__load_start_overlay_aac_ram, LOADADDR (.overlay_aac_ram))
+                [!provide]                        PROVIDE (__load_stop_overlay_aac_ram, (LOADADDR (.overlay_aac_ram) + SIZEOF (.overlay_aac_ram)))
+
+.overlay_mp3    0x0000000000005788        0x0 load address 0x0000000000210000
+ *(.mp3_mem)
+ *(.mp3_ctrl_mem)
+ *(.mp3pick_mem)
+ *(.mp3pick_ctrl_mem)
+ *(.dec2tws_mem)
+                [!provide]                        PROVIDE (__load_start_overlay_mp3, LOADADDR (.overlay_mp3))
+                [!provide]                        PROVIDE (__load_stop_overlay_mp3, (LOADADDR (.overlay_mp3) + SIZEOF (.overlay_mp3)))
+
+.overlay_wma    0x0000000000005788        0x0 load address 0x0000000000210000
+ *(.wma_mem)
+ *(.wma_ctrl_mem)
+ *(.wmapick_mem)
+ *(.wmapick_ctrl_mem)
+                [!provide]                        PROVIDE (__load_start_overlay_wma, LOADADDR (.overlay_wma))
+                [!provide]                        PROVIDE (__load_stop_overlay_wma, (LOADADDR (.overlay_wma) + SIZEOF (.overlay_wma)))
+
+.overlay_ape    0x0000000000005788        0x0 load address 0x0000000000210000
+ *(.ape_mem)
+ *(.ape_ctrl_mem)
+                [!provide]                        PROVIDE (__load_start_overlay_ape, LOADADDR (.overlay_ape))
+                [!provide]                        PROVIDE (__load_stop_overlay_ape, (LOADADDR (.overlay_ape) + SIZEOF (.overlay_ape)))
+
+.overlay_flac   0x0000000000005788        0x0 load address 0x0000000000210000
+ *(.flac_mem)
+ *(.flac_ctrl_mem)
+                [!provide]                        PROVIDE (__load_start_overlay_flac, LOADADDR (.overlay_flac))
+                [!provide]                        PROVIDE (__load_stop_overlay_flac, (LOADADDR (.overlay_flac) + SIZEOF (.overlay_flac)))
+
+.overlay_m4a    0x0000000000005788        0x0 load address 0x0000000000210000
+ *(.m4a_mem)
+ *(.m4a_ctrl_mem)
+                [!provide]                        PROVIDE (__load_start_overlay_m4a, LOADADDR (.overlay_m4a))
+                [!provide]                        PROVIDE (__load_stop_overlay_m4a, (LOADADDR (.overlay_m4a) + SIZEOF (.overlay_m4a)))
+
+.overlay_amr    0x0000000000005788        0x0 load address 0x0000000000210000
+ *(.amr_mem)
+ *(.amr_ctrl_mem)
+                [!provide]                        PROVIDE (__load_start_overlay_amr, LOADADDR (.overlay_amr))
+                [!provide]                        PROVIDE (__load_stop_overlay_amr, (LOADADDR (.overlay_amr) + SIZEOF (.overlay_amr)))
+
+.overlay_dts    0x0000000000005788        0x0 load address 0x0000000000210000
+ *(.dts_mem)
+ *(.dts_ctrl_mem)
+                [!provide]                        PROVIDE (__load_start_overlay_dts, LOADADDR (.overlay_dts))
+                [!provide]                        PROVIDE (__load_stop_overlay_dts, (LOADADDR (.overlay_dts) + SIZEOF (.overlay_dts)))
+
+.overlay_fm     0x0000000000005788        0x0 load address 0x0000000000210000
+ *(.fm_mem)
+                [!provide]                        PROVIDE (__load_start_overlay_fm, LOADADDR (.overlay_fm))
+                [!provide]                        PROVIDE (__load_stop_overlay_fm, (LOADADDR (.overlay_fm) + SIZEOF (.overlay_fm)))
+
+.overlay_pc     0x0000000000005788        0x0 load address 0x0000000000210000
+                [!provide]                        PROVIDE (__load_start_overlay_pc, LOADADDR (.overlay_pc))
+                [!provide]                        PROVIDE (__load_stop_overlay_pc, (LOADADDR (.overlay_pc) + SIZEOF (.overlay_pc)))
+                0x000000000000bb00                NVRAM_LIMIT = 0xbb00
+                0x000000000000bb00                _nv_pre_end = 0xbb00
+                0x0000000000000001                ASSERT ((NVRAM_END <= NVRAM_LIMIT), NVRAM space overflow!)
+                0x0000000000005788                data_code_pc_limit_end = .
+                0x0000000000005788                __report_overlay_end = .
+                0x0000000000005788                _HEAP_BEGIN = .
+                0x000000000000fb60                _HEAP_END = RAM0_END
+                0x00000000000004d6                BTCTLER_LE_RAM_TOTAL = (BTCTLER_LE_CONTROLLER_DATA_SIZE + BTCTLER_LE_CONTROLLER_BSS_SIZE)
+                0x00000000000065de                BTCTLER_LE_CODE_TOTAL = BTCTLER_LE_CONTROLLER_CODE_SIZE
+                0x00000000000000bc                BTCTLER_CL_RAM_TOTAL = (BTCTLER_CL_DATA_SIZE + BTCTLER_CL_BSS_SIZE)
+                0x000000000000094e                BTCTLER_CL_CODE_TOTAL = BTCTLER_CL_CODE_SIZE
+                0x0000000000000686                BTCTLER_COMMON_RAM_TOTAL = (BTCTLER_CONTROLLER_BSS_SIZE + BTCTLER_CONTROLLER_DATA_SIZE)
+                0x0000000000002b66                BTCTLER_COMMON_CODE_TOTAL = BTCTLER_CONTROLLER_CODE_SIZE
+                0x0000000000000c18                BTCTLER_RAM_TOTAL = ((btctler_data_end - btctler_data_start) + (btctler_bss_end - btctler_bss_start))
+                0x0000000000009aac                BTCTLER_CODE_TOTAL = ((btctler_code_end - btctler_code_start) + (btctler_ram_code_end - btctler_ram_code_start))
+                0x00000000000017fc                UPDATE_CODE_TOTAL_SIZE = (update_code_end - update_code_start)
+                0x00000000000000f2                DRIVER_RAM_TOTAL = ((driver_data_end - driver_data_start) + (driver_bss_end - driver_bss_start))
+                0x00000000000007c4                DRIVER_CODE_TOTAL = (driver_code_end - driver_code_start)
+                0x0000000001e00120                text_begin = ADDR (.text)
+                0x00000000000248d8                text_size = SIZEOF (.text)
+                0x0000000001e249f8                text_end = (text_begin + text_size)
+                0x0000000000000001                ASSERT (((text_size % 0x4) == 0x0), !!! text_size Not Align 4 Bytes !!!)
+                0x00000000000018c0                bss_begin = ADDR (.bss)
+                0x0000000000001c34                bss_size = SIZEOF (.bss)
+                0x00000000000034f4                bss_end = (bss_begin + bss_size)
+                0x0000000000000001                ASSERT (((bss_size % 0x4) == 0x0), !!! bss_size Not Align 4 Bytes !!!)
+                0x0000000000005440                nvbss_begin = NVRAM_DATA_START
+                0x00000000000066c0                nvbss_size = (NVRAM_LIMIT - nvbss_begin)
+                0x0000000000000001                ASSERT (((nvbss_size % 0x4) == 0x0), !!! nvbss_size Not Align 4 Bytes !!!)
+                0x0000000000000840                data_addr = ADDR (.data)
+                0x0000000001e249f8                data_begin = (text_begin + text_size)
+                0x0000000000000860                data_size = SIZEOF (.data)
+                0x0000000000000001                ASSERT (((data_size % 0x4) == 0x0), !!! data_size Not Align 4 Bytes !!!)
+                0x0000000000003500                data_code_addr = ADDR (.data_code)
+                0x0000000001e25258                data_code_begin = (data_begin + data_size)
+                0x0000000000001f28                data_code_size = SIZEOF (.data_code)
+                0x0000000000000001                ASSERT (((data_code_size % 0x4) == 0x0), !!! data_code_size Not Align 4 Bytes !!!)
+                0x0000000000005784                aec_addr = ADDR (.overlay_aec)
+                0x0000000001e27180                aec_begin = (data_code_begin + data_code_size)
+                0x0000000000000000                aec_size = SIZEOF (.overlay_aec)
+                0x0000000000005784                aac_addr = ADDR (.overlay_aac)
+                0x0000000001e27180                aac_begin = (aec_begin + aec_size)
+                0x0000000000000000                aac_size = SIZEOF (.overlay_aac)
+                0x0000000001e27180                bank_code_load_addr = (aac_begin + aac_size)
+                0x0000000000005788                PROVIDE (HEAP_BEGIN, _HEAP_BEGIN)
+                0x000000000000fb60                PROVIDE (HEAP_END, _HEAP_END)
+                0x000000000000a3d8                _MALLOC_SIZE = (_HEAP_END - _HEAP_BEGIN)
+                [!provide]                        PROVIDE (MALLOC_SIZE, (_HEAP_END - _HEAP_BEGIN))
+                0x0000000001e00120                report_text_beign = ADDR (.text)
+                0x00000000000248d8                report_text_size = SIZEOF (.text)
+                0x0000000001e249f8                report_text_end = (report_text_beign + report_text_size)
+                0x0000000000000000                report_mmu_tlb_begin = ADDR (.mmu_tlb)
+                0x0000000000000800                report_mmu_tlb_size = SIZEOF (.mmu_tlb)
+                0x0000000000000800                report_mmu_tlb_end = (report_mmu_tlb_begin + report_mmu_tlb_size)
+                0x0000000000000800                report_boot_info_begin = ADDR (.boot_info)
+                0x0000000000000040                report_boot_info_size = SIZEOF (.boot_info)
+                0x0000000000000840                report_boot_info_end = (report_boot_info_begin + report_boot_info_size)
+                0x00000000000010a0                report_irq_stack_begin = ADDR (.irq_stack)
+                0x0000000000000820                report_irq_stack_size = SIZEOF (.irq_stack)
+                0x00000000000018c0                report_irq_stack_end = (report_irq_stack_begin + report_irq_stack_size)
+                0x0000000000000840                report_data_begin = ADDR (.data)
+                0x0000000000000860                report_data_size = SIZEOF (.data)
+                0x00000000000010a0                report_data_end = (report_data_begin + report_data_size)
+                0x00000000000018c0                report_bss_begin = ADDR (.bss)
+                0x0000000000001c34                report_bss_size = SIZEOF (.bss)
+                0x00000000000034f4                report_bss_end = (report_bss_begin + report_bss_size)
+                0x0000000000003500                report_data_code_begin = ADDR (.data_code)
+                0x0000000000001f28                report_data_code_size = SIZEOF (.data_code)
+                0x0000000000005428                report_data_code_end = (report_data_code_begin + report_data_code_size)
+                0x0000000000005784                report_overlay_begin = __report_overlay_begin
+                0x0000000000000004                report_overlay_size = (__report_overlay_end - __report_overlay_begin)
+                0x0000000000005788                report_overlay_end = __report_overlay_end
+                0x0000000000005788                report_heap_beign = _HEAP_BEGIN
+                0x000000000000a3d8                report_heap_size = (_HEAP_END - _HEAP_BEGIN)
+                0x000000000000fb60                report_heap_end = _HEAP_END
+                0x000000000000fb60                BD19_PHY_RAM_SIZE = PHY_RAM_SIZE
+                0x000000000000f7f8                BD19_SDK_RAM_SIZE = (((((((report_mmu_tlb_size + report_boot_info_size) + report_irq_stack_size) + report_data_size) + report_bss_size) + report_overlay_size) + report_data_code_size) + report_heap_size)
+LOAD /opt/jieli/q32s/bin/../lib/libm.a
+LOAD /opt/jieli/q32s/bin/../lib/libc.a
+LOAD /opt/jieli/q32s/bin/../lib/libm.a
+LOAD /opt/jieli/q32s/bin/../lib/libcompiler-rt.a
+OUTPUT(../../../../cpu/bd19/tools/sdk.elf elf32-q32s)
+
+.debug_str      0x0000000000000000    0x38776
+ .debug_str     0x0000000000000000    0x38776 ../../../../cpu/bd19/tools/sdk.elf.o
+                                      0x3c205 (size before relaxing)
+
+.debug_loc      0x0000000000000000    0x1705d
+ .debug_loc     0x0000000000000000    0x1705d ../../../../cpu/bd19/tools/sdk.elf.o
+
+.debug_abbrev   0x0000000000000000      0xfed
+ .debug_abbrev  0x0000000000000000      0xf9f ../../../../cpu/bd19/tools/sdk.elf.o
+ .debug_abbrev  0x0000000000000f9f       0x26 ../../../../cpu/bd19/liba/cpu.a(startup.S.o)
+ .debug_abbrev  0x0000000000000fc5       0x28 ../../../../cpu/bd19/liba/system.a(port_asm_mmu.S.o)
+
+.debug_info     0x0000000000000000    0x8febc
+ .debug_info    0x0000000000000000    0x8fc12 ../../../../cpu/bd19/tools/sdk.elf.o
+ .debug_info    0x000000000008fc12      0x15d ../../../../cpu/bd19/liba/cpu.a(startup.S.o)
+ .debug_info    0x000000000008fd6f      0x14d ../../../../cpu/bd19/liba/system.a(port_asm_mmu.S.o)
+
+.debug_ranges   0x0000000000000000     0x37f0
+ .debug_ranges  0x0000000000000000     0x37c8 ../../../../cpu/bd19/tools/sdk.elf.o
+ .debug_ranges  0x00000000000037c8       0x28 ../../../../cpu/bd19/liba/cpu.a(startup.S.o)
+
+.debug_macinfo  0x0000000000000000        0x1
+ .debug_macinfo
+                0x0000000000000000        0x1 ../../../../cpu/bd19/tools/sdk.elf.o
+
+.debug_pubnames
+                0x0000000000000000    0x19e35
+ .debug_pubnames
+                0x0000000000000000    0x19e35 ../../../../cpu/bd19/tools/sdk.elf.o
+
+.debug_pubtypes
+                0x0000000000000000     0xfa20
+ .debug_pubtypes
+                0x0000000000000000     0xfa20 ../../../../cpu/bd19/tools/sdk.elf.o
+
+.debug_frame    0x0000000000000000     0x70ac
+ .debug_frame   0x0000000000000000     0x70ac ../../../../cpu/bd19/tools/sdk.elf.o
+
+.debug_line     0x0000000000000000    0x352cd
+ .debug_line    0x0000000000000000    0x350ae ../../../../cpu/bd19/tools/sdk.elf.o
+ .debug_line    0x00000000000350ae      0x104 ../../../../cpu/bd19/liba/cpu.a(startup.S.o)
+ .debug_line    0x00000000000351b2       0xc3 ../../../../cpu/bd19/liba/system.a(port_asm_mmu.S.o)
+ .debug_line    0x0000000000035275       0x2c ../../../../cpu/bd19/liba/btctrler.a(version.z.o)
+ .debug_line    0x00000000000352a1       0x2c ../../../../cpu/bd19/liba/update.a(version.z.o)
+
+.debug_aranges  0x0000000000000000       0x48
+ .debug_aranges
+                0x0000000000000000       0x28 ../../../../cpu/bd19/liba/cpu.a(startup.S.o)
+ .debug_aranges
+                0x0000000000000028       0x20 ../../../../cpu/bd19/liba/system.a(port_asm_mmu.S.o)

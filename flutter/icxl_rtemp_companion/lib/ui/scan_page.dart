@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 import 'package:icxl_rtemp_companion/ble/ble_controller.dart';
@@ -6,12 +5,11 @@ import 'package:icxl_rtemp_companion/ble/uuids.dart';
 import 'package:icxl_rtemp_companion/models/device_status.dart';
 import 'package:icxl_rtemp_companion/theme/app_theme.dart';
 import 'package:icxl_rtemp_companion/ui/device_page.dart';
+import 'package:icxl_rtemp_companion/ui/rider_header.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-/// Scan page (disconnected) — Apple HIG inset-grouped device list.
 class ScanPage extends StatefulWidget {
   const ScanPage({super.key, required this.controller});
-
   final BleController controller;
 
   @override
@@ -20,365 +18,293 @@ class ScanPage extends StatefulWidget {
 
 class _ScanPageState extends State<ScanPage> {
   BleController get c => widget.controller;
-
-  bool _bluetoothDenied = false;
   String? _connectingId;
+  String? _notice;
+  bool _scanAction = false;
+  bool _showSettings = false;
+  bool _deviceOpen = false;
+  bool get _busy => _connectingId != null || _scanAction || _deviceOpen;
 
   @override
   void initState() {
     super.initState();
-    c.addListener(_onController);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _refreshPermission());
+    c.addListener(_refresh);
+  }
+
+  void _refresh() {
+    if (mounted && !_deviceOpen) setState(() {});
   }
 
   @override
   void dispose() {
-    c.removeListener(_onController);
+    c.removeListener(_refresh);
     super.dispose();
   }
 
-  void _onController() {
-    if (!mounted) return;
-    final st = c.status.connection;
-    if (st == ConnectionStateUi.connected || st == ConnectionStateUi.mock) {
-      _connectingId = null;
-      _openDeviceIfNeeded();
-    } else if (st == ConnectionStateUi.disconnected && _connectingId != null) {
-      final err = c.status.lastError;
-      setState(() => _connectingId = null);
-      if (err != null && err.contains('连接失败')) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('连接失败')),
-        );
-      }
-    } else {
-      setState(() {});
-    }
-  }
-
-  bool _deviceOpen = false;
-
-  void _openDeviceIfNeeded() {
-    if (_deviceOpen || !mounted) return;
-    _deviceOpen = true;
-    Navigator.of(context)
-        .push(
-      MaterialPageRoute<void>(
-        builder: (_) => DevicePage(controller: c),
-      ),
-    )
-        .then((_) {
-      _deviceOpen = false;
-      if (mounted) setState(() {});
-    });
-  }
-
-  Future<void> _refreshPermission() async {
-    final scan = await Permission.bluetoothScan.status;
-    final connect = await Permission.bluetoothConnect.status;
-    // Hard-denied → show 「打开设置」; soft deny still allows 扫描 to re-prompt.
-    final hardDenied =
-        scan.isPermanentlyDenied || connect.isPermanentlyDenied;
-    if (mounted) setState(() => _bluetoothDenied = hardDenied);
-  }
-
-  Future<void> _onScanPressed() async {
-    await _refreshPermission();
-    if (_bluetoothDenied) {
-      setState(() {});
-      return;
-    }
-    final ok = await c.ensurePermissions();
-    if (!ok) {
-      final scan = await Permission.bluetoothScan.status;
-      final connect = await Permission.bluetoothConnect.status;
-      if (scan.isPermanentlyDenied || connect.isPermanentlyDenied) {
-        if (mounted) setState(() => _bluetoothDenied = true);
-        return;
-      }
-    }
-    await c.startScan();
-  }
-
-  Future<void> _onStopPressed() => c.stopScan().then((_) {
-        if (c.status.connection == ConnectionStateUi.scanning) {
-          // Controller may leave scanning until timeout; force UI idle label.
+  // A route owns one session. Button, system Back and iOS back swipe all
+  // resolve this same push, then release the connection before the next scan.
+  Future<void> _showDevice() async {
+    if (!mounted || _deviceOpen) return;
+    setState(() => _deviceOpen = true);
+    final controller = c;
+    try {
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute(builder: (_) => DevicePage(controller: controller)),
+      );
+    } finally {
+      try {
+        if (controller.mockMode) {
+          controller.setMockMode(false);
+        } else {
+          await controller.disconnect();
         }
-        setState(() {});
-      });
+      } finally {
+        if (mounted) setState(() => _deviceOpen = false);
+      }
+    }
+  }
+
+  Future<void> _scan() async {
+    if (_busy) return;
+    setState(() {
+      _scanAction = true;
+      _notice = null;
+      _showSettings = false;
+    });
+    try {
+      if (c.status.connection == ConnectionStateUi.scanning) {
+        await c.stopScan();
+      } else if (await c.ensurePermissions()) {
+        if (mounted) await c.startScan();
+      } else if (mounted) {
+        setState(() {
+          _notice = '请允许蓝牙及附近设备权限后重新扫描。';
+          _showSettings = true;
+        });
+      }
+    } catch (e) {
+      if (mounted) setState(() => _notice = '扫描未完成。请确认蓝牙已打开后重试。');
+    } finally {
+      if (mounted) setState(() => _scanAction = false);
+    }
+  }
 
   Future<void> _connect(ScanResult r) async {
-    if (_connectingId != null) return;
-    setState(() => _connectingId = r.device.remoteId.str);
-    await c.connect(r.device);
-    if (!mounted) return;
-    if (c.status.connection != ConnectionStateUi.connected &&
-        c.status.connection != ConnectionStateUi.mock) {
-      setState(() => _connectingId = null);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('连接失败')),
-      );
+    if (_busy) return;
+    setState(() {
+      _connectingId = r.device.remoteId.str;
+      _notice = null;
+    });
+    try {
+      await c.connect(r.device);
+      if (mounted && c.status.connection == ConnectionStateUi.connected) {
+        await _showDevice();
+      }
+    } catch (_) {
+      if (mounted) setState(() => _notice = '连接失败，请靠近胸带后重试。');
+    } finally {
+      if (mounted) setState(() => _connectingId = null);
     }
   }
 
-  String _rssiHint(int rssi) {
-    if (rssi >= -60) return '信号较强';
-    if (rssi >= -75) return '信号一般';
-    return '信号较弱';
-  }
-
-  String _deviceName(ScanResult r) {
-    if (r.advertisementData.advName.isNotEmpty) {
-      return r.advertisementData.advName;
+  Future<void> _demo() async {
+    if (_busy) return;
+    setState(() => _scanAction = true);
+    try {
+      if (c.status.connection == ConnectionStateUi.scanning) await c.stopScan();
+      if (!mounted) return;
+      c.setMockMode(true);
+      await _showDevice();
+    } finally {
+      if (mounted) setState(() => _scanAction = false);
     }
-    if (r.device.platformName.isNotEmpty) return r.device.platformName;
-    return kDeviceAdvertisedName;
   }
 
   @override
   Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: c,
-      builder: (context, _) {
-        final scanning = c.status.connection == ConnectionStateUi.scanning;
-        final theme = Theme.of(context);
-
-        if (_bluetoothDenied) {
-          return Scaffold(
-            body: SafeArea(
-              child: Center(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 32),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        '需要蓝牙才能查找设备',
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.bodyLarge,
-                      ),
-                      const SizedBox(height: 24),
-                      SizedBox(
-                        width: double.infinity,
-                        child: FilledButton(
-                          onPressed: () async {
-                            await openAppSettings();
-                            await _refreshPermission();
-                          },
-                          child: const Text('打开设置'),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          );
-        }
-
-        return Scaffold(
-          body: SafeArea(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final scanning = c.status.connection == ConnectionStateUi.scanning;
+    final results = c.scanResults;
+    final message = _notice ?? c.status.lastError;
+    return Scaffold(
+      key: const ValueKey('scan-page'),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 660),
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(20, 18, 20, 32),
               children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppTokens.pageHorizontal,
-                    8,
-                    AppTokens.pageHorizontal,
-                    0,
-                  ),
+                Row(
+                  children: [
+                    Icon(
+                      Icons.sensors_rounded,
+                      size: 23,
+                      color: colors.primary,
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      'RIDER  /  CORE TEMP',
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: colors.primary,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 22),
+                RiderHeader(
+                  showSensor: true,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      GestureDetector(
-                        onLongPress: () {
-                          // Discreet mock entry: long-press title.
-                          c.setMockMode(!c.mockMode);
-                          if (c.mockMode) {
-                            _openDeviceIfNeeded();
-                          }
-                        },
-                        child: Text('设备', style: theme.textTheme.displayLarge),
-                      ),
-                      const SizedBox(height: 4),
                       Text(
-                        '附近的 ICXL-RTemp',
-                        style: theme.textTheme.bodyMedium,
+                        '设备',
+                        style: theme.textTheme.headlineLarge?.copyWith(
+                          color: Colors.white,
+                        ),
                       ),
                       const SizedBox(height: 8),
-                      // Discreet secondary mock switch
-                      Row(
-                        children: [
-                          Text('模拟', style: theme.textTheme.bodyMedium),
-                          const SizedBox(width: 8),
-                          SizedBox(
-                            height: 28,
-                            child: FittedBox(
-                              child: CupertinoSwitch(
-                                value: c.mockMode,
-                                activeTrackColor: AppTokens.systemBlue,
-                                onChanged: (v) {
-                                  c.setMockMode(v);
-                                  if (v) {
-                                    _openDeviceIfNeeded();
-                                  }
-                                },
-                              ),
-                            ),
-                          ),
-                        ],
+                      Text(
+                        '连接胸带，查看骑行中的体温与心率。',
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: AppTokens.mint,
+                        ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 16),
-                Expanded(
-                  child: c.scanResults.isEmpty
-                      ? _emptyState(theme, scanning)
-                      : ListView(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: AppTokens.pageHorizontal,
-                          ),
-                          children: [
-                            _InsetGroup(
-                              children: [
-                                for (var i = 0; i < c.scanResults.length; i++)
-                                  _deviceRow(
-                                    theme,
-                                    c.scanResults[i],
-                                    showDivider: i < c.scanResults.length - 1,
-                                  ),
-                              ],
-                            ),
-                          ],
-                        ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppTokens.pageHorizontal,
-                    8,
-                    AppTokens.pageHorizontal,
-                    16,
-                  ),
-                  child: SizedBox(
-                    width: double.infinity,
-                    height: AppTokens.minTouch,
-                    child: FilledButton(
-                      onPressed: scanning ? _onStopPressed : _onScanPressed,
-                      child: Text(scanning ? '停止' : '扫描'),
+                const SizedBox(height: 28),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        '附近的 ICXL-RTemp',
+                        style: theme.textTheme.titleMedium,
+                      ),
                     ),
+                    Text(
+                      '${results.length} 台',
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Card(
+                  child: Column(
+                    children: [
+                      if (results.isEmpty)
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(18, 24, 18, 14),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Icon(
+                                scanning
+                                    ? Icons.bluetooth_searching_rounded
+                                    : Icons.bluetooth_rounded,
+                                color: colors.primary,
+                                size: 28,
+                              ),
+                              const SizedBox(height: 12),
+                              Text(
+                                scanning ? '正在查找胸带…' : '未发现设备',
+                                style: theme.textTheme.titleMedium,
+                              ),
+                              const SizedBox(height: 5),
+                              Text(
+                                '开启胸带电源，让手机靠近传感器。',
+                                style: theme.textTheme.bodyMedium?.copyWith(
+                                  color: colors.onSurfaceVariant,
+                                ),
+                              ),
+                            ],
+                          ),
+                        )
+                      else
+                        for (final r in results)
+                          ListTile(
+                            enabled: !_busy,
+                            onTap: () => _connect(r),
+                            title: Text(
+                              r.advertisementData.advName.isNotEmpty
+                                  ? r.advertisementData.advName
+                                  : (r.device.platformName.isEmpty
+                                        ? kDeviceAdvertisedName
+                                        : r.device.platformName),
+                            ),
+                            subtitle: Text('扫描信号  ${r.rssi} dBm'),
+                            leading: Icon(
+                              Icons.sensors_rounded,
+                              color: colors.primary,
+                            ),
+                            trailing: _connectingId == r.device.remoteId.str
+                                ? const SizedBox.square(
+                                    dimension: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                    ),
+                                  )
+                                : const Icon(Icons.chevron_right_rounded),
+                          ),
+                      Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: SizedBox(
+                          width: double.infinity,
+                          child: FilledButton.icon(
+                            onPressed: _busy ? null : _scan,
+                            icon: Icon(
+                              scanning
+                                  ? Icons.stop_rounded
+                                  : Icons.bluetooth_searching_rounded,
+                            ),
+                            label: Text(scanning ? '停止扫描' : '扫描'),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                if (message != null) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    message,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colors.error,
+                    ),
+                  ),
+                  if (_showSettings)
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton(
+                        onPressed: openAppSettings,
+                        child: const Text('打开设置'),
+                      ),
+                    ),
+                ],
+                const SizedBox(height: 24),
+                Card(
+                  child: ListTile(
+                    key: const ValueKey('open-demo'),
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
+                    leading: Icon(
+                      Icons.show_chart_rounded,
+                      color: colors.primary,
+                    ),
+                    title: const Text('体验模拟设备'),
+                    subtitle: const Text('无需连接，使用演示数据预览仪表'),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: _busy ? null : _demo,
                   ),
                 ),
               ],
             ),
           ),
-        );
-      },
-    );
-  }
-
-  Widget _emptyState(ThemeData theme, bool scanning) {
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text('未发现设备', style: theme.textTheme.bodyLarge),
-          const SizedBox(height: 12),
-          TextButton(
-            onPressed: scanning ? null : _onScanPressed,
-            child: Text(
-              '重新扫描',
-              style: TextStyle(
-                fontSize: AppTokens.secondarySize,
-                color: scanning
-                    ? secondaryLabel(context)
-                    : AppTokens.systemBlue,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _deviceRow(ThemeData theme, ScanResult r, {required bool showDivider}) {
-    final id = r.device.remoteId.str;
-    final connecting = _connectingId == id;
-    return Column(
-      children: [
-        Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: connecting ? null : () => _connect(r),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: AppTokens.minTouch),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 10,
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            _deviceName(r),
-                            style: theme.textTheme.bodyLarge,
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            _rssiHint(r.rssi),
-                            style: theme.textTheme.bodySmall,
-                          ),
-                        ],
-                      ),
-                    ),
-                    if (connecting)
-                      const SizedBox(
-                        width: 22,
-                        height: 22,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    else
-                      Icon(
-                        CupertinoIcons.chevron_forward,
-                        size: 18,
-                        color: secondaryLabel(context),
-                      ),
-                  ],
-                ),
-              ),
-            ),
-          ),
         ),
-        if (showDivider)
-          Divider(
-            height: 1,
-            indent: 16,
-            color: Theme.of(context).dividerColor,
-          ),
-      ],
-    );
-  }
-}
-
-class _InsetGroup extends StatelessWidget {
-  const _InsetGroup({required this.children});
-
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: cardBackground(context),
-        borderRadius: BorderRadius.circular(AppTokens.cardRadius),
       ),
-      clipBehavior: Clip.antiAlias,
-      child: Column(children: children),
     );
   }
 }

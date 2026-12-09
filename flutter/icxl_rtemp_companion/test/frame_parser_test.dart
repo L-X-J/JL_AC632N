@@ -85,6 +85,24 @@ void main() {
       expect(sample.hasAnyTemp, isTrue);
     });
 
+    test('heart rate reception and algorithm use are independent on v1/v2', () {
+      for (final version in [1, 2]) {
+        final frame = Uint8List(kFrameLength)
+          ..[0] = version
+          ..[1] = 0x20
+          ..[31] = 168;
+        expect(parser.parse(frame)!.heartRateBpm, 168);
+        expect(parser.parse(frame)!.heartRateUsed, false);
+        frame[40] = 1;
+        expect(parser.parse(frame)!.heartRateUsed, true);
+        frame[1] = frame[40] = 0;
+        expect(parser.parse(frame)!.heartRateBpm, isNull);
+        frame[1] = 0x20;
+        frame[31] = 0;
+        expect(parser.parse(frame)!.heartRateBpm, isNull);
+      }
+    });
+
     test('short frame returns null', () {
       expect(parser.parse(<int>[]), isNull);
       expect(parser.parse(List<int>.filled(40, 0)), isNull);

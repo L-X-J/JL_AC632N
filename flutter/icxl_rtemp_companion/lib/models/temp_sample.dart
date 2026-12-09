@@ -8,6 +8,8 @@ class TempSample {
     this.sensorRaw,
     this.skinFiltered,
     this.core,
+    this.heartRateBpm,
+    this.heartRateUsed,
     this.quality,
     this.sensorStatus,
     this.temperatureState,
@@ -25,6 +27,8 @@ class TempSample {
   final double? skinFiltered;
   final double? core;
 
+  final int? heartRateBpm;
+  final bool? heartRateUsed;
   final int? quality;
   final int? sensorStatus;
   final int? temperatureState;

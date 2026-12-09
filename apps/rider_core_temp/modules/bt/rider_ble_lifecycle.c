@@ -69,7 +69,7 @@ void bt_ble_adv_enable(u8 enable)
     ble_module_enable(enable);
 }
 
-/** Disconnect the only possible LE peer. */
+/** Disconnect all Rider peripheral links during shutdown. */
 void ble_app_disconnect(void)
 {
     ble_gatt_server_disconnect_all();

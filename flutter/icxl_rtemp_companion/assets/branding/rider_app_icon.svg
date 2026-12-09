@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 108 108">
+  <title>Rider Core Temp</title>
+  <rect width="108" height="108" fill="#103D36"/>
+  <g transform="translate(0 4)">
+    <g fill="#A9EBC9">
+      <path d="M24.7 36.5h24.7l-3.8 6.3H20.9a3.15 3.15 0 0 1 0-6.3z"/>
+      <path d="M18.5 49.1H39l-3.8 6.3H18.5a3.15 3.15 0 0 1 0-6.3z"/>
+    </g>
+    <g transform="rotate(31 60 54)">
+      <path fill="none" stroke="#A9EBC9" stroke-width="5.8" stroke-linejoin="round"
+            d="M51 53.6V26a9 9 0 0 1 18 0v27.6a15 15 0 1 1-18 0Z"/>
+      <path fill="#FF865D"
+            d="M57 59.1V41a3 3 0 0 1 6 0v18.1a7.2 7.2 0 1 1-6 0Z"/>
+    </g>
+  </g>
+</svg>

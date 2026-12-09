@@ -28,6 +28,7 @@
  * libraries used by this target.  Keep the timing primitive local to the
  * product sensor driver and use the same timer path as the SDK charge driver. */
 extern const int set_to_close_timer0_delay;
+extern void clr_wdt(void);
 
 static void rider_delay_us(u32 usec)
 {
@@ -50,9 +51,11 @@ static void rider_delay_us(u32 usec)
     }
 }
 
-/* 1-Wire 采样窗必须关中断，否则 BLE 会把时隙拉长导致 CRC。
- * 只锁边沿/采样（约十几微秒）；复位 480us 拉低和时隙恢复期开中断，并喂狗，
- * 避免饿死 BT 控制器 / 看门狗。CONVERT 的 15ms 仍走 sys_timeout。 */
+/* M601 requires the eight slots of one command/data byte to stay contiguous.
+ * Lock one complete byte (about 560 us) rather than each individual edge: a BLE
+ * interrupt between bits can otherwise corrupt the scratchpad at a fixed timer
+ * phase.  Byte boundaries and the reset recovery remain interruptible so the
+ * controller is never blocked for the full nine-byte frame. */
 static void rider_1wire_lock(void)
 {
     local_irq_disable();
@@ -109,7 +112,7 @@ static u8 rider_1wire_reset_presence(void)
     u8 present;
     u8 dq_idle_high;
 
-    /* 空闲电平和 480us 复位脉冲允许中断；只锁 presence 采样窗 */
+    /* Sample the idle level before the bounded reset/presence window. */
     rider_1wire_release();
     dq_idle_high = (gpio_read(RIDER_M601_DQ_PORT) != 0);
     if (dq_idle_high) {
@@ -118,10 +121,12 @@ static u8 rider_1wire_reset_presence(void)
         rider_m601_diag.bus_flags &= (u8)~RIDER_M601_BUS_FLAG_DQ_IDLE_HI;
     }
 
+    /* Keep the reset-low width and presence sample in one critical window.
+     * An interrupt may lengthen the 480 us pulse beyond the sensor's reset
+     * timing, while a longer 410 us recovery after the sample is harmless. */
+    rider_1wire_lock();
     rider_1wire_drive_low();
     rider_delay_us(480);
-    clr_wdt();
-    rider_1wire_lock();
     rider_1wire_release();
     rider_delay_us(70);
     present = (gpio_read(RIDER_M601_DQ_PORT) == 0);
@@ -135,60 +140,59 @@ static u8 rider_1wire_reset_presence(void)
     return present;
 }
 
-/** Write one 1-Wire time slot, least significant bit first. */
-static void rider_1wire_write_bit(u8 value)
+/** Write one 1-Wire time slot while the caller owns the IRQ critical section. */
+static void rider_1wire_write_bit_locked(u8 value)
 {
-    rider_1wire_lock();
     rider_1wire_drive_low();
     if (value) {
         rider_delay_us(2);
         rider_1wire_release();
-        rider_1wire_unlock();
         rider_delay_us(68);
     } else {
         rider_delay_us(60);
         rider_1wire_release();
-        rider_1wire_unlock();
         rider_delay_us(10);
     }
 }
 
-/** Read one 1-Wire time slot at the timing used by the supplied sample. */
-static u8 rider_1wire_read_bit(void)
+/** Read one 1-Wire time slot while the caller owns the IRQ critical section. */
+static u8 rider_1wire_read_bit_locked(void)
 {
     u8 value;
 
-    rider_1wire_lock();
     rider_1wire_drive_low();
     rider_delay_us(2);
     rider_1wire_release();
     rider_delay_us(10);
     value = (u8)(gpio_read(RIDER_M601_DQ_PORT) != 0);
-    rider_1wire_unlock();
     rider_delay_us(58);
     return value;
 }
 
-/** Transmit a byte with the 1-Wire LSB-first convention. */
+/** Transmit one uninterrupted byte with the 1-Wire LSB-first convention. */
 static void rider_1wire_write_byte(u8 value)
 {
     u8 bit;
 
+    rider_1wire_lock();
     for (bit = 0; bit < 8; ++bit) {
-        rider_1wire_write_bit(value & 0x01);
+        rider_1wire_write_bit_locked(value & 0x01);
         value >>= 1;
     }
+    rider_1wire_unlock();
 }
 
-/** Receive a byte with the 1-Wire LSB-first convention. */
+/** Receive one uninterrupted byte with the 1-Wire LSB-first convention. */
 static u8 rider_1wire_read_byte(void)
 {
     u8 bit;
     u8 value = 0;
 
+    rider_1wire_lock();
     for (bit = 0; bit < 8; ++bit) {
-        value |= (u8)(rider_1wire_read_bit() << bit);
+        value |= (u8)(rider_1wire_read_bit_locked() << bit);
     }
+    rider_1wire_unlock();
     return value;
 }
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Fit and validate Rider Core V1 against synchronized reference data.
 
-The firmware consumes trusted single-site chest skin temperature at 1 Hz and
+This legacy fitter does not calibrate or validate firmware 0.3.0 / model V2.
+The V1 firmware consumes trusted single-site chest skin temperature at 1 Hz and
 uses a five-minute feature history. External heart rate is optional: rows
 without fresh HR train and validate the skin-only path instead of inventing a
 zero BPM observation. A complete session or a contiguous suffix is held out,

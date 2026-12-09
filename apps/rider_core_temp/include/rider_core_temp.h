@@ -7,14 +7,6 @@
  * it without the SDK's bt_event definition. */
 struct bt_event;
 
-/* A reviewed calibration header may be dropped into this include directory.
- * Keeping it optional leaves the checked-in build in shadow mode. */
-#if defined(__has_include)
-#if __has_include("rider_core_temp_calibration.h")
-#include "rider_core_temp_calibration.h"
-#endif
-#endif
-
 typedef struct {
     uint8_t same_address;
     uint16_t appearance;
@@ -117,8 +109,8 @@ enum rider_temperature_freshness {
 
 /* Publication is intentionally separate from model validity. EXPERIMENTAL
  * publishes the unverified candidate so real rides can be recorded; STRICT
- * additionally requires the offline held-out-session gate. CONTACT_PROXY is
- * retained only for old firmware comparisons and publishes contact twice. */
+ * requires validation for this specific model. The old CONTACT_PROXY value
+ * is reserved; it cannot authorize publication of skin as core. */
 #define RIDER_CORE_TEMP_PUBLISH_SHADOW       0
 #define RIDER_CORE_TEMP_PUBLISH_STRICT       1
 #define RIDER_CORE_TEMP_PUBLISH_CONTACT_PROXY 2
@@ -127,58 +119,14 @@ enum rider_temperature_freshness {
 #define RIDER_CORE_TEMP_PUBLISH_MODE         RIDER_CORE_TEMP_PUBLISH_SHADOW
 #endif
 
-#ifndef RIDER_CORE_TEMP_CALIBRATION_VALID
-#define RIDER_CORE_TEMP_CALIBRATION_VALID    0
-#endif
-#ifndef RIDER_CORE_TEMP_CALIBRATION_AVAILABLE
-#define RIDER_CORE_TEMP_CALIBRATION_AVAILABLE RIDER_CORE_TEMP_CALIBRATION_VALID
-#endif
-#ifndef RIDER_CORE_TEMP_CAL_BASE_CENTI
-#define RIDER_CORE_TEMP_CAL_BASE_CENTI       3680
-#endif
-#ifndef RIDER_CORE_TEMP_CAL_SKIN_GAIN_Q8
-#define RIDER_CORE_TEMP_CAL_SKIN_GAIN_Q8     21
-#endif
-#ifndef RIDER_CORE_TEMP_CAL_SKIN_DELTA_GAIN_Q8
-#define RIDER_CORE_TEMP_CAL_SKIN_DELTA_GAIN_Q8 64
-#endif
-#ifndef RIDER_CORE_TEMP_CAL_TREND_1M_GAIN_Q8
-#define RIDER_CORE_TEMP_CAL_TREND_1M_GAIN_Q8 16
-#endif
-#ifndef RIDER_CORE_TEMP_CAL_TREND_5M_GAIN_Q8
-#define RIDER_CORE_TEMP_CAL_TREND_5M_GAIN_Q8 32
-#endif
-#ifndef RIDER_CORE_TEMP_CAL_HR_GAIN_Q8
-#define RIDER_CORE_TEMP_CAL_HR_GAIN_Q8       256
-#endif
-#ifndef RIDER_CORE_TEMP_CAL_HR_TREND_GAIN_Q8
-#define RIDER_CORE_TEMP_CAL_HR_TREND_GAIN_Q8 32
-#endif
-#ifndef RIDER_CORE_TEMP_CAL_LAG_ALPHA_Q8
-#define RIDER_CORE_TEMP_CAL_LAG_ALPHA_Q8     8
-#endif
-/* V1 uses five-second history points. Thirteen slots cover both endpoints
- * of a one-minute core-warmup window. */
-#define RIDER_CORE_TEMP_MODEL_VERSION         1
-#ifndef RIDER_CORE_TEMP_CAL_MODEL_VERSION
-#define RIDER_CORE_TEMP_CAL_MODEL_VERSION     0
-#endif
-#if RIDER_CORE_TEMP_CALIBRATION_AVAILABLE && \
-    RIDER_CORE_TEMP_CAL_MODEL_VERSION != RIDER_CORE_TEMP_MODEL_VERSION
-#error "Rider core calibration model version does not match firmware"
-#endif
-#define RIDER_CORE_TEMP_HISTORY_STEP_SECONDS  5
-#define RIDER_CORE_TEMP_HISTORY_SECONDS       60
-#define RIDER_CORE_TEMP_HISTORY_SLOTS         13
-#define RIDER_CORE_TEMP_BASELINE_SAMPLES      30
-#define RIDER_CORE_TEMP_SKIN_REFERENCE_CENTI  3500
-#define RIDER_CORE_TEMP_HR_REFERENCE_BPM      80
-#define RIDER_CORE_TEMP_ESTIMATE_MIN_CENTI   3500
-#define RIDER_CORE_TEMP_ESTIMATE_MAX_CENTI   4200
-/* The scheduler consumes one sample per second.  This is a physiological
- * plausibility guard, not a learned core-temperature offset. */
-#define RIDER_CORE_TEMP_ESTIMATE_MAX_STEP_CENTI 25
-#define RIDER_CORE_TEMP_MIN_CONFIDENCE        70
+/* V2 uses the minute-resolution HR EKF. V1 fitted skin-model headers
+ * never establish V2 validation. The prior is not a measured temperature. */
+#define RIDER_CORE_TEMP_MODEL_VERSION         2
+#define RIDER_CORE_TEMP_MINUTE_MS             60000u
+#define RIDER_CORE_TEMP_COLD_START_MINUTES    10u
+#define RIDER_CORE_TEMP_RESUME_GRACE_MS       60000u
+#define RIDER_CORE_TEMP_ESTIMATE_MIN_CENTI    3500
+#define RIDER_CORE_TEMP_ESTIMATE_MAX_CENTI    4200
 
 typedef struct {
     uint32_t sequence;
@@ -203,19 +151,6 @@ typedef struct {
 } rider_temperature_filter_output_t;
 
 typedef struct {
-    int16_t base_core_centi;
-    int16_t skin_gain_q8;
-    int16_t skin_delta_gain_q8;
-    int16_t trend_1m_gain_q8;
-    int16_t trend_5m_gain_q8;
-    int16_t heart_rate_gain_q8;
-    int16_t heart_rate_trend_gain_q8;
-    uint8_t lag_alpha_q8;
-    uint8_t available;
-    uint8_t valid;
-} rider_core_temperature_calibration_t;
-
-typedef struct {
     uint32_t sequence;
     uint32_t skin_source_sequence;
     uint32_t core_source_sequence;
@@ -224,11 +159,12 @@ typedef struct {
     int16_t skin_temperature_centi;
     int16_t core_temperature_centi;
     int16_t slope_centi_per_min;
+    /* V1-only features. V2 encodes each as 0x7fff (unavailable). */
     int16_t skin_baseline_centi;
     int16_t skin_delta_1m_centi;
     int16_t skin_delta_5m_centi;
     int16_t heart_rate_delta_1m;
-    uint16_t core_history_seconds;
+    uint16_t core_history_seconds;   /* Covered seconds in current continuous HR segment. */
     uint16_t contact_samples;
     uint8_t valid;
     uint8_t sensor_valid;
@@ -249,6 +185,10 @@ typedef struct {
     uint8_t heart_rate_used;
     uint8_t model_mode;
     uint8_t model_version;
+    uint8_t heart_rate_state;   /* enum rider_heart_rate_state */
+    uint8_t heart_rate_source;  /* enum rider_heart_rate_source */
+    uint8_t heart_rate_constant;
+    uint32_t heart_rate_received_ms;
 } rider_temperature_snapshot_t;
 
 /** BLE state used by the board diagnostic indicator, independent of GATT data. */
@@ -297,11 +237,6 @@ void rider_estimator_consume(const rider_temperature_sample_t *sample);
 void rider_estimator_copy_snapshot(rider_temperature_snapshot_t *snapshot);
 /** Mark the snapshot stale when the sensor sequence stops advancing. */
 void rider_estimator_tick(uint32_t latest_sequence);
-/** Install or clear the offline-fitted single-sensor core calibration. */
-void rider_estimator_set_core_calibration(
-    const rider_core_temperature_calibration_t *calibration);
-void rider_estimator_set_external_heart_rate(uint8_t heart_rate, uint8_t valid);
-
 void rider_core_temp_start_scheduler(void);
 void rider_core_temp_stop_scheduler(void);
 
@@ -323,6 +258,6 @@ int bt_comm_ble_hci_event_handler(struct bt_event *bt);
 #define RIDER_CORE_TEMP_NAME "ICXL-RTemp"
 #define RIDER_CORE_TEMP_MANUFACTURER "ICXL"
 #define RIDER_CORE_TEMP_MODEL "CoreTemp-Rider"
-#define RIDER_CORE_TEMP_FIRMWARE_VERSION "0.1.15"
+#define RIDER_CORE_TEMP_FIRMWARE_VERSION "0.3.0"
 
 #endif

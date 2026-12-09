@@ -14,6 +14,7 @@
 #define RIDER_BOARD_DIAG_KEY_FILTER_SAMPLES  3
 #define RIDER_BOARD_DIAG_LED_TEST_TICKS      12
 #define RIDER_BOARD_DIAG_BUTTON_FLASH_TICKS  6
+#define RIDER_BOARD_DIAG_STATUS_FLASHES      3
 
 enum rider_diag_key_index {
     RIDER_DIAG_KEY_1 = 0,
@@ -29,6 +30,8 @@ static u8 rider_diag_key_filter[RIDER_DIAG_KEY_COUNT];
 static u8 rider_diag_led_test_ticks;
 static u8 rider_diag_led_test_step;
 static u8 rider_diag_button_flash_ticks;
+static u8 rider_diag_connected_flash_phase;
+static u8 rider_diag_ready_flash_phase;
 static u8 rider_diag_last_ble_state = 0xff;
 static u8 rider_diag_last_temp_valid = 0xff;
 static u8 rider_diag_last_temp_status = 0xff;
@@ -201,7 +204,32 @@ static void rider_diag_render_led_test(void)
     }
 }
 
-/** 在蓝灯上渲染传感器/温度状态（新板无独立绿灯）。 */
+/* A brief dark phase separates the first flash from an already-lit advertising
+ * or warmup LED. Saturating the phase keeps the LED dark until the state ends. */
+static void rider_diag_step_flash(u8 *phase, u8 active, u8 visible)
+{
+    if (!active) {
+        *phase = 0;
+    } else if (visible && *phase < 2 * RIDER_BOARD_DIAG_STATUS_FLASHES + 1) {
+        ++*phase;
+    }
+}
+
+static u8 rider_diag_flash_on(u8 phase)
+{
+    return phase != 0 && !(phase & 1);
+}
+
+static u8 rider_diag_core_ready(const rider_temperature_snapshot_t *snapshot)
+{
+    return snapshot && snapshot->skin_valid &&
+           snapshot->sensor_status == RIDER_TEMP_STATUS_OK &&
+           snapshot->data_freshness == RIDER_TEMP_FRESHNESS_FRESH &&
+           snapshot->core_state == RIDER_CORE_STATE_READY &&
+           snapshot->core_estimate_valid;
+}
+
+/** 在温度状态灯上渲染就绪提示、预热或传感器故障。 */
 static void rider_diag_render_temp_on_port(u32 port,
                                            const rider_temperature_snapshot_t *snapshot,
                                            u8 sensor_fault)
@@ -209,12 +237,8 @@ static void rider_diag_render_temp_on_port(u32 port,
     if (!rider_diag_port_valid(port) || !snapshot) {
         return;
     }
-    if (snapshot->skin_valid &&
-        snapshot->sensor_status == RIDER_TEMP_STATUS_OK &&
-        snapshot->data_freshness == RIDER_TEMP_FRESHNESS_FRESH &&
-        snapshot->core_state == RIDER_CORE_STATE_READY &&
-        snapshot->core_estimate_valid) {
-        rider_diag_led_set(port, 1);
+    if (rider_diag_core_ready(snapshot)) {
+        rider_diag_led_set(port, rider_diag_flash_on(rider_diag_ready_flash_phase));
     } else if (snapshot->contact_valid &&
                snapshot->sensor_status == RIDER_TEMP_STATUS_OK &&
                snapshot->data_freshness == RIDER_TEMP_FRESHNESS_FRESH &&
@@ -240,13 +264,14 @@ static void rider_diag_render_status(const rider_temperature_snapshot_t *snapsho
 
     rider_diag_leds_off();
 
-    /* 红灯：广播慢闪，连接常亮；与电源灯同脚时，仲裁占用期间不改写 */
+    /* 红灯：广播慢闪，连接后三闪；电源键占用时由它独占。 */
     if (!(rider_diag_power_led_override && rider_diag_led1_is_power_led())) {
         if (ble_state == RIDER_BLE_STATE_ADVERTISING) {
             rider_diag_led_set(RIDER_BOARD_DIAG_LED1_PORT,
                                (rider_diag_tick_count % 10) < 5);
         } else if (ble_state == RIDER_BLE_STATE_CONNECTED) {
-            rider_diag_led_set(RIDER_BOARD_DIAG_LED1_PORT, 1);
+            rider_diag_led_set(RIDER_BOARD_DIAG_LED1_PORT,
+                               rider_diag_flash_on(rider_diag_connected_flash_phase));
         }
     }
 
@@ -401,6 +426,15 @@ static void rider_diag_timer(void *priv)
 
     rider_estimator_copy_snapshot(&snapshot);
     ble_state = rider_core_temp_ble_state();
+    /* Power-key release can redraw between ticks. Advance only here, and
+     * pause the affected lamp's sequence while the key owns that pin. */
+    rider_diag_step_flash(&rider_diag_connected_flash_phase,
+                          ble_state == RIDER_BLE_STATE_CONNECTED,
+                          !(rider_diag_power_led_override && rider_diag_led1_is_power_led()));
+    rider_diag_step_flash(&rider_diag_ready_flash_phase,
+                          rider_diag_core_ready(&snapshot),
+                          !(rider_diag_power_led_override &&
+                            rider_diag_port_valid(RIDER_BOARD_DIAG_LED2_PORT)));
     rider_diag_log_state(&snapshot, ble_state);
     rider_diag_render_status(&snapshot, ble_state);
     if (rider_diag_button_flash_ticks) {
@@ -419,6 +453,8 @@ void rider_board_diag_init(void)
     rider_diag_led_test_ticks = 0;
     rider_diag_led_test_step = 0;
     rider_diag_button_flash_ticks = 0;
+    rider_diag_connected_flash_phase = 0;
+    rider_diag_ready_flash_phase = 0;
     memset(rider_diag_key_raw, 0, sizeof(rider_diag_key_raw));
     memset(rider_diag_key_stable, 0, sizeof(rider_diag_key_stable));
     memset(rider_diag_key_filter, 0, sizeof(rider_diag_key_filter));

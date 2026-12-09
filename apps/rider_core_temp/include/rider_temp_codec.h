@@ -5,7 +5,8 @@
 
 #include "rider_core_temp.h"
 
-#define RIDER_TEMP_CODEC_CORE_FRAME_MAX 9
+/* Flags, core, optional skin, Quality & State, optional HR. */
+#define RIDER_TEMP_CODEC_CORE_FRAME_MAX 7
 #define RIDER_TEMP_CODEC_STANDARD_FRAME_SIZE 5
 #define RIDER_TEMP_CODEC_DEBUG_PROTOCOL_VERSION 2
 #define RIDER_TEMP_CODEC_DEBUG_FRAME_SIZE 41
@@ -22,6 +23,26 @@
 #define RIDER_TEMP_DEBUG_FLAG_HEART_RATE_VALID   0x20
 #define RIDER_TEMP_DEBUG_FLAG_CORE_VERIFIED      0x40
 #define RIDER_TEMP_DEBUG_FLAG_DATA_STALE         0x80
+
+enum rider_core_control_result {
+    RIDER_CORE_CP_SUCCESS = 0x01,
+    RIDER_CORE_CP_NOT_SUPPORTED = 0x02,
+    RIDER_CORE_CP_INVALID_PARAMETER = 0x03,
+    RIDER_CORE_CP_OPERATION_FAILED = 0x04,
+};
+
+/* A successful 0x13 request yields BPM 1..255, or zero for the single-byte
+ * disable command. Errors leave *bpm unchanged. Writes without an opcode
+ * cannot be acknowledged with an indication and need an ATT error. */
+uint8_t rider_decode_core_control_point(const uint8_t *value, uint16_t length,
+                                        uint8_t *bpm);
+void rider_encode_core_control_response(uint8_t response[3],
+                                        uint8_t request_opcode, uint8_t result);
+
+/* Recording metadata. BLE's separate Quality & State byte describes HR
+ * reception, while the recording's +16 describes the actual algorithm input. */
+uint8_t rider_core_data_quality_for_recording(
+    const rider_temperature_snapshot_t *snapshot);
 
 /** Encode the custom CORE temperature frame from protocol-facing fields.
  *

@@ -1,0 +1,153 @@
+[build.sh] Building apps/rider_core_temp/board/bd19 with -j12 via OrbStack (jieli)...
++PRE-BUILD
++CC ../../../../apps/common/debug/debug.c
++CC ../../../../apps/common/bt_common/bt_test_api.c
++CC ../../../../apps/common/device/norflash/norflash.c
++CC ../../../../apps/common/temp_trim/dtemp_pll_trim.c
++CC ../../../../apps/common/third_party_profile/common/custom_cfg.c
++CC ../../../../apps/common/third_party_profile/jieli/gatt_common/le_gatt_common.c
++CC ../../../../apps/common/third_party_profile/jieli/gatt_common/le_gatt_server.c
++CC ../../../../apps/common/update/testbox_update.c
++CC ../../../../apps/common/update/update.c
++CC ../../../../apps/rider_core_temp/app_main.c
++CC ../../../../apps/rider_core_temp/version.c
++CC ../../../../apps/rider_core_temp/config/lib_btctrler_config.c
++CC ../../../../apps/rider_core_temp/config/lib_btstack_config.c
++CC ../../../../apps/rider_core_temp/config/lib_driver_config.c
++CC ../../../../apps/rider_core_temp/config/lib_media_config.c
++CC ../../../../apps/rider_core_temp/config/lib_profile_config.c
++CC ../../../../apps/rider_core_temp/config/lib_system_config.c
++CC ../../../../apps/rider_core_temp/config/lib_update_config.c
++CC ../../../../apps/rider_core_temp/config/log_config.c
++CC ../../../../apps/rider_core_temp/modules/bt/core_temp_gatt.c
++CC ../../../../apps/rider_core_temp/modules/bt/rider_temp_codec.c
++CC ../../../../apps/rider_core_temp/modules/bt/rider_ble_lifecycle.c
++CC ../../../../apps/common/third_party_profile/jieli/JL_rcsp/bt_trans_data/rcsp_hid_inter.c
++CC ../../../../apps/common/third_party_profile/jieli/JL_rcsp/rcsp_bluetooth.c
++CC ../../../../apps/common/third_party_profile/jieli/JL_rcsp/rcsp_updata/rcsp_ch_loader_download.c
++CC ../../../../apps/common/third_party_profile/jieli/JL_rcsp/rcsp_updata/rcsp_user_update.c
++CC ../../../../apps/rider_core_temp/modules/diag/rider_board_diag.c
++CC ../../../../apps/rider_core_temp/modules/power/rider_power_key.c
++CC ../../../../apps/rider_core_temp/modules/main/rider_core_temp_app.c
++CC ../../../../apps/rider_core_temp/modules/system/rider_user_cfg.c
++CC ../../../../apps/rider_core_temp/modules/temp/m601_1wire.c
++CC ../../../../apps/rider_core_temp/modules/temp/rider_temp_filter.c
++CC ../../../../apps/rider_core_temp/modules/temp/rider_heart_rate.c
++CC ../../../../apps/rider_core_temp/modules/temp/rider_core_estimator.c
++CC ../../../../apps/rider_core_temp/board/bd19/board_ac632n_rider.c
++CC ../../../../cpu/bd19/adc_api.c
++CC ../../../../cpu/bd19/charge.c
++CC ../../../../cpu/bd19/chargestore.c
++CC ../../../../cpu/bd19/handshake_timer.c
++CC ../../../../cpu/bd19/iic_hw.c
++CC ../../../../cpu/bd19/iic_soft.c
++CC ../../../../cpu/bd19/irflt.c
++CC ../../../../cpu/bd19/ledc.c
++CC ../../../../cpu/bd19/mcpwm.c
++CC ../../../../cpu/bd19/plcnt.c
++CC ../../../../cpu/bd19/pwm_led.c
++CC ../../../../cpu/bd19/setup.c
++CC ../../../../cpu/bd19/spi.c
++CC ../../../../cpu/bd19/uart_dev.c
++LINK ../../../../cpu/bd19/tools/sdk.elf
+/opt/jieli/q32s/bin/ld: warning: LLVM gold plugin: stack size limit exceeded (552) in active_update_task
+/opt/jieli/q32s/bin/ld: warning: LLVM gold plugin: stack size limit exceeded (888) in JL_rcsp_cmd_resp
+/opt/jieli/q32s/bin/ld: warning: LLVM gold plugin: stack size limit exceeded (544) in JL_rcsp_event_handler
+/opt/jieli/q32s/bin/ld: warning: LLVM gold plugin: stack size limit exceeded (812) in custom_cfg_item_write
+/opt/jieli/q32s/bin/ld: warning: LLVM gold plugin: stack size limit exceeded (264) in btstack_task
+/opt/jieli/q32s/bin/ld: warning: LLVM gold plugin: stack size limit exceeded (452) in sm_run
+/opt/jieli/q32s/bin/ld: warning: LLVM gold plugin: stack size limit exceeded (324) in att_handle_request
+/opt/jieli/q32s/bin/ld: warning: LLVM gold plugin: stack size limit exceeded (368) in bt_rf_init
+/opt/jieli/q32s/bin/ld: warning: LLVM gold plugin: stack size limit exceeded (380) in __hw_tx_buf_proess
+/opt/jieli/q32s/bin/ld: warning: LLVM gold plugin: stack size limit exceeded (532) in hci_send_event
+/opt/jieli/q32s/bin/ld: warning: LLVM gold plugin: stack size limit exceeded (536) in hci_send_event_cmd_complete
+/opt/jieli/q32s/bin/ld: warning: LLVM gold plugin: stack size limit exceeded (372) in le_hw_upload_data
++POST-BUILD (Linux packaging in /private/tmp/rider-core-030.X93WxO/cpu/bd19/tools)
+
+use dict text.bin 
+
+sdk.elf:	file format ELF32-q32s
+
+Sections:
+Idx Name          Size      Address          Type
+  0               00000000 0000000000000000 
+  1 .text         00024920 0000000001e00120 TEXT DATA 
+  2 .mmu_tlb      00000800 0000000000000000 DATA 
+  3 .boot_info    00000040 0000000000000800 DATA 
+  4 .data         00000860 0000000000000840 DATA 
+  5 .irq_stack    00000820 00000000000010a0 DATA 
+  6 .bss          00001bd4 00000000000018c0 BSS
+  7 .data_code    00001f28 00000000000034a0 TEXT DATA 
+  8 .nv_bss       00000344 00000000000053e0 DATA 
+  9 .overlay_aec  00000000 0000000000005724 DATA 
+ 10 .overlay_aac  00000000 0000000000005724 DATA 
+ 11 .ram0_empty0  00000004 0000000000005724 BSS
+ 12 .overlay_aec_ram 00000000 0000000000005728 DATA 
+ 13 .overlay_aac_ram 00000000 0000000000005728 DATA 
+ 14 .debug_str    00038440 0000000000000000 
+ 15 .debug_loc    00016ed7 0000000000000000 
+ 16 .debug_abbrev 00000fed 0000000000000000 
+ 17 .debug_info   0008fbba 0000000000000000 
+ 18 .debug_ranges 00003718 0000000000000000 
+ 19 .debug_macinfo 00000001 0000000000000000 
+ 20 .debug_pubnames 00019c57 0000000000000000 
+ 21 .debug_pubtypes 0000f9d6 0000000000000000 
+ 22 .debug_frame  000070b4 0000000000000000 
+ 23 .debug_line   00035019 0000000000000000 
+ 24 .debug_aranges 00000048 0000000000000000 
+ 25 .shstrtab     0000013c 0000000000000000 
+ 26 .symtab       000780a0 0000000000000000 
+ 27 .strtab       0000aca4 0000000000000000 
+[OrbStack Linux] Post-build artifacts ready (USB flashing via host-client is skipped on Linux): -project bd19_sdk -f app.bin bd19loader.bin bd19loader.uart uboot.boot uboot.boot_debug uboot_no_ota.boot uboot_no_ota.boot_debug ota.bin ota_debug.bin p11_code.bin isd_config.ini flash_params.bin sdk.elf
+INI PATH: /private/tmp/rider-core-030.X93WxO/cpu/bd19/tools/isd_config.ini
+Device offline, only package the file.
+SPI nor flash online
+ota.bin: /private/tmp/rider-core-030.X93WxO/cpu/bd19/tools/download/data_trans/ota.bin
+--------------------------- OTA UPDATE INFO ---------------------------
+| VM size = 0x12000
+|        PASS: testbox BLE upgrade(size=0xbc38) require minial space size 0xc000
+|        PASS: testbox classic Bluetooth upgrade(size=0x9abc) require minial space size 0xa000
+|        PASS: BLE rcsp upgrade(size=0x10640) require minial space size 0x11000
+|        PASS: custom UART upgrade(size=0x4090) require minial space size 0x5000
+|        PASS: USB hid upgrade(size=0x6514) require minial space size 0x7000
+| support the following ota upgrade:       
+| * testbox BLE upgrade                      
+| * testbox classic Bluetooth upgrade        
+| * BLE rcsp upgrade                         
+| * custom UART upgrade                      
+| * USB hid upgrade                          
+-----------------------------------------------------------------------
+--------------------FLASH INFO--------------------
+|  PID : AC632N                                  |
+|  VID : 0.01                                    |
+|  FLASH_BIN_SIZE : 0x2b000                      |
+|  FLASH_NEED_SIZE : 0x3f000                     |
+|  FLASH_REAL_SIZE : UNLIMITED                   |
+|  VM_REAL_SIZE : 0x12000                        |
+|  VM_START_ADDR : 0x2b000                       |
+|  VM_END_ADDR : 0x3d000                         |
+|  EXIF_RESERVED_SIZE : 0x1000                   |
+|  EXIF_RESERVED_START : 0x3d000                 |
+|  EXIF_RESERVED_END : 0x3e000                   |
+|  BTIF_RESERVED_SIZE : 0x1000                   |
+|  BTIF_RESERVED_START : 0x3e000                 |
+|  BTIF_RESERVED_END : 0x3f000                   |
+|  LAVE_SIZE : 0x10000                           |
+|  ENTRY_ADDR : 0x1e00120                        |
+|  ERASE MODE : NONE                             |
+|  UBOOT VERSION : 1970-01-01 08:00:00           |
+--------------------------------------------------
+ISDdownload
+重新生成FW文件成功，文件保存在：
+jl_isd.fw
+
+重新生成FW文件成功，文件保存在：
+jl_isd.fw
+
+生成UFW文件 jl_isd.ufw 成功
+[build.sh] Build succeeded. Artifacts:
+-rwxr-xr-x@ 1 cxl  staff   2.0M Dec  9 09:46 /private/tmp/rider-core-030.X93WxO/cpu/bd19/tools/sdk.elf
+-rw-r--r--@ 1 cxl  staff   156K Dec  9 09:46 /private/tmp/rider-core-030.X93WxO/cpu/bd19/tools/app.bin
+-rw-r--r--@ 1 cxl  staff   172K Dec  9 09:46 /private/tmp/rider-core-030.X93WxO/cpu/bd19/tools/download/data_trans/jl_isd.bin
+-rw-r--r--@ 1 cxl  staff   394K Dec  9 09:46 /private/tmp/rider-core-030.X93WxO/cpu/bd19/tools/download/data_trans/jl_isd.fw
+-rw-r--r--@ 1 cxl  staff   394K Dec  9 09:46 /private/tmp/rider-core-030.X93WxO/cpu/bd19/tools/download/data_trans/update.ufw

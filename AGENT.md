@@ -46,9 +46,13 @@ Rider CoreTemp 的产品协议、温度算法、PB7 传感器适配和 AC632N �
 
 AC632N 开发板的 J12 是独立的 LED/按键接口，默认跳线映射由 `apps/rider_core_temp/board/bd19/board_ac632n_rider_cfg.h` 声明；PB7 永远归 M601 1-Wire，PA0 永远归 UART0 TX。修改 J12 映射时必须同步模块 README，并确认低功耗 GPIO 清理不会释放诊断端口。
 
-Rider CoreTemp 的电源手势属于应用产品逻辑，保留在 `apps/rider_core_temp/modules/power/rider_power_key.c`；`board/bd19` 只提供 PB3 当前电平、PB3 唤醒结果、GPIO 初始化和 `wk_param.port[1]` 映射。PB3 为低电平有效并使用下降沿唤醒，PB5 为高电平点亮的电源指示灯；`modules/diag/rider_board_diag.c` 通过明确的申请/释放接口仲裁 PB5，电源反馈期间诊断定时器不得覆盖它，释放后恢复温度显示。PB6/PB4、PB0/PB1 的 J12 诊断职责、PB7 的 M601 1-Wire 和 PA0 的 UART0 TX 不得因参考其他硬件文档而重新映射。附加 AB202X 文档只可作为行为及时序参考，不是本项目的板级硬件真相源。
+Rider 的两条 Peripheral 链路共享静态 GATT profile，各自管理订阅、发送与控制点应答。`modules/temp/rider_heart_rate.c` 管理心率来源、接收时间和所属连接，Core V2 估算器在皮温采样时读取新鲜心率，按有效分钟更新。任何公开核心估值均须通过可信佩戴、有效心率和模型就绪检查。
+
+Rider CoreTemp 的电源手势由 `apps/rider_core_temp/modules/power/rider_power_key.c` 管理。穿戴板使用 PA1 低有效电源键和 `wk_param.port[1]` 下降沿唤醒，PA7 红灯由电源手势与 BLE 状态共享。电源提示期间诊断模块须让出 PA7，PA8 温度灯独立显示状态。旧 DevKit 的 PB3/PB5 映射仅用于旧板。板级引脚以 `board_ac632n_rider_cfg.h` 为准，PB7 的 M601 1-Wire 和 PA0 的 UART0 TX 保持独占。
 
 Rider 产品固件版本的唯一真相源是 `apps/rider_core_temp/include/rider_core_temp.h` 中的 `RIDER_CORE_TEMP_FIRMWARE_VERSION`，格式必须为 SemVer。任何包含 Rider 固件源码、板级配置或固件构建配置的推送，必须在推送前递增该版本（至少递增 patch，或按变更语义提升 minor/major），且不得复用已经烧录过的版本号；启动串口日志和 BLE Device Information `0x2A26` 必须直接引用该宏，不得复制独立版本常量。版本变化必须同步 Rider 模块说明、调试说明和算法记录。
+
+Rider CoreTemp 产品 PCB 的蓝牙天线（ANT1）必须使用顺络 SLDA31-2R450G-S2TF（立创料号 C6807751）。后续原理图、PCB、BOM 和采购清单均以该料号为准。当前打样板为 `PCB v0.0.3-SL`，详见 [Rider CoreTemp 硬件说明](apps/rider_core_temp/hardware/README.md)。
 
 ## 代码复用与注释
 

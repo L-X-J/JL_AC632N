@@ -11,11 +11,6 @@ class TempChart extends StatelessWidget {
 
   final List<TempSample> samples;
 
-  // Soft semantics + line-style differentiation (not neon-only).
-  static const _rawColor = Color(0xFF8E8E93); // grey, thin solid
-  static const _skinColor = Color(0xFF007AFF); // system blue, medium solid
-  static const _coreColor = Color(0xFF34C759); // soft green, thicker / dashed
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -65,8 +60,16 @@ class TempChart extends StatelessWidget {
     consider(skin);
     consider(core);
     final pad = ((maxY - minY) * 0.15).clamp(0.2, 1.0);
-    minY = (minY - pad).clamp(30.0, 45.0);
-    maxY = (maxY + pad).clamp(30.0, 45.0);
+    minY -= pad;
+    maxY += pad;
+    final range = maxY - minY;
+    final step = range < 2
+        ? 0.5
+        : range < 6
+        ? 1.0
+        : range < 20
+        ? 4.0
+        : 10.0;
 
     final hasData = samples.any((s) => s.hasAnyTemp);
 
@@ -75,11 +78,20 @@ class TempChart extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.only(left: 4, bottom: 8),
-          child: Text('温度', style: theme.textTheme.titleMedium),
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 12,
+            children: [
+              Text('温度趋势', style: theme.textTheme.titleMedium),
+              Text('最近 5 分钟  ·  °C', style: theme.textTheme.bodySmall),
+            ],
+          ),
         ),
         Container(
           decoration: BoxDecoration(
-            color: cardBackground(context),
+            color: theme.colorScheme.surface,
+            border: Border.all(color: theme.colorScheme.outlineVariant),
             borderRadius: BorderRadius.circular(AppTokens.cardRadius),
           ),
           padding: const EdgeInsets.fromLTRB(8, 12, 12, 12),
@@ -92,10 +104,7 @@ class TempChart extends StatelessWidget {
                 height: 240,
                 child: !hasData
                     ? Center(
-                        child: Text(
-                          '暂无数据',
-                          style: theme.textTheme.bodyMedium,
-                        ),
+                        child: Text('暂无数据', style: theme.textTheme.bodyMedium),
                       )
                     : LineChart(
                         LineChartData(
@@ -107,7 +116,7 @@ class TempChart extends StatelessWidget {
                           gridData: FlGridData(
                             show: true,
                             drawVerticalLine: false,
-                            horizontalInterval: 0.5,
+                            horizontalInterval: step,
                             getDrawingHorizontalLine: (v) => FlLine(
                               color: Theme.of(context).dividerColor,
                               strokeWidth: 1,
@@ -125,7 +134,7 @@ class TempChart extends StatelessWidget {
                               sideTitles: SideTitles(
                                 showTitles: true,
                                 reservedSize: 40,
-                                interval: 0.5,
+                                interval: step,
                                 getTitlesWidget: (v, _) => Text(
                                   v.toStringAsFixed(1),
                                   style: TextStyle(
@@ -141,11 +150,11 @@ class TempChart extends StatelessWidget {
                                 reservedSize: 22,
                                 interval: maxX / 5,
                                 getTitlesWidget: (v, _) {
-                                  final sec = (v / 1000).round();
-                                  final m = sec ~/ 60;
-                                  final s = sec % 60;
-                                  final label =
-                                      '${m.toString()}:${s.toString().padLeft(2, "0")}';
+                                  final minutesAgo = ((maxX - v) / 60000)
+                                      .round();
+                                  final label = minutesAgo == 0
+                                      ? '末次'
+                                      : '−${minutesAgo}m';
                                   return Text(
                                     label,
                                     style: TextStyle(
@@ -176,24 +185,25 @@ class TempChart extends StatelessWidget {
                           lineBarsData: [
                             _bar(
                               raw,
-                              _rawColor,
+                              theme.colorScheme.outline,
                               width: 1.0,
                               dashed: false,
                             ),
                             _bar(
                               skin,
-                              _skinColor,
+                              theme.colorScheme.primary,
                               width: 2.0,
                               dashed: false,
                             ),
                             _bar(
                               core,
-                              _coreColor,
+                              theme.colorScheme.tertiary,
                               width: 2.5,
                               dashed: true,
                             ),
                           ],
                         ),
+                        duration: Duration.zero,
                       ),
               ),
               if (samples.isNotEmpty)
@@ -213,10 +223,11 @@ class TempChart extends StatelessWidget {
 
   String _latestLine(TempSample s) {
     String f(double? v) => v == null ? '—' : '${v.toStringAsFixed(2)}℃';
-    return '最新  原始传感器 ${f(s.sensorRaw)}  ·  滤波皮温 ${f(s.skinFiltered)}  ·  核心 ${f(s.core)}';
+    return '末次记录  原始传感器 ${f(s.sensorRaw)}  ·  滤波皮温 ${f(s.skinFiltered)}  ·  核心 ${f(s.core)}';
   }
 
   Widget _legend(BuildContext context) {
+    final theme = Theme.of(context);
     Widget item({
       required Color color,
       required String label,
@@ -254,20 +265,20 @@ class TempChart extends StatelessWidget {
       child: Wrap(
         children: [
           item(
-            color: _rawColor,
+            color: theme.colorScheme.outline,
             label: '原始传感器',
             width: 1.0,
             dashed: false,
           ),
           item(
-            color: _skinColor,
+            color: theme.colorScheme.primary,
             label: '滤波皮温',
             width: 2.0,
             dashed: false,
           ),
           item(
-            color: _coreColor,
-            label: '核心',
+            color: theme.colorScheme.tertiary,
+            label: '核心估算',
             width: 2.5,
             dashed: true,
           ),

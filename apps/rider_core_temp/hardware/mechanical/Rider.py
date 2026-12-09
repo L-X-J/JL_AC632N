@@ -2,6 +2,7 @@
 from functools import lru_cache
 from pathlib import Path
 from math import acos, tan
+from zipfile import ZipFile, ZIP_DEFLATED
 
 from build123d import (Align, Axis, Box, Color, Compound, Cylinder, Pos, RectangleRounded,
                        Circle, Edge, Plane, Vector, Wire, Rot, sweep, export_step, export_stl, extrude, fillet, loft)
@@ -12,8 +13,10 @@ FLOOR, SEAM, ROOF, TOP = 1.55, 8.75, 10.10, 11.65
 PCB_BOTTOM, PCB_THICKNESS = 6.05, 1.584
 CLIP_Y, SCREW_X = -1.75, 17.25
 PROBE = (-12.35, -6.50)
+CONTACT_TIP_D, CONTACT_FLANGE_D = 5.50, 8.00
+CONTACT_SEAT_Z, CONTACT_BOND = .75, .05
+CONTACT_SKIN_Z, CONTACT_FPC_Z = -.30, 1.60
 KEY = (945 * .0254 - 13.5, 663 * .0254 - 11.028)
-LENS = (0.99, -7.65)
 PRINT_PARTS = ('Skin-shell', 'Control-lid', 'Strap-bridge')
 MID_BASE = (Align.CENTER, Align.CENTER, Align.MIN)
 
@@ -55,11 +58,10 @@ def shell():
                    section(WIDTH-3.2, HEIGHT-3.2, CORNER-1.6, bevel_height+.4)], ruled=True)
     cavity += round_box(0, 0, bevel_height+.4, WIDTH-3.2, HEIGHT-3.2, CORNER-1.6, SEAM)
     solid -= cavity
-    # The stepped contact raises the sensing face to the flat FPC bed.
+    # Insert the flange from inside. Only the smaller tip passes through the skin face.
     px, py = PROBE
-    solid -= pin(px, py, -1, 8.8, 1.5)
-    solid -= pin(px, py, .49, 6.20, 2)
-    # Shallow tail recess starts beyond the outside counterbore; the annular land stays intact.
+    solid -= pin(px, py, -1, CONTACT_TIP_D + .70, FLOOR + 1)
+    # The tail recess starts beyond the flange pocket to preserve the annular bond land.
     solid -= round_box(px+15.90,py,1.26,21.5,2.75,.80,1.0)
     solid -= round_box(px+23.70,py,1.26,6.10,5.20,.8,1.0)
     for side in (-1, 1):
@@ -75,6 +77,8 @@ def shell():
         for x in board_seats(side):
             solid += block(x, side*10.42, 4.96, 3.0, 3.40, PCB_BOTTOM-4.96)
             solid += block(x, side*10.47, PCB_BOTTOM-.05, 3.0, 1.24, 1.45)
+    # Carry the pocket up past the PCB ledge so the flange drops straight onto the seat.
+    solid -= pin(px, py, CONTACT_SEAT_Z, CONTACT_FLANGE_D + .80, SEAM)
     return (solid & exterior).clean()
 
 
@@ -102,9 +106,6 @@ def lid():
         top -= pin(side*SCREW_X, CLIP_Y, 7.5, 2.45, 5)
     top -= pin(*KEY, 9.7, 3.55, 3)
     top -= pin(*KEY, 11.16, 7.5, 1.0)
-    top += round_box(*LENS, 9.55, 7.9, 5.55, 2.5, .65)
-    top -= round_box(*LENS, 9.4, 5.35, 3.08, 1.38, 3)
-    top -= round_box(*LENS, 10.77, 6.8, 4.5, 1.95, 1.2)
     return top.clean()
 
 
@@ -182,11 +183,12 @@ def named(part, name, rgb):
 @lru_cache
 def product():
     parts = dict(zip(PRINT_PARTS, [shell(), lid(), clip()]))
-    parts['Contact-disc'] = soften_face(pin(*PROBE, -.30, 8.0, .8), False, .22) + pin(*PROBE,.49,5.50,1.11)
+    flange_z = CONTACT_SEAT_Z + CONTACT_BOND
+    tip = pin(*PROBE, CONTACT_SKIN_Z, CONTACT_TIP_D, flange_z - CONTACT_SKIN_Z)
+    flange = pin(*PROBE, flange_z, CONTACT_FLANGE_D, CONTACT_FPC_Z - flange_z)
+    parts['Contact-disc'] = soften_face(tip, False, .22) + flange
     # Silicone flange is bonded in its counterbore. Trim plunger against the assembled SW1.
     parts['Key-membrane'] = pin(*KEY, 11.21, 7.15, .52) + pin(*KEY, 9.97, 2.35, 1.26)
-    lens = round_box(*LENS, 10.82, 6.10, 3.8, 1.70, .86)
-    parts['Indicator-lens'] = lens + round_box(*LENS, 9.04, 4.75, 2.48, 1.1, 1.83)
     # Keep the metal battery envelope away from the antenna corner. The cell is taped to the floor.
     parts['Protected-cell-envelope'] = round_box(3.05, 1.90, 1.75, 19.5, 12.4, .9, 3.5)
     # GT-M601 drawing: 28 mm overall; copper contact on the underside, chip on top.
@@ -203,7 +205,7 @@ def product():
         cross = block(x,y,15.53,2.1,.52,.75) + block(x,y,15.53,.52,2.1,.75)
         parts['Screw-'+('L' if side < 0 else 'R')] = screw - cross
     palette = [(0.16,.19,.20),(.23,.28,.28),(.13,.39,.37),(.73,.75,.73),
-               (.10,.15,.16),(.57,.81,.79),(.57,.59,.60),(.82,.40,.08),(.04,.29,.2),
+               (.10,.15,.16),(.57,.59,.60),(.82,.40,.08),(.04,.29,.2),
                (.23,.23,.24),(.34,.37,.37),(.34,.37,.37)]
     result = {k:named(v,k,c) for (k,v),c in zip(parts.items(),palette,strict=True)}
     plug = block(8.725,-6.00,7.834,2.6,3.8,1.20)
@@ -222,7 +224,6 @@ def product():
 def export_populated_assembly():
     """Store the detailed supplier solids in assembled position for mechanical CAD handoff."""
     from tempfile import TemporaryDirectory
-    from zipfile import ZipFile, ZIP_DEFLATED
     from build123d import import_step
 
     electronics = import_step(ROOT/'Populated-PCBA.step').moved(Pos(0, 0, PCB_BOTTOM))
@@ -251,15 +252,10 @@ if __name__ == '__main__':
         export_stl(part, out/(name+'.stl'), tolerance=.025, angular_tolerance=.12)
         export_step(part, out/(name+'.step'))
 
-    # Two guides share a sacrificial carrier, cut only where tabs meet the flange.
-    lens = product()['Indicator-lens'].moved(Pos(-LENS[0], -LENS[1], -9.04))
-    runner = round_box(0, -4.45, 1.33, 17, 2.0, .8, 1.31)
-    for x in (-5, 5):
-        runner += block(x, -2.7, 1.78, 1.1, 2.36, .86) + lens.moved(Pos(x, 0, 0))
-    runner = runner.clean()
-    assert len(runner.solids()) == 1 and runner.is_valid
-    export_stl(runner, out/'Clear-lenses.stl', tolerance=.025, angular_tolerance=.12)
-    export_step(runner, out/'Clear-lenses.step')
+    with ZipFile(ROOT.parent/'Rider-JLC3DP-STL.zip', 'w', ZIP_DEFLATED) as archive:
+        for name in PRINT_PARTS:
+            archive.write(out/(name+'.stl'), f'MJF-PA12/{name}.stl')
+
     for name in ('Contact-disc','Key-membrane'):
         part = product()[name]
         export_step(part.moved(Pos(0,0,-part.bounding_box().min.Z)),ROOT/(name+'.step'))

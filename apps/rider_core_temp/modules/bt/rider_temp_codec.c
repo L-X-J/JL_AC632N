@@ -1,49 +1,91 @@
 #include "rider_temp_codec.h"
 
-/** Encode the variable-length CORE notification frame. */
+uint8_t rider_decode_core_control_point(const uint8_t *value, uint16_t length,
+                                        uint8_t *bpm)
+{
+    if (!value || !length || !bpm) {
+        return RIDER_CORE_CP_INVALID_PARAMETER;
+    }
+    if (value[0] != 0x13) {
+        return RIDER_CORE_CP_NOT_SUPPORTED;
+    }
+    if (length == 1) {
+        *bpm = 0; /* Table 15: absent parameter disables external input. */
+    } else if (length == 2 && value[1] != 0) {
+        *bpm = value[1];
+    } else {
+        /* Zero is not a live BPM. Never turn a malformed write into a stop. */
+        return RIDER_CORE_CP_INVALID_PARAMETER;
+    }
+    return RIDER_CORE_CP_SUCCESS;
+}
+
+void rider_encode_core_control_response(uint8_t response[3],
+                                        uint8_t request_opcode, uint8_t result)
+{
+    response[0] = 0x80;
+    response[1] = request_opcode;
+    response[2] = result;
+}
+
+static uint8_t rider_core_measurement_quality(
+    const rider_temperature_snapshot_t *snapshot)
+{
+    uint8_t quality = snapshot ? snapshot->quality : RIDER_TEMP_QUALITY_NA;
+
+    if (quality > RIDER_TEMP_QUALITY_EXCELLENT) {
+        return RIDER_TEMP_QUALITY_NA; /* Includes reserved values. */
+    }
+    /* Table 15 calls for lower quality after >15s at one BPM. Rider
+     * reduces it by one grade while fresh updates continue to arrive. */
+    if (quality && snapshot->heart_rate_valid && snapshot->heart_rate_constant) {
+        --quality;
+    }
+    return quality;
+}
+
+uint8_t rider_core_data_quality_for_recording(
+    const rider_temperature_snapshot_t *snapshot)
+{
+    return rider_core_measurement_quality(snapshot) +
+           (snapshot && snapshot->heart_rate_used ? 16 : 0);
+}
+
 uint16_t rider_encode_core_temperature_frame(
     uint8_t *frame, uint16_t frame_size, int16_t core_centi,
     const rider_temperature_snapshot_t *snapshot)
 {
-    int16_t skin = 0x7fff;
     uint8_t flags = 0x04; /* Quality & State is present; core is mandatory. */
-    uint8_t quality_state = snapshot ? (snapshot->quality & 0x0f) : 0x07;
+    uint8_t quality_state = rider_core_measurement_quality(snapshot);
+    uint16_t required = 4;
     uint16_t length = 0;
 
-    if (!frame || frame_size < 4) {
-        return 0;
-    }
-
-    /* BLE Quality & State reports HR signal reception (0x10/0x20). Whether
-     * Core V1 actually used that signal is model metadata logged separately. */
-    quality_state |= 0x10;
     if (snapshot && snapshot->skin_valid) {
         flags |= 0x01;
-        skin = snapshot->skin_temperature_centi;
+        required += 2;
     }
-    if (snapshot && snapshot->heart_rate_valid) {
+    /* Table 4 encodes reception independently of model use. */
+    if (snapshot && snapshot->heart_rate_valid && snapshot->heart_rate) {
         flags |= 0x10;
-        quality_state = (quality_state & (uint8_t)~0x30) | 0x20;
+        quality_state |= 0x20;
+        ++required;
+    } else {
+        quality_state |= 0x10;
+    }
+    if (!frame || frame_size < required) {
+        return 0;
     }
 
     frame[length++] = flags;
     frame[length++] = (uint8_t)core_centi;
     frame[length++] = (uint8_t)((uint16_t)core_centi >> 8);
     if (flags & 0x01) {
-        if (frame_size < length + 2) {
-            return 0;
-        }
+        int16_t skin = snapshot->skin_temperature_centi;
         frame[length++] = (uint8_t)skin;
         frame[length++] = (uint8_t)((uint16_t)skin >> 8);
     }
-    if (frame_size < length + 1) {
-        return 0;
-    }
     frame[length++] = quality_state;
     if (flags & 0x10) {
-        if (frame_size < length + 1) {
-            return 0;
-        }
         frame[length++] = snapshot->heart_rate;
     }
     return length;

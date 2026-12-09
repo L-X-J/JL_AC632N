@@ -59,3 +59,13 @@ Symptom: The firmware prints no Rider application logs and appears to power off 
 Cause: `get_wakeup_source()` may retain the PB3 wakeup bit after the key has already been released. Treating that bit alone as an active power-on gesture sends `app_main()` down the soft-poweroff path before `start_app()`.
 
 Resolution: The startup gate requires both the wakeup bit and a live low PB3 level before enforcing the two-second hold. A released PB3 with a stale wakeup bit follows the normal startup prompt. The UART-only isolation path has been removed after PA0 was verified with a compatible TTL adapter; normal BLE startup is restored and `RIDER_POWER_KEY_ENABLE=1` is enabled for hardware testing.
+
+## M601 CRC failures can lock to the BLE debug cadence
+
+Symptom: While the Flutter debug characteristic is notifying every 200 ms, M601 samples can show a repeating valid / CRC-error pattern. The UI may also show sensor status `OK` beside temperature state `NOT_WORN`; these are separate fields, not two transport results.
+
+Cause: The bit-banged 1-Wire implementation previously reopened interrupts after each individual bit sample. A periodic BLE interrupt could therefore split the eight slots of one scratchpad byte at a stable phase. The reset-low pulse was also interruptible before the presence sample.
+
+Resolution: From firmware `0.1.16`, keep the reset-low/presence window and each complete 1-Wire byte inside bounded IRQ critical sections. Restore interrupts between bytes, and retain one scratchpad reread after CRC failure.
+
+Important: This is the strongest code-level explanation for a phase-locked pattern, but it still needs board confirmation. After flashing, observe at least 60 consecutive `M601 read` sequences while the debug App is connected. If CRC failures remain, retain the nine raw bytes and check PB7 external pull-up, wiring length, supply integrity, and the undocumented vendor CRC definition.

@@ -6,6 +6,8 @@
 
 设备名固定为 `ICXL-RTemp`，只启用 BLE 外设角色：经典蓝牙、SPP、BLE Client、USB、音频、充电和演示按键逻辑均关闭。为兼容标准体温码表和 DURA/COROS，主广播同时包含 Flags、Core 128-bit Service UUID 和 Health Thermometer `0x1809`；主动扫描响应包含 `0x1809`、完整设备名和有效时的 Manufacturer Data。码表作为 BLE Central 会在扫描后自动连接、发现其支持的 GATT UUID，并按标准流程读取/打开 CCCD；固件不要求用户手工操作。CORE-aware 码表可从 `0x2101` 一次取得 Skin 与 Core，标准-only 码表可从 `0x1809/0x2A1C` 取得 Core。连接阶段必须按 GATT UUID 发现服务，不依赖广播名称或服务序号。CORE 的公开 GATT 特征安全权限为 None；Security Manager 只被动响应 Central 发起的无输入/无输出 Just Works，不主动发起配对、不要求 PIN 或人工确认。
 
+[DURA 心率接入、协议映射与真机验收](docs/BLE_PROTOCOL.md#dura-心率接入)。在既有 VERTIX 2S → DURA 心率链路上，DURA 经控制点写入 Rider。手机可同时连接并订阅原调试特征。
+
 ## 目录结构
 
 ```text
@@ -18,7 +20,7 @@ apps/rider_core_temp/
   modules/power/                     电源键与指示灯状态机
   modules/main/                      温度采样调度与应用编排
   modules/system/                    产品身份和用户配置钩子
-  modules/temp/                      PB7/M601 1-Wire 驱动、滤波与快照转换
+  modules/temp/                      PB7/M601 采集、滤波、外部心率管理和核心温度估算
   board/bd19/                        AC632N 板级配置和启动适配
   config/                            SDK 库配置入口
   docs/BLE_PROTOCOL.md               App/Central BLE 协议交接
@@ -27,13 +29,13 @@ apps/rider_core_temp/
 
 ## 穿戴板打样
 
-硬件 v0.0.2 配备一个电源键、板载陶瓷天线和贴肤式 M601 探头。贴片前请核对 D4 的双向低电容 TVS 选型。[硬件与装配说明](hardware/README.md)
+当前打样版为 v0.0.3-SL。紧凑板保留电源键、顺络 C6807751 陶瓷天线和贴肤式 M601 探头，侧面 USB-C 可直接为 28 mAh 电池充电。[硬件说明](hardware/README.md)
 
 | 用途 | 文件 |
 |---|---|
-| PCB 打板与贴片 | [嘉立创 EDA 工程](hardware/eda/Rider%20CoreTemp.eprj3) · [Gerber](hardware/Rider-Gerber.zip) · [BOM](hardware/Rider-BOM.xlsx) · [贴片坐标](hardware/Rider-CPL.csv) |
-| 外壳打样 | [3D 打印清单](hardware/Rider-JLC3DP-list.csv) · [STL 文件包](hardware/Rider-JLC3DP-STL.zip) |
-| 装配核对 | [实装 PCB STEP](hardware/mechanical/Populated-PCBA.step) · [整机 STEP](hardware/mechanical/Rider-populated-STEP.zip) · [装配视频](hardware/render/Rider-assembly.mp4) |
+| PCB 打板与贴片 | ANT1 必须使用顺络 C6807751。打开 `PCB v0.0.3-SL` 导出 Gerber、BOM 和贴片坐标。[嘉立创 EDA 主工程](hardware/eda/Rider%20CoreTemp.eprj3) |
+| v0.0.3 外壳打样 | [外壳打印包](hardware/mechanical/v0.0.3/Rider-v0.0.3-print.zip) · [装配图集（PDF）](hardware/mechanical/v0.0.3/Rider-CoreTemp-v0.0.3-装配图集.pdf) · [M601 铜片贴肤装配说明](hardware/README.md#v003-紧凑充电版) |
+| 旧版打样与采购记录 | [v0.0.2 硬件资料](hardware/README.md#v002-打样与装配记录) |
 
 ## 新板脚位（产品已定）
 
@@ -44,7 +46,7 @@ apps/rider_core_temp/
 | 温感 M601/GTM601 | **PB7** | 与旧板相同，1-Wire 独占 |
 | SW1 / KEY1（唯一电源键） | **PA1** | 承接旧 PB3；`wk_param.port[1]` 同步 |
 | 红灯 / 电源指示 | **PA7** | 诊断红灯与电源灯同脚，继续电源仲裁 |
-| 蓝灯 | **PA8** | 传感器/温度诊断（无独立绿灯） |
+| 温度灯（本机实装绿色） | **PA8** | 传感器/温度诊断，板级配置名为 BLUE |
 | 调试 UART0 TX | **PA0** | 芯片夹调试输出，115200 8N1 |
 | USB DP/DN | 不改 | 保持关闭配置下的原有处理 |
 
@@ -57,7 +59,7 @@ PB7(IO_PORTB_07)
   -> m601_1wire.c: reset / CONVERT T / READ SCRATCHPAD
   -> rider_temp_filter.c: 中值/EWMA、斜率、接触资格和可信皮温
   -> rider_core_estimator.c: Sensor / Trusted Skin / Experimental Core 三条时间线
-       -> 30 秒可信皮温门控 -> 5 分钟历史特征 -> Core V1 Q8 估算
+       -> 可信贴肤 + DURA 新鲜心率 -> 分钟心率观测 -> Core V2 递推估算
   -> core_temp_gatt.c + rider_temp_codec.c: CORE/HTS 帧、广播和通知
   -> BLE Central
 
@@ -73,9 +75,11 @@ KEY1=PA1（低电平有效，内部上拉；旧板为 PB3）
 
 应用启动后先清空传感器/估算器状态，再初始化 BLE common 和静态 GATT profile，避免重启时用上一会话快照构造广播；随后维持温度调度。M601 每个采样周期先发 `0xCC 0x44`，等待 15 ms，再发 `0xCC 0xBE` 读取 9 字节 scratchpad。一次转换或读取失败只发布无效快照，不阻塞 BLE 任务。
 
-## AC632N 开发板初步诊断
+M601 软件 1-Wire 以“单字节”为中断临界区：一个字节的 8 个时隙连续完成，字节边界恢复中断供 BLE 调度。这样避免 200 ms 调试通知或其他 BLE 中断固定相位插入字节内部并造成周期性 CRC，同时避免一次关闭中断覆盖完整 9 字节读帧。CRC 失败后的 scratchpad 重读仍保留。
 
-开发板资料为 `doc/datasheet/AC632N/AC632N开发板/AC632_DevKitBoard V2.0原理图.pdf`；完整板卡和 J12 位置见 [AC632_DevKitBoard V2.0 板卡说明](../../doc/datasheet/AC632N/AC632N开发板/AC632_DevKitBoard_V2.0_板卡说明.md)。原理图中的 J12 是 LED/按键接口，不是已经连接到 AC632N 的固定 GPIO；烧录前必须按下表插跳线。下面以 MCU 排针 J1 为例，J3 上具有相同名称的 GPIO 也可以使用。
+## 旧 AC632N 开发板 J12 跳线参考
+
+开发板资料为 `doc/datasheet/AC632N/AC632N开发板/AC632_DevKitBoard V2.0原理图.pdf`；完整板卡和 J12 位置见 [AC632_DevKitBoard V2.0 板卡说明](../../doc/datasheet/AC632N/AC632N开发板/AC632_DevKitBoard_V2.0_板卡说明.md)。原理图中的 J12 是 LED/按键接口，不是已经连接到 AC632N 的固定 GPIO；仅在使用旧 DevKit GPIO 映射的固件时按下表插跳线。下面以 MCU 排针 J1 为例，J3 上具有相同名称的 GPIO 也可以使用。
 
 | J12 脚位 | 信号 | 默认 MCU 映射 | J1 示例脚位 |
 |---:|---|---|---:|
@@ -88,47 +92,25 @@ KEY1=PA1（低电平有效，内部上拉；旧板为 PB3）
 
 按键为低电平有效，固件开启内部上拉；LED 由 GPIO 高电平点亮。默认映射刻意避开 PB7（M601 1-Wire）和 PA0（UART0 TX），不要把 J12 任一信号接到 PB7，也不要占用 PA0。若跳线改接其他 GPIO，只修改 `board/bd19/board_ac632n_rider_cfg.h` 中的 `RIDER_BOARD_DIAG_*_PORT` 宏，并重新烧录。
 
-PB3/PB5 属于产品电源接口；若生产板需要变更这两个端口，必须同时修改 `RIDER_BOARD_POWER_KEY_*`、`RIDER_BOARD_POWER_LED_PORT` 和 `wk_param.port[1]` 的板级契约，并重新核对低功耗 GPIO 保护。不要用 J12 诊断宏单独覆盖电源映射。
+PB3/PB5 是旧 DevKit 映射的电源接口。若需要变更电源 GPIO，必须同时修改 `RIDER_BOARD_POWER_KEY_*`、`RIDER_BOARD_POWER_LED_PORT` 和 `wk_param.port[1]` 的板级契约，并重新核对低功耗 GPIO 保护。不要用 J12 诊断宏单独覆盖电源映射。
 
-如果实物没有装配 J12 但能找到 LED2 信号焊盘，可直接使用当前固件的既有映射：`PB6 -> LED2` 会让物理绿灯显示逻辑 LED1 的 BLE 状态，`PB5 -> LED2` 会让它显示逻辑 LED2 的 M601 状态。LED2 的 `510R` 限流电阻必须保留；不要把 PB7 或 PA0 接到 LED。具体替代接法和单灯配置见 [AC632_DevKitBoard V2.0 板卡说明](../../doc/datasheet/AC632N/AC632N开发板/AC632_DevKitBoard_V2.0_板卡说明.md)。
+如果实物没有装配 J12 但能找到 LED2 信号焊盘，使用旧 DevKit 映射时，`PB6 -> LED2` 会让物理绿灯显示逻辑 LED1 的 BLE 状态，`PB5 -> LED2` 会让它显示逻辑 LED2 的 M601 状态。LED2 的 `510R` 限流电阻必须保留；不要把 PB7 或 PA0 接到 LED。具体替代接法和单灯配置见 [AC632_DevKitBoard V2.0 板卡说明](../../doc/datasheet/AC632N/AC632N开发板/AC632_DevKitBoard_V2.0_板卡说明.md)。
 
-LED 行为如下：
+## 两盏状态灯与电源键
 
-| 指示灯 | 含义 |
+当前穿戴板的红灯接 PA7，第二盏温度灯接 PA8。板级配置将 PA8 称为 BLUE，装配为绿灯时它显示同一套温度状态。旧 DevKit 的 J12 跳线不能直接套用在穿戴板上。
+
+| 状态 | 表现 |
 |---|---|
-| LED1 红 | BLE 未启动熄灭；广播时慢闪；连接后常亮 |
-| LED2 绿（PB5） | 电源开机提示、运行按键反馈和关机快闪优先；空闲时显示接触/Core 状态，未检测到器件时快闪 |
-| LED3 蓝 | CRC 错误慢闪；物理范围/未佩戴双脉冲；IOKey2 打印状态时短暂闪烁 |
+| BLE 正在广播并等待第一条连接 | 红灯亮 500 ms、灭 500 ms |
+| 从零连接变为至少一条连接 | 红灯快闪三下后熄灭。已有一条连接时，第二台设备加入不重播 |
+| 接触有效，正在等待心率或预热 | 温度灯沿用亮 500 ms、灭 500 ms 的诊断节奏 |
+| 皮温有效且核心估算进入 `READY` | 温度灯快闪三下后熄灭。失效后重新就绪才会再闪 |
+| 温度传感器故障 | 未检测到 M601 时亮 200 ms、灭 200 ms。CRC 错误时亮 500 ms、灭 500 ms。超量程或未佩戴时每秒短闪两下 |
 
-IOKey1 按下会依次点亮三色灯完成约 1.2 秒自检；IOKey2 按下会输出一次 BLE/温度快照，不改变 BLE 协议状态。未接跳线的按键应保持释放状态。
+三闪提示先留出 100 ms 暗相，再以亮 100 ms、灭 100 ms 为一拍。两盏灯独立显示。两灯都熄灭可以表示已连接、估算正常且提示结束，详见[脚位与验证](docs/BOARD_PINOUT.md)。
 
-## 电源键与指示灯（新板 KEY1=PA1，红灯=PA7）
-
-> 旧文档曾写 PB3/PB5；代码宏已迁到 PA1/PA7，详见 [BOARD_PINOUT.md](docs/BOARD_PINOUT.md)。
-
-Rider 的 PB3/PB5 是产品电源接口，不是从附加 AB202X 文档复制的硬件映射。PB3 由外部按键接地，按下为低电平；板级代码开启内部上拉，并把它登记为 BD19 `wk_param.port[1]` 的下降沿唤醒源。PB5 为高电平点亮，当前也对应 J12 的 LED2，因此温度诊断仍可使用同一物理灯，但必须经过电源状态机的仲裁。
-
-| 信号 | MCU 端口 | 所有权和行为 |
-|---|---|---|
-| Rider 电源按键 | PB3 | 低电平有效；关机时下降沿唤醒，运行时由 `modules/power/rider_power_key.c` 每 5 ms 扫描 |
-| Rider 电源指示灯 | PB5 | 高电平点亮；开机提示、按键反馈和关机快闪期间由电源状态机独占 |
-| J12 LED1/LED3 | PB6/PB4 | 继续显示 BLE 或传感器诊断，不受 PB5 电源灯仲裁影响 |
-| J12 IOKey1/IOKey2 | PB0/PB1 | 继续执行 LED 自检和状态输出 |
-| M601 1-Wire | PB7 | 继续由 `modules/temp/m601_1wire.c` 独占，不参与电源逻辑 |
-| UART0 TX | PA0 | 继续输出串口诊断，不参与电源逻辑 |
-
-行为和状态边界如下：
-
-- 关机唤醒后，PB3 必须持续按下 2 秒；不足 2 秒松开时 PB5 保持熄灭并回到软关机。
-- 若 SDK 的唤醒寄存器在复位后仍保留 PB3 标志、但 PB3 实际已经释放，固件按普通上电继续启动，不会被陈旧标志再次关机。
-- 确认开机后 PB5 长亮 2 秒；复位、上电和其他非 PB3 唤醒也执行一次同样的 2 秒开机提示。
-- 触发开机确认的原始长按会被隔离，提示结束前后都不会直接转成关机；只有松开 PB3 后，下一次持续按住 2 秒才会进入关机模式。
-- 运行态短按只在按下期间点亮 PB5，松开后释放覆盖并立即恢复当前温度诊断显示。
-- 运行态持续按住 2 秒后锁定关机模式，PB5 执行 3 次“灭 100 ms、亮 100 ms”，共 6 个阶段；快闪期间按键不能重新点灯或重复触发，随后先停止 BLE/GATT、M601 调度和诊断定时器，再调用 `power_set_soft_poweroff()`。
-
-PB5 的覆盖是临时优先级规则：`rider_board_diag_power_led_claim()` 申请后，诊断定时器仍可更新 PB6/PB4，但不得写 PB5；`rider_board_diag_power_led_release()` 释放后由诊断模块重新渲染温度状态。现有 GATT UUID、帧长度和字段不因按键/指示灯逻辑改变。
-
-该节的行为及时序参考附加 AB202X 文档；附加文档不属于本项目板级配置，不能改变 PB7、PA0 或 J12 的现有映射。
+KEY1（PA1）低电平有效。用按键唤醒时持续按住 2 秒才确认开机，红灯随后亮约 2 秒。运行中短按仅在按住时点亮红灯；长按约 2 秒进入原关机三闪，随后软关机。电源键占用 PA7 期间，BLE 提示暂停，PA8 继续显示温度状态。
 
 ## BLE 服务和句柄
 
@@ -150,11 +132,11 @@ profile 使用 `include/core_temp_profile.h` 中的静态 ATT 数据，所有多
 
 ### 调试快照帧（0x2111）
 
-订阅 `0x0027` 后，固件启动独立的 200 ms 定时器，向 `0x0026` 发送固定 41 字节帧；退订、断开或 GATT 退出会停止定时器。200 ms 是最新快照的发送节拍，不会把 M601 的 1 秒采样任务改成 5 Hz，因此同一秒内可能出现相同 `sequence`。小端字段和偏移如下：
+订阅 `0x0027` 后，发送定时器每 200 ms 向该连接的 `0x0026` 发送固定 41 字节帧。退订或断开即停止向该连接发送，最后一条链路断开时停止定时器。200 ms 是最新快照的发送节拍，不会把 M601 的 1 秒采样任务改成 5 Hz，因此同一秒内可能出现相同 `sequence`。小端字段和偏移如下：
 
 | 偏移 | 长度 | 字段 |
 |---:|---:|---|
-| 0 | 1 | protocol_version，当前为 `1` |
+| 0 | 1 | protocol_version，当前为 `2` |
 | 1 | 1 | flags：Sensor/Contact/Skin/CoreCandidate/PublishedCore/HR/Verified/Stale 位 |
 | 2 | 4 | sequence，uint32 LE |
 | 6 | 2 | sensor_temperature_centi，int16 LE |
@@ -171,7 +153,7 @@ profile 使用 `include/core_temp_profile.h` 中的静态 ATT 数据，所有多
 | 28 | 2 | contact_samples，uint16 LE |
 | 30 | 1 | typical_samples |
 | 31 | 1 | heart_rate |
-| 32..40 | 9 | quality、sensor_status、temperature_state、core_state、freshness、confidence、model_mode、model_version、heart_rate_used |
+| 32..40 | 9 | quality、sensor_status、temperature_state、core_state、m601_bus_flags、m601_fail_phase、m601_fail_streak、model_version、heart_rate_used |
 
 温度字段当前值无效时统一为 `0x7FFF`；`core_estimate_centi` 保留算法候选，`published_core_centi` 由板级 `RIDER_CORE_TEMP_PUBLISH_MODE` 决定，便于记录实验值而不污染兼容 CORE 特征。服务 UUID 不放进现有 31 字节广播，Central 应按设备名连接后按 UUID 发现服务。
 
@@ -183,17 +165,23 @@ profile 使用 `include/core_temp_profile.h` 中的静态 ATT 数据，所有多
 
 当前板级 `board_ac632n_rider_global_build_cfg.h` 将 `CONFIG_APP_OTA_ENABLE` 设为 `1`，双备份仍为 `0`。因此 Rider profile 会编译 RCSP `AE00/AE01/AE02` 服务，并通过 `RCSP_BTMATE_EN`、`RCSP_UPDATE_EN` 打开 BLE OTA 命令路径；单备份模式的 `EXIF` 区域由后处理配置生成。升级前仍需使用兼容的 RCSP OTA 客户端，并在硬件上验证认证、文件信息、分块 ACK、校验和重启流程。Flutter 配套 App 当前不做 RCSP OTA；AE00 通道探测与 E1-E7 传输状态机尚未认证，不会发送固件。
 
-本轮固件的 Firmware Revision 为 `0.1.15`，Core 模型版本为 `1`。产品固件版本的唯一真相源是 `include/rider_core_temp.h` 中的 `RIDER_CORE_TEMP_FIRMWARE_VERSION`。`app_main()` 初始化应用状态、J12 板级诊断并启动 BLE；当前 `RIDER_POWER_KEY_ENABLE=1`，SW1（PA1）电源键会执行两秒开机确认、运行态扫描和长按软关机。串口调试使用 PA0 / 115200，启动日志直接引用同一版本宏。每次人体/骑行实验都应把设备地址、固件版本、模型版本和标定 header 的来源与码表导出文件一起登记；仅凭温度列无法判断数据使用了哪套门控和系数。
+## 0.3.0 骑行核心温度估算
 
-CORE 温度通知的 Core 和 Skin 都是有符号百分之一摄氏度。当前实现把三个阶段分开：原始 Sensor 样本先通过 CRC、物理范围和 `30~45°C` 佩戴保护窗；5 点中值和 EWMA 形成接触温度；连续约 30 秒有效接触后，才把该固定胸带位置的滤波值标记为 Trusted Skin。`32~40°C` 是典型贴肤证据和重新佩戴辅助条件，不是可信皮温捷径，也不是人体核心温度范围。可信皮温建立后，若滤波值持续低于 `31.50°C` 约 60 秒，则锁存为脱落并清空 Skin/Core 资格，防止离体后稳定在 `30.3°C` 一类环境温度时继续上报旧值；重新回到典型贴肤温度后仍须重新完成预热。可信皮温建立后，自定义 CORE 约 1 Hz 附带 Skin，Core 在模型预热阶段明确为 `0x7FFF`。
+产品版本由 `include/rider_core_temp.h` 的 `RIDER_CORE_TEMP_FIRMWARE_VERSION` 定义。当前 Firmware Revision 为 `0.3.0`，诊断帧中的 `model_version` 为 `2`。
 
-当前 AC632N 板级显式选择 `EXPERIMENTAL`。Core V1 保存 5 秒间隔、覆盖约 5 分钟的可信皮温历史，并使用本次佩戴基线、1/5 分钟皮温变化和可选外部心率计算 Q8 实验候选；约 5 分钟历史满足后才进入独立的 `READY` 状态，随后按采样节拍更新 Core。输出超出 `35~42°C` 时整帧 Core 判为无效而不是钳制到边界，每秒变化另受 `0.25°C` 保护。滤波皮温快速下降时，Trusted Skin 和 Core 立即暂停；确认脱落后必须连续 5 个 `32~40°C` 样本且回到脱落前峰值 `0.75°C` 范围内，才开始新的 30 秒可信皮温与 5 分钟 Core 预热。标准 HTS 和广播只承载 Core，不承载 Skin；完成完整骑行 Session 留出验证后才可切换 `STRICT`，`CONTACT_PROXY` 只保留用于旧版本对比。
+| 阶段 | 实际输出 |
+|---|---|
+| 无新鲜心率 | M601 继续采集。贴肤可信时可查看 Skin，Core 为 `0x7FFF` |
+| 首次收到 DURA 心率 | 进入骑行估算流程。须同时有可信皮温和足够的连续心率观测，才发布 Core |
+| 冷启动 | 以 37.1 °C、初始方差 0.01 °C² 建立模型。这是初值，不能当作测量。每个完整分钟用按持续时间加权的平均 BPM 更新一次，累计 10 个有效分钟后才发布 |
+| 已就绪 | 两次模型更新之间可报告最近一次仍有效的估算。CORE 通知约 1 Hz，HTS 约每 10 秒上报 |
+| 心率失效 | 立即撤销 Core 输出，继续采皮温。若此前已就绪、缺口不超过 60 秒且贴肤持续可信，保留模型状态，恢复后必须取得一个新的完整分钟才可重新发布；长中断或重新佩戴需冷启动 |
 
-Quality 低 4 位反映当前皮温信号质量。Quality & State 高半字节按 CORE V2.2 正式取值编码：`0x10` 表示支持心率但当前未接收，`0x20` 表示正在接收；截图资料中“加 16 表示使用心率”按旧版/简化说明记录，不用来覆盖 V2.2 位值。诊断元数据中的 `heart_rate_used` 另行表示本次 Core V1 计算是否实际采用心率，避免把“已收到”和“已参与模型”混为一谈。Control Point 只实现外部心率输入 `0x13`，其他操作返回“不支持”。Core 无效值统一编码为 `0x7FFF`。
+V2 依据 [Buller 等 2013 年的逐分钟心率模型](https://pubmed.ncbi.nlm.nih.gov/23780514/)，采用扩展卡尔曼滤波。未知基线时的初始化参考[同团队 2015 年的研究](https://pubmed.ncbi.nlm.nih.gov/25967760/)。M601 皮温用于确认佩戴并作为独立测量输出。10 分钟预热是 Rider 的工程门槛。接收到心率是本产品约定的骑行触发条件，休息时持续转发的心率也可能触发。当前 `EXPERIMENTAL` 候选尚未用本板、本佩戴位置及骑行者的参考核心温度验证，不能据此保证个人误差或诊断热病。0.2.0 的 V1 皮温模型、旧 Q8 系数及其验证标志只用于历史比较，不能认证 V2。
 
-标准 Health Thermometer 使用 IEEE 11073 FLOAT，分辨率为 `10^-2 °C`；无效值使用 NaN mantissa `0x007FFFFF`。`2A1C` 提供 **Read + Notify**，兼容 DURA 在订阅前主动读取当前值的流程；Temperature Type 由独立的 `2A1D` 读取。CCCD 写响应完成后，固件在 ATT 可发送窗口推送首个可用值。自定义 CORE `0x2101` 在 `SKIN_TRUSTED` 后约 1 Hz 发送：Core V1 `WARMUP` 时带可信 Skin 和无效 Core，`READY` 时同时带可信 Skin 和实验性 Core。HTS 只在 Core `READY` 后按约 10 秒节拍发送。profile 保持 CORE 自定义服务在 HTS 之前，但 Central 必须按 UUID 发现服务和特征，不能依赖句柄或服务序号。当前板级 `EXPERIMENTAL` 和经过验证的 `STRICT` 模式都可附带 Manufacturer Specific Data 的 Core 字段；`SHADOW` 模式省略无效 Core，广播温度单位为千分之一摄氏度。为避免旧式广播数据更新产生的停播/重启窗口，未连接期间只在 Core 可用状态改变时刷新广播；每次断开连接后会在 SDK 自动恢复广播前装入最新温度。平均温度属于码表侧历史统计，未知字段不会被编码为 0 值伪造。算法研究与标定流程见 [`doc/ICXL-CoreTemp-Ride/单M601温度算法研究与验证.md`](../../doc/ICXL-CoreTemp-Ride/单M601温度算法研究与验证.md)。
+`2101` 依 flags 发送有效的皮温、心率等字段，核心无效时发送 `FF 7F`。HTS 的订阅方若已收到有效核心温度，失效时收到一次 IEEE 11073 NaN（成功发送后暂停），读取时也返回 NaN。核心温度及广播不使用皮温替代。BLE Quality & State 的 `0x10/0x20` 反映心率的接收状态；记录用 `core_data_quality` 只在该次有效估算已采用心率时加 16。协议示例、断连操作和检查项见[心率接入说明](docs/BLE_PROTOCOL.md#dura-心率接入)。
 
-Battery Level 始终返回协议规定的 `0-100`。当前板级没有独立 fuel-gauge，固件使用 AC632N `AD_CH_VBAT` 的电压估算：默认 `3.30V=0%`、`4.22V=100%`，阈值位于 `board/bd19/board_ac632n_rider_cfg.h`，必须按实际电池和分压校准。该值是电压估算，不代表精确剩余容量。
+Battery Level 始终返回 0–100%。当前板级没有独立 fuel gauge，固件使用 AC632N `AD_CH_VBAT` 电压估算，默认 3.30 V 为 0%、4.20 V 为 100%。阈值位于 `board/bd19/board_ac632n_rider_cfg.h`，需按实际电池和分压校准。
 
 ## PB7 电气和所有权要求
 
@@ -215,11 +203,11 @@ PB7 (`IO_PORTB_07`) 由 M601 1-Wire 总线独占：
 
 `-40.00°C` 到 `125.00°C` 是 M601 的电气/物理读数范围，不是佩戴判定。应用估算层另用默认 `30.00°C` 到 `45.00°C` 的产品区间过滤环境读数；例如脱离人体后常见的 `23.00°C` 会被标记为 `RIDER_TEMP_STATUS_NOT_WORN`（status=4），不会成为有效核心温度。该区间定义在 `include/rider_core_temp.h`，量产时可按结构和实测校准。
 
-无设备、CRC 错误、物理范围错误、低温持续脱落、未佩戴或连续约 3 秒没有新序号的样本都会形成无效快照，清空当前皮温/Core episode；ATT Read 返回协议规定的无效哨兵值。`CONTACT_SETTLING` 期间只保留内部接触诊断，不发送 Skin Notification；约 30 秒后进入 `SKIN_TRUSTED`，自定义 CORE 才开始发送可信 Skin。Core V1 继续预热约 5 分钟，此时自定义帧的 Core 为 `0x7FFF`，HTS 和温度广播仍等待 Core 发布门控；进入 `READY` 后，板级 `EXPERIMENTAL` 把 Skin 与 Core 候选同时送入自定义 CORE，并把 Core 候选送入 HTS/广播。这样码表不会把断报、未确认接触、持续 `30.3°C` 或 `23°C` 当成低温样本；Core 必须保留“实验值”语义，平均值仍由码表只对相应有效历史样本统计。
+无设备、CRC 失败、未佩戴或样本陈旧时，固件撤销不可用的体温字段。通过 M601 校验后，还需连续约 30 秒有效接触才建立可信皮温。重新佩戴须重新完成贴肤判定与 V2 冷启动。
 
 ## 串口诊断日志
 
-boot/OTA 调试和应用 UART0 统一从 `PB5` 输出（新板未引出该脚，仅开发板接线），终端固定使用 `115200 / 8N1 / no flow control / ASCII`；源码或配置修改后必须重新编译并烧录，旧镜像不会自动改变。串口脚位、波特率分频、ASCII 日志约束、字段说明和排障顺序见独立文档：[Rider CoreTemp 调试说明](./DEBUG.md)。
+当前排障配置的 boot/OTA 调试和应用 UART0 统一从 `PA0` 输出（芯片夹接线），终端固定使用 `115200 / 8N1 / no flow control / ASCII`；源码或配置修改后必须重新编译并烧录，旧镜像不会自动改变。串口脚位、波特率分频、ASCII 日志约束、字段说明和排障顺序见独立文档：[Rider CoreTemp 调试说明](./DEBUG.md)。
 
 ## 构建和验证
 
@@ -249,7 +237,7 @@ ac632n-workbench-cli.exe flash --project <project-dir>
 
 CLion 代码索引目标为 `ac632n_rider_core_temp_indexing`，固件链接仍由 `apps/rider_core_temp/board/bd19/Makefile` 负责。当前开发机若未安装杰理 q32s 工具链（`clang`、`lto-wrapper`、`lto-ar`），只能完成 Make dry-run、CMake 配置和主机侧语法/索引检查，不能声称固件已完成链接或可烧录。
 
-硬件验收必须至少覆盖：广播服务 UUID 和名称、连接/断连、温度与标准体温 CCCD、Control Point indication（连续写入应返回 busy）、无设备/CRC 错误、`23°C` 脱落、快速下降后 `DETACH_SUSPECTED`、重新贴肤、5 样本不能提前解锁、30 秒可信皮温边界、5 分钟 Core `READY` 边界、单点尖峰、连续断报、CORE Flags/皮温字段、Skin-only 与 Skin+HR 模式、心率超时回退、EXPERIMENTAL 下 Skin 与算法 Core 同帧、越界 Core 失效而非钳制、SHADOW 下的核心 `0x7FFF` 和 HTS NaN 编码、PB7 上拉和长线时序，以及 VBAT ADC/电池百分比阈值校准。主机 codec 回归还验证 `36.75°C` 的 `3675` 小端 mantissa 和 HTS `0xFE` exponent。
+硬件验收应覆盖传感器断开与 CRC 故障、两灯三闪后持续熄灭、双连接互不干扰、无心率仍采集 Skin、首次 10 分钟预热、断流后 CORE 不可用及 HTS 单次 NaN、短缺口恢复和长缺口冷启动。判据与操作步骤见 [BLE 协议验收](docs/BLE_PROTOCOL.md#真机验收)。
 
 ## 扩展方式和禁止事项
 

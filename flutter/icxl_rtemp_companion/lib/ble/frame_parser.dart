@@ -16,6 +16,8 @@ import 'package:icxl_rtemp_companion/models/temp_sample.dart';
 /// - offset 14: published_core (core)
 ///
 /// Tail status (confirmed by firmware):
+/// - flags.bit5: fresh heart rate, offset 31: unsigned BPM
+/// - offset 40: heart rate actually used by the estimate
 /// - offset 32: quality (uint8)
 /// - offset 33: sensor_status (uint8)
 /// - offset 34: temperature_state (uint8)
@@ -31,6 +33,9 @@ class FrameParser {
   static const int offsetSkinFiltered = 10;
   static const int offsetPublishedCore = 14;
 
+  static const int heartRateValidFlag = 0x20;
+  static const int offsetHeartRate = 31;
+  static const int offsetHeartRateUsed = 40;
   static const int offsetQuality = 32;
   static const int offsetSensorStatus = 33;
   static const int offsetTemperatureState = 34;
@@ -52,6 +57,12 @@ class FrameParser {
       sensorRaw: _tempAt(bd, offsetSensorRaw),
       skinFiltered: _tempAt(bd, offsetSkinFiltered),
       core: _tempAt(bd, offsetPublishedCore),
+      heartRateBpm:
+          (data[offsetFlags] & heartRateValidFlag) != 0 &&
+              data[offsetHeartRate] != 0
+          ? data[offsetHeartRate]
+          : null,
+      heartRateUsed: data[offsetHeartRateUsed] != 0,
       quality: data[offsetQuality],
       sensorStatus: data[offsetSensorStatus],
       temperatureState: data[offsetTemperatureState],
@@ -77,6 +88,8 @@ class FrameParser {
     int protocolVersion = 1,
     int flags = 0x01,
     int sequence = 0,
+    int heartRateBpm = 0,
+    bool heartRateUsed = false,
     int quality = 0x00,
     int sensorStatus = 0x00,
     int temperatureState = 0x01,
@@ -90,6 +103,8 @@ class FrameParser {
     data[offsetProtocolVersion] = protocolVersion & 0xFF;
     data[offsetFlags] = flags & 0xFF;
     bd.setUint32(offsetSequence, sequence, Endian.little);
+    data[offsetHeartRate] = heartRateBpm;
+    data[offsetHeartRateUsed] = heartRateUsed ? 1 : 0;
     data[offsetQuality] = quality & 0xFF;
     data[offsetSensorStatus] = sensorStatus & 0xFF;
     data[offsetTemperatureState] = temperatureState & 0xFF;

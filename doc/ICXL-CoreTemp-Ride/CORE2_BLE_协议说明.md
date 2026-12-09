@@ -123,7 +123,7 @@ Offset  长度  字段
 | Heart Rate | `UINT8` | BPM；值 `0` 表示当前没有心率信号 |
 | Heat Strain Index | `UINT8` | 数值 ÷ 10，范围约 `0.0`–`25.4` |
 
-核心温度为 `0x7FFF`（十进制 `32767`）时，表示 **Data not available**，不得将其换算为正常温度。Rider 固件先保留 Sensor、Trusted Skin、Experimental Core 三条时间线：M601 样本除 CRC/物理范围外还要落在 `30~45°C` 佩戴保护窗；5 个样本只填满中值窗口，连续约 30 秒有效接触后才进入 `SKIN_TRUSTED` 并开始发送 Skin。`32~40°C` 只是典型胸部贴肤和重新佩戴证据，不能提前解锁可信皮温。Core V1 再积累约 5 分钟可信皮温历史；预热期间自定义帧继续带 Skin，但 Core 保持 `0x7FFF`，完成后约 1 Hz 同帧发送实验 Core。若滤波皮温以至少 `1.80°C/min` 快速下降，Skin/Core 立即暂停；连续约 5 秒没有达到 `0.30°C/min` 的回升且累计下降 `0.50°C` 后确认脱落。确认后只有连续 5 个 `32~40°C` 样本且回到脱落前峰值 `0.75°C` 范围内，才开始新的 30 秒 Skin 和 5 分钟 Core 预热。当前 AC632N 板级选择 `EXPERIMENTAL`；候选尚未通过参考核心温度验证，完成完整骑行 Session 留出后才可启用 `STRICT`，`CONTACT_PROXY` 仅用于旧版本行为对比。
+核心温度为 `0x7FFF`（十进制 32767）时表示 Data not available。Rider 0.3.0 在连续约 30 秒有效接触后可上报可信皮温。另有 DURA 转发的新鲜心率时，Core V2 开始分钟估算；冷启动满 10 个完整分钟才发布实验核心温度。心率中断时仍可发送可信皮温。疑似脱落或皮温陈旧会撤回两者。见[算法依据与恢复条件](单M601温度算法研究与验证.md)。
 
 #### Quality & State 字段
 
@@ -149,7 +149,7 @@ Offset  长度  字段
 
 bits 3、6–7 为保留位，应为 0。
 
-用户提供的 CORE 心率说明截图写有“使用心率时在 `core_data_quality` 加 16”，而 V2.2 正式 Quality & State 枚举将 `0x10` 定义为支持但未接收、`0x20` 定义为正在接收。当前固件按 V2.2 的线上枚举编码；是否在本次 Core V1 计算中实际采用心率只记录在串口诊断 `heart_rate_used`，协议帧不新增私有位，避免破坏兼容性。
+[CORE Developer Information](https://help.corebodytemp.com/hc/en-us/articles/34477210707602-Developer-Information) 对记录字段要求“使用心率时在 `core_data_quality` 加 16”，而 V2.2 正式 Quality & State 枚举将 `0x10` 定义为支持但未接收、`0x20` 定义为正在接收。当前固件按 V2.2 的线上枚举编码；记录用 `core_data_quality` 只在本次估算采用心率时加 16，串口记录该值；原调试帧第 40 字节保留 `heart_rate_used`。
 
 ### 4.4 通知示例
 
@@ -173,7 +173,7 @@ bits 3、6–7 为保留位，应为 0。
 
 ## 5. 标准 Health Thermometer Service
 
-如果码表只实现 BLE SIG 标准 Health Thermometer Profile，可使用此服务。平均温度不是 CORE BLE 广播或 `0x2101` 的字段，而是码表基于历史样本自行统计的汇总值。Rider 的单 M601 只有完成约 30 秒连续接触门控后，才作为固定胸带位置可信 Skin 填入自定义 CORE；标准 HTS 不承载皮温。通用 `SHADOW`/严格未验证状态下，HTS 核心值保持 NaN；当前板级 `EXPERIMENTAL` 要等 Core V1 的约 5 分钟历史完成后才发送模型候选，码表侧必须将其标注为实验算法输出，不应宣称为已验证核心体温。
+只读取核心温度的客户端可以订阅 HTS。HTS 不承载皮温或平均值。当前实验构建仅在 V2 满足佩戴、持续心率和预热条件时提供候选值。平均值由码表对有效样本统计。
 
 | 项目 | UUID | 说明 |
 |---|---|---|
@@ -195,7 +195,7 @@ CORE 的行为：
 - Flags.bit1：`0`，不带时间戳；
 - Flags.bit2：`1`，携带 Temperature Type；
 - 无有效值时发送 IEEE 11073 NaN：`0x007FFFFF`；
-- CORE 官方实现和 Wear OS 示例使用 Notification CCCD；本 Rider 固件在此基础上保留 `Read`，兼容 DURA 在订阅前主动读取当前值的流程。Rider 在 `STRICT` 模式下仅发送已验证核心估算；`SHADOW` 返回 IEEE 11073 NaN；当前板级 `EXPERIMENTAL` 在 Core V1 `READY` 后发送模型候选。`2A1D` 单独返回 `0x02`，HTS 当前发送节拍约为 **10 秒**。自定义 `0x2101` 在 `SKIN_TRUSTED` 后按采样节拍约 1 Hz 发送：Core `WARMUP` 时带 Skin 但 Core 无效，约 5 分钟后 `READY` 同时带 Skin 和实验 Core；`CONTACT_SETTLING`、`DETACH_SUSPECTED` 或陈旧期间不发送有效 Skin/Core。
+- Rider 保留 Read、Notify 和每个 Central 独立的 CCCD。保持 CORE Connectivity Implementation Notes 表 7 给出的 5 字节和 Flags.bit2=1，并通过 `2A1D` 单独返回类型 `02`。这与要求 bit2 置位后存在内联类型字节的严格 HTS 解码器有兼容性差异，需在目标设备核对。有效时约每 10 秒通知。已收到数值的订阅在失效后收到一次 NaN，再次有效前不重复推送 HTS。
 
 ### 5.2 连接时序和认证
 
@@ -289,7 +289,7 @@ Control Point UUID：
 | `0x12` | 获取已配对 BLE 心率带 MAC 和状态 | index |
 | `0x13` | 直接输入外部心率 | 1 字节 BPM；空参数表示停止外部输入 |
 
-外部心率输入例子：向 Control Point 写入 `13 A8`，表示将外部心率设为 `168 BPM`。若同一值持续超过约 15 秒未更新，设备可能降低核心温度输出的质量等级。
+外部心率输入例子：向 Control Point 写入 `13 A8`，表示将外部心率设为 `168 BPM`。持续写入相同 BPM 超过 15 秒时降低输出质量；完全没有新写入超过 10 秒时 Rider 将心率标为 STALE。详见[心率接入和真机验收](../../apps/rider_core_temp/docs/BLE_PROTOCOL.md#dura-心率接入)。
 
 ## 9. 码表实现建议
 
@@ -301,7 +301,7 @@ Control Point UUID：
 6. 仅需要粗略实时数值、且不希望保持连接时，解析厂商广播数据中的 `Beacon Temperature`。
 7. 断连、空帧、RFU bits 非零或长度不足的帧应丢弃并记录诊断信息，不应将异常数据展示为体温。
 
-本项目 Rider 固件另有产品侧约束：M601 通过 CRC 和 `-40~125°C` 物理范围后，还必须落在默认 `30~45°C` 佩戴保护窗；脱离人体产生的 `23°C` 等环境读数会按未佩戴处理。连续 30 个有效接触样本后，自定义 CORE 才开始发送固定胸带位置可信 Skin；Core V1 再等待完整约 5 分钟历史。通用 `SHADOW` 的 Core 字段为 `0x7FFF`；当前板级 `EXPERIMENTAL` 在 `READY` 后发送未验证 Core 候选；`STRICT` 才要求完整骑行 Session 留出和已验证标定。无效样本在 ATT Read 中使用 `0x7FFF`/IEEE FLOAT NaN 哨兵，未建立可信皮温、疑似脱落或数据陈旧时不会通过已订阅特征反复发送有效温度 Notification。因此码表侧应对断报暂停统计，不能把缺失窗口按 `0°C` 或低温样本参与平均。平均温度不是 Rider 固件上报字段，仍由码表基于有效历史样本自行计算；Skin 的平均只代表固定位置皮温趋势，Experimental Core 的平均也必须保留实验算法标签。
+Rider 固件的可信皮温独立于心率。预热或失去新鲜心率时 CORE 核心字段为 `0x7FFF`，HTS Read 为 NaN。客户端应排除缺失窗口，仅对有效值统计。核心温度约每分钟有新的估值；约 1 Hz 的 CORE 通知可能重复携带同一估值。V2 的实验输出未经骑行参考核心温度验证。
 
 ## 10. 参考资料
 

@@ -216,7 +216,7 @@
 
 #elif CONFIG_APP_RIDER_CORE_TEMP
 
-// Rider 是单一 BLE 外设。CORE/HTS 的公开特征权限为 None；保留被动
+// Rider 只作外设，给码表和手机各保留一条链路。CORE/HTS 的公开特征权限为 None；保留被动
 // Just Works 响应以兼容 DURA/COROS 的重连安全请求，但不主动发起配对。
 #define DOUBLE_BT_SAME_NAME                0
 #define DOUBLE_BT_SAME_MAC                 0
@@ -225,7 +225,8 @@
 #define CONFIG_BT_GATT_COMMON_ENABLE       1
 #define CONFIG_BT_SM_SUPPORT_ENABLE        1
 #define CONFIG_BT_GATT_CLIENT_NUM          0
-#define CONFIG_BT_GATT_SERVER_NUM          1
+#define CONFIG_BT_GATT_SERVER_NUM          2
+#define CONFIG_GATT_RCSP_BIND_ON_SUBSCRIBE  1
 #define CONFIG_BT_GATT_CONNECTION_NUM      (CONFIG_BT_GATT_SERVER_NUM + CONFIG_BT_GATT_CLIENT_NUM)
 
 #else

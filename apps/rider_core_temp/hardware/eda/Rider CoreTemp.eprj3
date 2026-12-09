@@ -5,7 +5,7 @@
   "created_at": "2026-11-25 11:25:02",
   "updated_at": "2026-11-25 11:25:02",
   "modifier_uuid": "15dc56ee4f784f02a4caf45fc05e24cc",
-  "content": "Rider CoreTemp wearable hardware v0.0.2",
+  "content": "Rider CoreTemp wearable hardware",
   "archive": false,
   "cbb_project": 0,
   "thumb": "",
@@ -19,42 +19,135 @@
   "format": "folder",
   "profile": {
     "boards": {
+      "4822a851907252e0": {
+        "uuid": "4822a851907252e0",
+        "title": "v0.0.3",
+        "zIndex": 1
+      },
       "f3a5210540bd6717": {
         "uuid": "f3a5210540bd6717",
-        "title": "Rider CoreTemp",
+        "title": "v0.0.2-RF",
+        "zIndex": 2
+      },
+      "6ad5fc3a2e9f5017": {
+        "uuid": "6ad5fc3a2e9f5017",
+        "title": "v0.0.2",
+        "zIndex": 3
+      },
+      "48e3d142ea66f63a": {
+        "uuid": "48e3d142ea66f63a",
+        "title": "v0.0.3-SL",
         "zIndex": 1
       }
     },
     "schematics": {
-      "9523b13ae2a23dd4": {
-        "uuid": "9523b13ae2a23dd4",
-        "name": "Schematic1",
-        "board": "f3a5210540bd6717",
+      "55f3efc3ef4855a9": {
+        "uuid": "55f3efc3ef4855a9",
+        "name": "SCH v0.0.2",
+        "board": "6ad5fc3a2e9f5017",
         "source": "",
         "version": "1795586593461",
         "updateTime": 1795586593461
+      },
+      "9523b13ae2a23dd4": {
+        "uuid": "9523b13ae2a23dd4",
+        "name": "SCH v0.0.2-RF",
+        "board": "f3a5210540bd6717",
+        "source": "",
+        "version": "1795751144025",
+        "updateTime": 1795751144025
+      },
+      "fea6fc38ec835546": {
+        "uuid": "fea6fc38ec835546",
+        "name": "SCH v0.0.3",
+        "board": "4822a851907252e0",
+        "source": "",
+        "version": "1796100420385",
+        "updateTime": 1796100420385
+      },
+      "d15c37b079927fc5": {
+        "uuid": "d15c37b079927fc5",
+        "name": "SCH v0.0.3-SL",
+        "board": "48e3d142ea66f63a",
+        "source": "",
+        "version": "1796115554020",
+        "updateTime": 1796115554020
       }
     },
     "sheets": {
-      "e383b1c7f6e319e0": {
-        "uuid": "e383b1c7f6e319e0",
-        "title": "P1",
-        "schematic_uuid": "9523b13ae2a23dd4",
+      "5074fd0f4bd856f3": {
+        "uuid": "5074fd0f4bd856f3",
+        "title": "P1 v0.0.2",
+        "schematic_uuid": "55f3efc3ef4855a9",
         "zIndex": 1,
         "source": "",
         "version": "1795586593461",
         "updateTime": 1795586593461
+      },
+      "e383b1c7f6e319e0": {
+        "uuid": "e383b1c7f6e319e0",
+        "title": "P1 v0.0.2-RF",
+        "schematic_uuid": "9523b13ae2a23dd4",
+        "zIndex": 1,
+        "source": "",
+        "version": "1795751144025",
+        "updateTime": 1795751144025
+      },
+      "023949f560fb51d1": {
+        "uuid": "023949f560fb51d1",
+        "title": "P1 v0.0.3",
+        "schematic_uuid": "fea6fc38ec835546",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796100420385",
+        "updateTime": 1796100420385
+      },
+      "0b1df623e1e52e8c": {
+        "uuid": "0b1df623e1e52e8c",
+        "title": "P1 v0.0.3-SL",
+        "schematic_uuid": "d15c37b079927fc5",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796115554020",
+        "updateTime": 1796115554020
       }
     },
     "pcbs": {
       "5b9a485a0c977bac": {
         "uuid": "5b9a485a0c977bac",
-        "title": "PCB1",
+        "title": "PCB v0.0.2-RF",
         "board": "f3a5210540bd6717",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796032097798",
+        "updateTime": 1796032097798
+      },
+      "2c5680681d465dea": {
+        "uuid": "2c5680681d465dea",
+        "title": "PCB v0.0.2",
+        "board": "6ad5fc3a2e9f5017",
         "parent_uuid": "",
         "source": "",
         "version": "1795588382072",
         "updateTime": 1795588382072
+      },
+      "f966ec40863838aa": {
+        "uuid": "f966ec40863838aa",
+        "title": "PCB v0.0.3-SL",
+        "board": "48e3d142ea66f63a",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796116477716",
+        "updateTime": 1796116477716
+      },
+      "f6466d10750b58d6": {
+        "uuid": "f6466d10750b58d6",
+        "title": "PCB v0.0.3",
+        "board": "4822a851907252e0",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796112043646",
+        "updateTime": 1796112043646
       }
     },
     "panels": {

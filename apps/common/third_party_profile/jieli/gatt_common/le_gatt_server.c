@@ -144,7 +144,14 @@ static void __gatt_server_set_work_state(u16 conn_handle, ble_state_e state, u8 
 {
     u8 packet_buf[4];
 
-    if (__this->update_ble_state_callback) {
+    /* The update transport has one owner. Advertising for, or disconnecting,
+     * another central must not change an active RCSP session's state. */
+    if (__this->update_ble_state_callback
+#if CONFIG_GATT_RCSP_BIND_ON_SUBSCRIBE && RCSP_BTMATE_EN
+        && (__this->update_conn_handle ? __this->update_conn_handle == conn_handle
+                                       : state != BLE_ST_NOTIFY_IDICATE)
+#endif
+       ) {
         __this->update_ble_state_callback(NULL, state);
     }
 
@@ -183,6 +190,9 @@ static void __gatt_server_can_send_now_wakeup(void)
 
 #if RCSP_BTMATE_EN
     if (!__this->rcsp_ctrl_en) {
+#if CONFIG_GATT_RCSP_BIND_ON_SUBSCRIBE
+        __gatt_server_event_callback_handler(GATT_COMM_EVENT_CAN_SEND_NOW, 0, 0, 0);
+#endif
         return;
     }
 #endif
@@ -348,6 +358,24 @@ u8 ble_update_get_ready_jump_flag(void)
     return 0;
 }
 
+#if RCSP_BTMATE_EN
+static void __gatt_server_ensure_rcsp_session(void)
+{
+    if (__this->rcsp_ctrl_en) {
+        return;
+    }
+    __this->rcsp_ctrl_en = 1;
+#if (defined(BT_CONNECTION_VERIFY) && (0 == BT_CONNECTION_VERIFY))
+    JL_rcsp_auth_reset();
+#endif
+#if CONFIG_APP_DONGLE
+    rcsp_dev_select_v1(RCSP_BLE);
+#else
+    rcsp_init();
+#endif
+}
+#endif
+
 static const char *const server_phy_result[] = {
     "None",
     "1M",
@@ -459,18 +487,8 @@ void ble_gatt_server_cbk_packet_handler(uint8_t packet_type, uint16_t channel, u
                 log_info("conn_latency = %d\n", hci_subevent_le_connection_complete_get_conn_latency(packet));
                 log_info("conn_timeout = %d\n", hci_subevent_le_connection_complete_get_supervision_timeout(packet));
 
-#if RCSP_BTMATE_EN
-                if (!__this->rcsp_ctrl_en) {
-                    __this->rcsp_ctrl_en = 1;
-#if (defined(BT_CONNECTION_VERIFY) && (0 == BT_CONNECTION_VERIFY))
-                    JL_rcsp_auth_reset();
-#endif
-#if CONFIG_APP_DONGLE
-                    rcsp_dev_select_v1(RCSP_BLE);
-#else
-                    rcsp_init();
-#endif
-                }
+#if RCSP_BTMATE_EN && !CONFIG_GATT_RCSP_BIND_ON_SUBSCRIBE
+                __gatt_server_ensure_rcsp_session();
 #endif
                 ble_comm_dev_set_handle_state(tmp_val[0], GATT_ROLE_SERVER, BLE_ST_CONNECT);
                 __this->server_encrypt_process = LINK_ENCRYPTION_NULL;
@@ -1162,6 +1180,19 @@ void ble_gatt_server_set_update_send(u16 conn_handle, u16 att_handle, u8 att_han
     __this->update_conn_handle = conn_handle;
     __this->update_send_att_handle = att_handle;
     __this->update_send_att_handle_type = att_handle_type;
+#if CONFIG_GATT_RCSP_BIND_ON_SUBSCRIBE
+    /* A multi-link product may bind the updater when a central subscribes to
+     * its OTA characteristic. Other services do not start an RCSP session. */
+    if (conn_handle) {
+        __gatt_server_ensure_rcsp_session();
+    }
+    /* A client may subscribe to other services first. In that case enabling
+     * the update CCCD does not produce a new state transition. */
+    if (conn_handle && __this->update_ble_state_callback &&
+        ble_comm_dev_get_handle_state(conn_handle, GATT_ROLE_SERVER) == BLE_ST_NOTIFY_IDICATE) {
+        __this->update_ble_state_callback(NULL, BLE_ST_NOTIFY_IDICATE);
+    }
+#endif
 }
 
 /*************************************************************************************************/

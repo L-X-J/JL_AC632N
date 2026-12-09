@@ -3,225 +3,161 @@
 #include <stdio.h>
 
 #include "rider_core_temp.h"
+#include "rider_heart_rate.h"
 #include "rider_temp_codec.h"
 
-/** Encode the current experimental projection using the production codec. */
-static uint16_t encode_snapshot(uint8_t *frame, uint16_t frame_size,
-                                const rider_temperature_snapshot_t *snapshot)
-{
-    int16_t core = snapshot->core_estimate_valid
-                       ? snapshot->core_temperature_centi : 0x7fff;
+static uint32_t now_ms, sequence;
 
-    return rider_encode_core_temperature_frame(frame, frame_size, core, snapshot);
+uint32_t sys_timer_get_ms(void)
+{
+    return now_ms;
 }
 
-/** Feed one valid fixed-point M601 sample through the estimator. */
-static void feed(uint32_t sequence, int16_t temperature_centi)
+void rider_temp_copy_m601_diag(rider_m601_diag_t *diag)
 {
-    rider_temperature_sample_t sample = {
-        sequence,
-        temperature_centi,
-        1,
-        RIDER_TEMP_STATUS_OK,
-    };
+    *diag = (rider_m601_diag_t){0};
+}
 
+static void feed(int16_t centi, uint8_t bpm, uint32_t advance_ms)
+{
+    rider_temperature_sample_t sample = { ++sequence, centi, 1, RIDER_TEMP_STATUS_OK };
+
+    now_ms += advance_ms;
+    if (bpm) {
+        assert(rider_heart_rate_update(1, bpm));
+    }
     rider_estimator_consume(&sample);
 }
 
-/** Feed a constant skin value through the complete five-minute warm-up. */
-static uint32_t feed_until_core_ready(int16_t temperature_centi)
-{
-    uint32_t ready_sequence = RIDER_TEMP_FILTER_TRUSTED_SAMPLES +
-                              RIDER_CORE_TEMP_HISTORY_SECONDS;
-    uint32_t sequence;
-
-    for (sequence = 1; sequence <= ready_sequence; ++sequence) {
-        feed(sequence, temperature_centi);
-    }
-    return ready_sequence;
-}
-
-/** Trusted skin and Core readiness must be separate timeline gates. */
-static void test_skin_and_core_warmup_are_independent(void)
+static rider_temperature_snapshot_t read_snapshot(void)
 {
     rider_temperature_snapshot_t snapshot;
-    uint8_t frame[RIDER_TEMP_CODEC_CORE_FRAME_MAX];
-    uint16_t frame_length;
-    uint32_t ready_sequence = RIDER_TEMP_FILTER_TRUSTED_SAMPLES +
-                              RIDER_CORE_TEMP_HISTORY_SECONDS;
-    uint32_t sequence;
-
-    rider_estimator_init();
-    for (sequence = 1; sequence <= RIDER_TEMP_FILTER_TYPICAL_SAMPLES; ++sequence) {
-        feed(sequence, 3600);
-    }
     rider_estimator_copy_snapshot(&snapshot);
-    assert(snapshot.sensor_valid);
-    assert(snapshot.contact_valid);
-    assert(!snapshot.skin_valid);
-    assert(snapshot.core_state == RIDER_CORE_STATE_EMPTY);
-    assert(!snapshot.core_estimate_valid);
-
-    for (; sequence <= RIDER_TEMP_FILTER_TRUSTED_SAMPLES; ++sequence) {
-        feed(sequence, 3600);
-    }
-    rider_estimator_copy_snapshot(&snapshot);
-    assert(snapshot.temperature_state == RIDER_TEMP_STATE_SKIN_TRUSTED);
-    assert(snapshot.skin_valid);
-    assert(snapshot.skin_source_sequence == RIDER_TEMP_FILTER_TRUSTED_SAMPLES);
-    assert(snapshot.core_state == RIDER_CORE_STATE_WARMUP);
-    assert(!snapshot.core_estimate_valid);
-    frame_length = encode_snapshot(frame, sizeof(frame), &snapshot);
-    assert(frame_length == 6);
-    assert(frame[0] == 0x05);
-    assert(frame[1] == 0xff && frame[2] == 0x7f);
-    assert(frame[3] == 0x10 && frame[4] == 0x0e); /* Skin 36.00 C. */
-
-    for (; sequence < ready_sequence; ++sequence) {
-        feed(sequence, 3600);
-    }
-    rider_estimator_copy_snapshot(&snapshot);
-    assert(snapshot.skin_valid);
-    assert(snapshot.core_history_seconds < RIDER_CORE_TEMP_HISTORY_SECONDS);
-    assert(!snapshot.core_estimate_valid);
-
-    feed(ready_sequence, 3600);
-    rider_estimator_copy_snapshot(&snapshot);
-    assert(snapshot.core_history_seconds == RIDER_CORE_TEMP_HISTORY_SECONDS);
-    assert(snapshot.core_state == RIDER_CORE_STATE_READY);
-    assert(snapshot.core_estimate_valid);
-    assert(snapshot.valid);
-    assert(snapshot.core_source_sequence == ready_sequence);
-    assert(snapshot.core_temperature_centi >= 3680);
-    assert(snapshot.core_temperature_centi <= 3700);
-    assert(snapshot.core_temperature_centi != snapshot.skin_temperature_centi);
-    frame_length = encode_snapshot(frame, sizeof(frame), &snapshot);
-    assert(frame_length == 6);
-    assert(!(frame[1] == 0xff && frame[2] == 0x7f));
-    assert(frame[3] == 0x10 && frame[4] == 0x0e);
+    return snapshot;
 }
 
-/** A gradual falling trusted-skin signal must drive Core V1 downward. */
-static void test_core_estimate_follows_skin_downward(void)
+static void run(uint32_t seconds, uint8_t bpm)
 {
-    rider_temperature_snapshot_t snapshot;
-    int16_t initial_core;
-    uint32_t sequence;
-    uint32_t index;
-
-    rider_estimator_init();
-    sequence = feed_until_core_ready(3600);
-    rider_estimator_copy_snapshot(&snapshot);
-    initial_core = snapshot.core_temperature_centi;
-
-    for (index = 1; index <= 80; ++index) {
-        int16_t skin = index <= 50 ? (int16_t)(3600 - index) : 3550;
-        feed(++sequence, skin);
+    while (seconds--) {
+        feed(3600, bpm, 1000);
     }
-    rider_estimator_copy_snapshot(&snapshot);
-    assert(snapshot.skin_valid);
-    assert(snapshot.core_state == RIDER_CORE_STATE_READY);
-    assert(snapshot.skin_temperature_centi < 3600);
-    assert(snapshot.core_temperature_centi < initial_core);
 }
 
-/** Fresh external HR selects the enhanced model and clears without a jump. */
-static void test_heart_rate_model_and_fallback_are_observable(void)
+static void assert_no_core(rider_temperature_snapshot_t snapshot)
 {
-    rider_temperature_snapshot_t snapshot;
-    int16_t skin_only_core;
-    int16_t hr_core;
-    uint32_t sequence;
-    uint32_t index;
-
-    rider_estimator_init();
-    sequence = feed_until_core_ready(3500);
-    rider_estimator_copy_snapshot(&snapshot);
-    skin_only_core = snapshot.core_temperature_centi;
-    assert(snapshot.model_mode == RIDER_CORE_MODEL_SKIN_ONLY);
-    assert(!snapshot.heart_rate_used);
-
-    rider_estimator_set_external_heart_rate(160, 1);
-    for (index = 0; index < 90; ++index) {
-        feed(++sequence, 3500);
-    }
-    rider_estimator_copy_snapshot(&snapshot);
-    hr_core = snapshot.core_temperature_centi;
-    assert(snapshot.model_mode == RIDER_CORE_MODEL_SKIN_AND_HR);
-    assert(snapshot.heart_rate_valid);
-    assert(snapshot.heart_rate_used);
-    assert(hr_core > skin_only_core);
-
-    rider_estimator_set_external_heart_rate(0, 0);
-    rider_estimator_copy_snapshot(&snapshot);
-    assert(!snapshot.heart_rate_valid);
-    assert(snapshot.heart_rate_used);
-    assert(snapshot.model_mode == RIDER_CORE_MODEL_SKIN_AND_HR);
-    feed(++sequence, 3500);
-    rider_estimator_copy_snapshot(&snapshot);
-    assert(snapshot.model_mode == RIDER_CORE_MODEL_SKIN_ONLY);
-    assert(!snapshot.heart_rate_valid);
-    assert(!snapshot.heart_rate_used);
-    assert(snapshot.core_estimate_valid);
-    assert(snapshot.core_temperature_centi < hr_core);
-}
-
-/** 35~42 C is an invalidity gate and must never clamp to a fake boundary. */
-static void test_out_of_range_target_is_not_clamped(void)
-{
-    rider_core_temperature_calibration_t calibration = {
-        5000, 0, 0, 0, 0, 0, 0, 8, 1, 0,
-    };
-    rider_temperature_snapshot_t snapshot;
-    uint32_t sequence;
-
-    rider_estimator_init();
-    sequence = feed_until_core_ready(3600);
-    rider_estimator_set_core_calibration(&calibration);
-    feed(++sequence, 3600);
-    rider_estimator_copy_snapshot(&snapshot);
-    assert(snapshot.skin_valid);
-    assert(snapshot.core_state == RIDER_CORE_STATE_INVALID);
-    assert(!snapshot.core_estimate_valid);
+    assert(!snapshot.core_estimate_valid && !snapshot.valid && !snapshot.heart_rate_used);
     assert(snapshot.core_temperature_centi == 0x7fff);
-    assert(snapshot.core_temperature_centi !=
-           RIDER_CORE_TEMP_ESTIMATE_MAX_CENTI);
+    assert(snapshot.core_source_sequence == 0);
 }
 
-/** A detach candidate must create a real export gap, never a held sample. */
-static void test_detach_holds_then_invalidates_core(void)
-{
-    rider_temperature_snapshot_t snapshot;
-    uint8_t saw_hold = 0;
-    uint32_t sequence;
-    uint32_t index;
-
-    rider_estimator_init();
-    sequence = feed_until_core_ready(3600);
-    for (index = 0; index < 12; ++index) {
-        feed(++sequence, 3300);
-        rider_estimator_copy_snapshot(&snapshot);
-        if (snapshot.core_state == RIDER_CORE_STATE_HOLD) {
-            saw_hold = 1;
-            assert(!snapshot.skin_valid);
-            assert(!snapshot.core_estimate_valid);
-            assert(snapshot.core_temperature_centi == 0x7fff);
-        }
-    }
-    assert(saw_hold);
-    assert(snapshot.temperature_state == RIDER_TEMP_STATE_DETACH_SUSPECTED);
-    assert(!snapshot.skin_valid);
-    assert(!snapshot.core_estimate_valid);
-}
-
-/** Run the production estimator contract checks. */
 int main(void)
 {
-    test_skin_and_core_warmup_are_independent();
-    test_core_estimate_follows_skin_downward();
-    test_heart_rate_model_and_fallback_are_observable();
-    test_out_of_range_target_is_not_clamped();
-    test_detach_holds_then_invalidates_core();
+    uint8_t frame[RIDER_TEMP_CODEC_DEBUG_FRAME_SIZE];
+    rider_temperature_snapshot_t s;
+    uint32_t source;
+    unsigned i;
+
+    now_ms = UINT32_MAX - 360000u; /* The cold-start period crosses clock wrap. */
+    rider_estimator_init();
+    run(120, 0);
+    s = read_snapshot();
+    assert(s.skin_valid && s.skin_temperature_centi == 3600);
+    assert_no_core(s);
+    assert(rider_encode_core_temperature_frame(frame, sizeof(frame), s.core_temperature_centi, &s) == 6);
+    assert(frame[0] == 0x05 && frame[1] == 0xff && frame[2] == 0x7f);
+
+    feed(3600, 140, 0);
+    /* More sample callbacks cannot replace one real minute of observations. */
+    for (i = 0; i < 600; ++i) {
+        feed(3600, 140, 0);
+    }
+    s = read_snapshot();
+    assert(s.core_state == RIDER_CORE_STATE_WARMUP && s.core_history_seconds == 0);
+    assert_no_core(s);
+    run(599, 140);
+    s = read_snapshot();
+    assert_no_core(s);
+    assert(s.heart_rate_valid && s.core_history_seconds == 599);
+    /* Sustained 140 BPM, T0=37.1/P0=.01 -> 37.631384°C at minute ten. */
+    feed(3600, 180, 1000);
+    s = read_snapshot();
+    assert(s.core_state == RIDER_CORE_STATE_READY && s.core_estimate_valid && s.valid);
+    assert(s.heart_rate_used && !s.core_estimate_verified);
+    assert(s.model_version == 2 && s.model_mode == RIDER_CORE_MODEL_SKIN_AND_HR);
+    assert(s.core_temperature_centi == 3763 && s.core_history_seconds == 600);
+    assert(s.core_source_sequence == sequence);
+    assert(rider_encode_debug_snapshot_frame(frame, sizeof(frame), &s,
+                                             s.core_temperature_centi) == 41);
+    for (i = 18; i < 26; i += 2) {
+        assert(frame[i] == 0xff && frame[i + 1] == 0x7f);
+    }
+
+    source = sequence;
+    run(59, 180);
+    s = read_snapshot();
+    assert(s.core_temperature_centi == 3763 && s.core_source_sequence == source);
+    feed(3600, 100, 1000);
+    assert(read_snapshot().core_temperature_centi == 3771); /* 37.713263 @180 */
+    run(60, 100);
+    assert(read_snapshot().core_temperature_centi == 3770); /* 37.703361 @100 */
+
+    /* An uninvolved central cannot stop the active writer. A genuine stop
+     * followed by a write invalidates the old candidate even between ticks. */
+    assert(!rider_heart_rate_update(2, 160));
+    rider_heart_rate_release(2);
+    assert(read_snapshot().heart_rate_used);
+    rider_heart_rate_release(1);
+    s = read_snapshot();
+    assert_no_core(s);
+    assert(s.skin_valid && s.heart_rate_state == RIDER_HR_UNAVAILABLE);
+    assert(rider_heart_rate_update(1, 140));
+    s = read_snapshot();
+    assert_no_core(s);
+    assert(s.heart_rate_valid);
+    feed(3600, 140, 0);
+    run(59, 140);
+    assert_no_core(read_snapshot());
+    run(1, 140);
+    assert(read_snapshot().core_temperature_centi == 3774); /* posterior kept, new observation */
+
+    /* At exactly 10 seconds the signal is fresh. One ms later even a GATT
+     * read ahead of the sensor task must hide the core and preserve skin. */
+    run(10, 0);
+    assert(read_snapshot().core_estimate_valid);
+    ++now_ms;
+    s = read_snapshot();
+    assert_no_core(s);
+    assert(s.skin_valid && s.heart_rate_state == RIDER_HR_STALE);
+    assert(rider_heart_rate_update(1, 140));
+    assert_no_core(read_snapshot());
+    feed(3600, 140, 0);
+    run(60, 140);
+    assert(read_snapshot().core_temperature_centi == 3777);
+
+    /* Longer loss of HR with continuous trusted skin requires a cold start. */
+    run(75, 0);
+    feed(3600, 140, 0);
+    run(60, 140);
+    s = read_snapshot();
+    assert_no_core(s);
+    assert(s.skin_valid && s.core_history_seconds == 60);
+    run(540, 140);
+    assert(read_snapshot().core_temperature_centi == 3763);
+
+    feed(2200, 140, 1000);
+    s = read_snapshot();
+    assert_no_core(s);
+    assert(!s.skin_valid && s.heart_rate_valid);
+    run(90, 140);
+    assert_no_core(read_snapshot());
+    rider_estimator_tick(sequence);
+    for (i = 0; i < RIDER_TEMP_STALE_AFTER_TICKS; ++i) {
+        rider_estimator_tick(sequence);
+    }
+    s = read_snapshot();
+    assert(s.temperature_state == RIDER_TEMP_STATE_STALE && !s.skin_valid);
+    assert_no_core(s);
+
     puts("rider_core_estimator host tests: OK");
     return 0;
 }
